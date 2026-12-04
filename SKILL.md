@@ -121,6 +121,20 @@ B="$S/build.py"
     again. Repeat until approved.
   - Nothing is built in After Effects (`ae`) before that approval. The spec, the prototype and the stills are
     allowed before it: they are how the storyboard is drawn.
+- **It must look like motion graphics, not like presentation slides.** Before showing the visual storyboard, check
+  the sheet against this list and fix the spec where it fails (the user's first storyboard read as slides):
+  - Slide look: a title centred at the top with a box centred under it, scene after scene; everything inside the
+    frame with even margins; the same size of type everywhere; one flat background throughout.
+  - Vary the framing: a close crop of one part of the interface (a single row, one button, one number filling a
+    third of the frame), then a wide view. Let panels run off the edge of the frame.
+  - Large contrast in size: one hero element per scene, big; supporting text small. In the library large text is in
+    only 38 % of the scenes and is about 4 words when present: most scenes need no headline at all.
+  - One thing travels through the video (a line, a dot, a card, the cursor) and the camera follows or pushes in;
+    scenes are places on one canvas where that fits, not separate pages.
+  - Depth: layers at different scales, soft shadows or glow, a slow camera drift in every scene (`camera.drift`).
+  - Something new happens every 2 to 3 seconds inside a scene; a scene longer than 5 s has a camera move or a
+    second moment.
+  - Say in the storyboard, per scene, the framing (close / medium / wide) and what the camera does.
 - **Gates.** Brief, script, visual storyboard, then stop for the user's approval. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.

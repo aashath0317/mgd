@@ -35,9 +35,10 @@ is not in it.
 |---|---|---|---|
 | 1 | Brief | `brief.md`. Ask for the logo, real screens, fonts, photos, voice and music up front. | |
 | 2 | Script | `script.md`, with word count and seconds. Read `references/scripts.md` first: the formula for the brief's style, its numbers, two or three example scripts. A script the user wrote keeps its words. | |
-| 3 | Storyboard | `storyboard.md`, one row per scene, every asset slot named, and for every scene change what carries into the next scene. | **Stop. The user approves before any build.** |
-| 4 | Design | Palette, type, shapes, motif in the storyboard; styleframes as prototype stills. | |
-| 5 | Motion spec | `motion_spec.json`. Run `check` and read its scene-link table. | `ae` refuses a spec whose scene changes are not linked. |
+| 3 | Storyboard in words | `storyboard.md`, one row per scene, every asset slot named, and for every scene change what carries into the next scene. | |
+| 4 | Design | Palette, type, shapes, motif. | |
+| 5 | Motion spec | `motion_spec.json` with every scene laid out. Run `check` and read its scene-link table. | `ae` refuses a spec whose scene changes are not linked. |
+| 5b | Storyboard in pictures | `board`: `storyboard/storyboard.html` and `storyboard.jpg`, one still per scene drawn from the spec. Look at the sheet, fix what is wrong, send it to the user. Changes: edit the spec, run `board` again. | **Stop. The user approves the pictures, in words, before `ae`.** |
 | 6 | Prototype | `proto`. Scrub it frame by frame in the browser; fix timing here, it is the cheapest place. | |
 | 7 | After Effects build | `ae`. | |
 | 8 | Render and verify | `render`, then `verify`. Fix the largest difference, repeat, at most 5 rounds. | Never loosen a limit to pass. |

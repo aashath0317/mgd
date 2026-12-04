@@ -89,6 +89,7 @@ Read `references/build.md` first: it has the order of work, the spec format and 
 B="$S/build.py"
 "$PY" "$B" new "Product name"      # Projects/<slug>/: brief.md, script.md, storyboard.md, starter motion_spec.json
 "$PY" "$B" check <project>          # compile the spec; lengths, scene links, empty frames, warnings
+"$PY" "$B" board <project>          # the storyboard as pictures (storyboard/storyboard.html + .jpg): the user approves this
 "$PY" "$B" proto <project>          # proto/index.html: scrub the timing in a browser
 "$PY" "$B" ae <project>             # build the After Effects project (--shots S03 rebuilds only that shot)
 "$PY" "$B" render <project>         # aerender, in parts -> renders/<slug> 16x9 preview.mp4 (no After Effects, or --proto: drawn by the prototype)
@@ -108,7 +109,19 @@ B="$S/build.py"
   and every reference video has its own script and storyboard to read as an example
   (`Knowledge/videos/<slug>/storyboard.md`, or `<skill>/knowledge/storyboards/<slug>.md` on a PC without the
   library). Learn structure from them; never reuse their wording or design.
-- **Gates.** Brief, script, storyboard, then stop for the user's approval. Nothing is built before that. When the
+- **The storyboard is shown as pictures, and that is what the user approves.** Order: brief, script, `storyboard.md`
+  (the plan in words), then `motion_spec.json` with the layout of every scene, then `build.py board <project>`. It
+  writes `storyboard/storyboard.html` (one card per scene: a still drawn from the spec, time, words, what moves, your
+  images, how it leaves) and `storyboard/storyboard.jpg` (one sheet). Look at the sheet yourself first and fix what
+  is wrong (text outside the frame, an empty scene). Then send the user the sheet and the link to the page, and stop.
+  - Ask "What should change in the storyboard?" Do not offer a one-click "approve and build" as the main answer:
+    the user once approved by accident before looking. Building starts only after they say in words that it is
+    approved.
+  - Changes come by scene number ("S03 shorter", "swap S04 and S05"). Change the spec, run `board` again, show it
+    again. Repeat until approved.
+  - Nothing is built in After Effects (`ae`) before that approval. The spec, the prototype and the stills are
+    allowed before it: they are how the storyboard is drawn.
+- **Gates.** Brief, script, visual storyboard, then stop for the user's approval. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.
@@ -286,6 +299,7 @@ Tested by unpacking into an empty folder with a fresh work folder and building t
 | `build.py` | Build mode entry point: new, check, proto, ae, render, verify, assets, replace, sound, deliver. |
 | `spec.py` | Motion spec -> compiled spec (flat layers, whole-frame keys, one bezier per stretch); fonts; formats; carried elements, grow, whip, overlap, match cuts. |
 | `scene_links.py` | The build's link check: what carries across each scene change of a spec, empty frames, and the gate that stops an unlinked build. |
+| `board.py` | The visual storyboard: one still per scene from the spec, with words, moves and links, as a page and as one sheet. |
 | `proto.py`, `proto/player.html` | The browser prototype (one canvas, same maths as After Effects) and its frame capture. |
 | `ae/aectl.py` | Starts After Effects, runs a .jsx in it, waits for its log. |
 | `ae/build_from_spec.jsx`, `ae/lib.jsx` | The After Effects builder: comps, layers, exact-ease keys, slots, markers. |

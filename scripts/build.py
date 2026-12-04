@@ -3,6 +3,8 @@
   build.py new "<name>"                  make Projects/<slug>/ with a brief, script, storyboard and starter spec
   build.py check <project>               compile the spec; print lengths, scene links, warnings, reading times
   build.py proto <project> [--video]     write proto/index.html (and proto_<format>.mp4 with --video)
+  build.py board <project>               the storyboard as pictures: storyboard/storyboard.html and storyboard.jpg, one still per scene
+                                         drawn from the spec. The user approves THIS before `ae`.
   build.py ae <project> [--shots S02,S05] [--formats 9:16,1:1]
                                          build (or rebuild some shots of) the After Effects project
   build.py render <project> [--shots ..] [--format 9:16] [--proto]
@@ -301,6 +303,9 @@ def main(argv):
             cmd_check(proj, fmts)
         elif cmd == "proto":
             cmd_proto(proj, video, fmts)
+        elif cmd == "board":
+            import board
+            board.make(proj, cmd_check(proj)[0])
         elif cmd == "ae":
             cmd_ae(proj, shots, fmts)
         elif cmd == "render":

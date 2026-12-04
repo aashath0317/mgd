@@ -1,7 +1,7 @@
 # Storyboard: {{NAME}}
 
 One row per scene. Times in seconds and frames at the video's frame rate. The example storyboards of the brief's style
-(`<skill>/references/scripts.md` says where they are) show how many scenes, how long, and how each one leaves. **Stop here and get the user's approval before building.**
+(`<skill>/references/scripts.md` says where they are) show how many scenes, how long, and how each one leaves. This is the plan in words. After it comes the spec and `build.py board`, which draws it as pictures: **the user approves the pictures before anything is built in After Effects.**
 
 | # | Time (frames) | Length | Words (voice / on screen) | Picture | Shot type | Moves and easing (name the ease) | Transition out | Link to next scene (what carries across) | Sound | Music state | Colour / theme | Assets (slot names) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

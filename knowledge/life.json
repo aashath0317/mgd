@@ -1,0 +1,236 @@
+{
+ "built": "2026-12-04 20:19",
+ "styles": {
+  "01 SaaS UI Motion Graphics": {
+   "videos": 132,
+   "events_per_s": [
+    0.803,
+    0.88,
+    0.99
+   ],
+   "camera_moves_per_min": [
+    18.478,
+    22.551,
+    26.377
+   ],
+   "scene_changes_per_min": [
+    17.715,
+    21.297,
+    25.811
+   ],
+   "still_share": [
+    0.13,
+    0.143,
+    0.16
+   ],
+   "longest_still_s": [
+    2.24,
+    2.96,
+    3.55
+   ],
+   "event_gap_max_s": [
+    3.17,
+    4.04,
+    5.04
+   ]
+  },
+  "02 2D Character & Illustration": {
+   "videos": 22,
+   "events_per_s": [
+    0.59,
+    0.705,
+    0.902
+   ],
+   "camera_moves_per_min": [
+    14.499,
+    18.572,
+    22.053
+   ],
+   "scene_changes_per_min": [
+    14.715,
+    19.616,
+    23.746
+   ],
+   "still_share": [
+    0.124,
+    0.141,
+    0.182
+   ],
+   "longest_still_s": [
+    2.475,
+    3.1,
+    4.055
+   ],
+   "event_gap_max_s": [
+    3.515,
+    4.335,
+    7.12
+   ]
+  },
+  "03 3D & Isometric": {
+   "videos": 13,
+   "events_per_s": [
+    0.51,
+    0.79,
+    1.3
+   ],
+   "camera_moves_per_min": [
+    12.153,
+    16.769,
+    23.195
+   ],
+   "scene_changes_per_min": [
+    11.699,
+    13.498,
+    32.432
+   ],
+   "still_share": [
+    0.141,
+    0.154,
+    0.186
+   ],
+   "longest_still_s": [
+    1.94,
+    2.5,
+    3.29
+   ],
+   "event_gap_max_s": [
+    2.315,
+    4.88,
+    7.22
+   ]
+  },
+  "04 Mobile App Promo": {
+   "videos": 11,
+   "events_per_s": [
+    0.88,
+    1.07,
+    1.32
+   ],
+   "camera_moves_per_min": [
+    19.428,
+    22.008,
+    27.214
+   ],
+   "scene_changes_per_min": [
+    19.053,
+    25.96,
+    37.167
+   ],
+   "still_share": [
+    0.129,
+    0.14,
+    0.178
+   ],
+   "longest_still_s": [
+    1.57,
+    2.28,
+    3.36
+   ],
+   "event_gap_max_s": [
+    2.14,
+    2.76,
+    3.5
+   ]
+  },
+  "05 Collage Motion Graphics": {
+   "videos": 11,
+   "events_per_s": [
+    0.86,
+    1.06,
+    1.49
+   ],
+   "camera_moves_per_min": [
+    16.576,
+    20.689,
+    24.016
+   ],
+   "scene_changes_per_min": [
+    17.851,
+    24.307,
+    28.018
+   ],
+   "still_share": [
+    0.131,
+    0.144,
+    0.475
+   ],
+   "longest_still_s": [
+    2.16,
+    3.04,
+    4.0
+   ],
+   "event_gap_max_s": [
+    2.32,
+    3.4,
+    5.04
+   ]
+  },
+  "06 Kinetic Typography & Branding": {
+   "videos": 10,
+   "events_per_s": [
+    0.892,
+    0.965,
+    1.278
+   ],
+   "camera_moves_per_min": [
+    3.882,
+    16.877,
+    22.07
+   ],
+   "scene_changes_per_min": [
+    18.93,
+    32.352,
+    38.645
+   ],
+   "still_share": [
+    0.13,
+    0.134,
+    0.162
+   ],
+   "longest_still_s": [
+    2.022,
+    2.18,
+    2.31
+   ],
+   "event_gap_max_s": [
+    1.83,
+    2.46,
+    3.64
+   ]
+  },
+  "All styles": {
+   "videos": 199,
+   "events_per_s": [
+    0.77,
+    0.89,
+    1.01
+   ],
+   "camera_moves_per_min": [
+    16.769,
+    21.626,
+    25.115
+   ],
+   "scene_changes_per_min": [
+    17.214,
+    21.289,
+    26.33
+   ],
+   "still_share": [
+    0.13,
+    0.143,
+    0.168
+   ],
+   "longest_still_s": [
+    2.16,
+    2.84,
+    3.52
+   ],
+   "event_gap_max_s": [
+    2.96,
+    3.94,
+    5.16
+   ]
+  }
+ }
+}

@@ -5,6 +5,8 @@
   build.py proto <project> [--video]     write proto/index.html (and proto_<format>.mp4 with --video)
   build.py board <project>               the storyboard as pictures: storyboard/storyboard.html and storyboard.jpg, one still per scene
                                          drawn from the spec. The user approves THIS before `ae`.
+  build.py life <project> [--style 01]   is it alive or rigid: motion measured on the prototype and compared with the library,
+                                         scene by scene -> storyboard/life.md. Run it with `board`, before the user sees the storyboard.
   build.py ae <project> [--shots S02,S05] [--formats 9:16,1:1]
                                          build (or rebuild some shots of) the After Effects project
   build.py render <project> [--shots ..] [--format 9:16] [--proto]
@@ -295,6 +297,7 @@ def main(argv):
     music = opt(argv, "--music"); vo = opt(argv, "--vo"); restore = opt(argv, "--restore")
     video = flag(argv, "--video"); no_render = flag(argv, "--no-render"); proto = flag(argv, "--proto")
     voice = opt(argv, "--voice"); model = opt(argv, "--model"); lines = opt(argv, "--lines"); take = opt(argv, "--take"); only = opt(argv, "--only")
+    style = opt(argv, "--style")
     bundled = flag(argv, "--bundled"); no_sfx = flag(argv, "--no-sfx"); risers = flag(argv, "--risers")
     off = opt(argv, "--off"); on = opt(argv, "--on")
     proj = SP.project_dir(argv[0])
@@ -303,6 +306,9 @@ def main(argv):
             cmd_check(proj, fmts)
         elif cmd == "proto":
             cmd_proto(proj, video, fmts)
+        elif cmd == "life":
+            import life
+            life.report(proj, cmd_check(proj)[0], style)
         elif cmd == "board":
             import board
             board.make(proj, cmd_check(proj)[0])

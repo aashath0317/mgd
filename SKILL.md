@@ -90,6 +90,7 @@ B="$S/build.py"
 "$PY" "$B" new "Product name"      # Projects/<slug>/: brief.md, script.md, storyboard.md, starter motion_spec.json
 "$PY" "$B" check <project>          # compile the spec; lengths, scene links, empty frames, warnings
 "$PY" "$B" board <project>          # the storyboard as pictures (storyboard/storyboard.html + .jpg): the user approves this
+"$PY" "$B" life <project>           # alive or rigid: motion measured on the prototype against the library, scene by scene
 "$PY" "$B" proto <project>          # proto/index.html: scrub the timing in a browser
 "$PY" "$B" ae <project>             # build the After Effects project (--shots S03 rebuilds only that shot)
 "$PY" "$B" render <project>         # aerender, in parts -> renders/<slug> 16x9 preview.mp4 (no After Effects, or --proto: drawn by the prototype)
@@ -121,6 +122,14 @@ B="$S/build.py"
     again. Repeat until approved.
   - Nothing is built in After Effects (`ae`) before that approval. The spec, the prototype and the stills are
     allowed before it: they are how the storyboard is drawn.
+- **Measure whether it is alive, before the user sees it.** `build.py life <project> [--style 01]` draws the
+  prototype, measures it like a reference video and compares it with the library's videos of that style
+  (`storyboard/life.md`): picture events per second, whole-frame moves per minute, share of still frames, longest
+  wait between events, and the same per scene with every rigid scene named. The library's SaaS videos have about 22
+  whole-frame moves per minute and 14 % still frames; the user's first storyboard had 1 and 62 %, and looked rigid.
+  Fix the scenes it names (camera keys, parts arriving one after another, counters, lines that draw, shorter holds),
+  run it again, and show the user the storyboard only when no measure is on the rigid side, or say plainly which
+  still are. A held end card is expected to be still. Give the user the table with the storyboard.
 - **It must look like motion graphics, not like presentation slides.** Before showing the visual storyboard, check
   the sheet against this list and fix the spec where it fails (the user's first storyboard read as slides):
   - Slide look: a title centred at the top with a box centred under it, scene after scene; everything inside the
@@ -327,6 +336,7 @@ Tested by unpacking into an empty folder with a fresh work folder and building t
 | `spec.py` | Motion spec -> compiled spec (flat layers, whole-frame keys, one bezier per stretch); fonts; formats; carried elements, grow, whip, overlap, match cuts. |
 | `scene_links.py` | The build's link check: what carries across each scene change of a spec, empty frames, and the gate that stops an unlinked build. |
 | `board.py` | The visual storyboard: one still per scene from the spec, with words, moves and links, as a page and as one sheet. |
+| `life.py` | Liveliness: the first-pass measures on a project's prototype, compared with `life.json` (library numbers per style); rigid scenes named. |
 | `proto.py`, `proto/player.html` | The browser prototype (one canvas, same maths as After Effects) and its frame capture. |
 | `ae/aectl.py` | Starts After Effects, runs a .jsx in it, waits for its log. |
 | `ae/build_from_spec.jsx`, `ae/lib.jsx` | The After Effects builder: comps, layers, exact-ease keys, slots, markers. |

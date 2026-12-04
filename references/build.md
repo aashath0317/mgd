@@ -38,6 +38,7 @@ is not in it.
 | 3 | Storyboard in words | `storyboard.md`, one row per scene, every asset slot named, and for every scene change what carries into the next scene. | |
 | 4 | Design | Palette, type, shapes, motif. | |
 | 5 | Motion spec | `motion_spec.json` with every scene laid out. Run `check` and read its scene-link table. | `ae` refuses a spec whose scene changes are not linked. |
+| 5a | Alive or rigid | `life`: motion measured on the prototype against the library, scene by scene. Fix every scene it calls rigid, run again. | Do not show a storyboard whose measures are on the rigid side without saying so. |
 | 5b | Storyboard in pictures | `board`: `storyboard/storyboard.html` and `storyboard.jpg`, one still per scene drawn from the spec. Look at the sheet, fix what is wrong, send it to the user. Changes: edit the spec, run `board` again. | **Stop. The user approves the pictures, in words, before `ae`.** |
 | 6 | Prototype | `proto`. Scrub it frame by frame in the browser; fix timing here, it is the cheapest place. | |
 | 7 | After Effects build | `ae`. | |

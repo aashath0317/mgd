@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion training</title>
+<style>
+:root { --bg: #f4f5f8; --panel: #ffffff; --ink: #14162b; --soft: #5d6380; --line: #dfe2ec; --brand: #3d5afe; --brand-ink: #ffffff; --good: #12805c; --warn: #b25e00; --bad: #c0392b; --code: #eef0f7; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101219; --panel: #181b26; --ink: #eceef6; --soft: #9aa1bd; --line: #2a2e3f; --brand: #7d91ff; --brand-ink: #0c0e1a; --good: #4fd1a1; --warn: #f0a94a; --bad: #ff7b6b; --code: #222638; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+.wrap { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 100vh; }
+nav { background: var(--panel); border-right: 1px solid var(--line); padding: 20px 14px 40px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+nav h1 { font-size: 18px; margin: 0 6px 2px; } nav .sub { color: var(--soft); font-size: 13px; margin: 0 6px 14px; }
+nav h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); margin: 18px 6px 6px; font-weight: 600; }
+nav a { display: flex; gap: 8px; align-items: baseline; padding: 7px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; }
+nav a:hover { background: var(--code); } nav a.on { background: var(--brand); color: var(--brand-ink); }
+nav a .id { font-variant-numeric: tabular-nums; opacity: .7; font-size: 12.5px; } nav a .t { flex: 1; }
+nav a .m { font-size: 12px; white-space: nowrap; } nav a .m b { color: var(--good); } nav a.on .m b { color: inherit; }
+main { padding: 28px clamp(16px, 4vw, 48px) 80px; max-width: 1080px; }
+h2.title { font-size: 28px; line-height: 1.2; margin: 0 0 4px; } .lvl { color: var(--soft); font-size: 14px; margin-bottom: 14px; }
+h3 { font-size: 18px; margin: 34px 0 10px; }
+p { margin: 0 0 12px; max-width: 72ch; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+video { width: 100%; max-height: 62vh; border-radius: 10px; background: #000; display: block; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; }
+button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--brand); } button.on, button.go { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.frame { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--soft); }
+.sheet { display: block; margin-top: 12px; font-size: 14px; } img.sheet { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+ul, ol { margin: 0 0 12px; padding-left: 22px; max-width: 76ch; } li { margin-bottom: 7px; }
+.tw { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+td, th { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; } td:first-child { color: var(--soft); width: 34%; }
+code { background: var(--code); padding: 1px 6px; border-radius: 5px; font: 13.5px Consolas, "Cascadia Mono", monospace; overflow-wrap: anywhere; }
+.say { display: grid; gap: 8px; } .say div { background: var(--code); border-radius: 8px; padding: 9px 12px; font-size: 14.5px; }
+.q { margin-bottom: 18px; } .q .qq { font-weight: 600; margin-bottom: 6px; }
+.q label { display: block; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; font-size: 15px; }
+.q label.right { border-color: var(--good); } .q label.wrong { border-color: var(--bad); }
+.q .why { font-size: 14px; color: var(--soft); margin-top: 4px; display: none; } .q.done .why { display: block; }
+.score { font-weight: 600; margin-left: 10px; }
+.try { font-size: 14.5px; } .try .ok { color: var(--good); } .try .no { color: var(--warn); }
+.note { color: var(--soft); font-size: 14px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav { position: static; height: auto; max-height: 38vh; border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script src="course.js"></script>
+<script src="progress.js"></script>
+<script>
+(function () {
+var C = window.COURSE || { lessons: [], levels: {} }, P = (window.PROGRESS || {}).lessons || {};
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+var rich = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>"); };
+var store = function (k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+function quizMark(id) { var a = (P[id] || {}).quiz, b = store("quiz_" + id); if (a && (!b || a.score >= b.score)) return a; return b; }
+function state(l) {
+  var at = (P[l.id] || {}).attempts || [], passed = at.some(function (a) { return a.passed; }), q = quizMark(l.id);
+  return { tries: at.length, passed: passed, quiz: q, quizOk: q && q.score >= Math.ceil(q.of * 0.8) };
+}
+function nav(cur) {
+  var h = "<h1>Motion training</h1><div class='sub'>" + C.lessons.length + " lessons from the measured library</div>", lvl = 0;
+  C.lessons.forEach(function (l) {
+    if (l.level != lvl) { lvl = l.level; h += "<h2>Level " + lvl + ": " + esc(C.levels[lvl]) + "</h2>"; }
+    var s = state(l), m = (s.passed ? "<b>rebuilt</b>" : s.tries ? s.tries + " tries" : "") + (s.quiz ? " " + (s.quizOk ? "<b>quiz " : "quiz ") + s.quiz.score + "/" + s.quiz.of + (s.quizOk ? "</b>" : "") : "");
+    h += "<a href='#" + l.id + "' class='" + (l.id == cur ? "on" : "") + "'><span class='id'>" + l.id + "</span><span class='t'>" + esc(l.title) + "</span><span class='m'>" + m + "</span></a>";
+  });
+  document.getElementById("nav").innerHTML = h;
+}
+function rows(r) { return "<div class='tw'><table>" + r.map(function (x) { return "<tr><td>" + esc(x[0]) + "</td><td>" + esc(x[1]) + "</td></tr>"; }).join("") + "</table></div>"; }
+function show(id) {
+  var l = C.lessons.filter(function (x) { return x.id == id; })[0] || C.lessons[0];
+  if (!l) { document.getElementById("main").innerHTML = "<p>No lessons yet. Run <code>train.py lessons</code>.</p>"; return; }
+  nav(l.id);
+  var e = l.example, at = (P[l.id] || {}).attempts || [], h = "";
+  h += "<h2 class='title'>" + l.id + " " + esc(l.title) + "</h2><div class='lvl'>Level " + l.level + ": " + esc(C.levels[l.level]) + "</div><p>" + esc(l.idea) + "</p>";
+  h += "<h3>Reference</h3><div class='card'><video id='v' src='" + encodeURI(l.dir + "/reference.mp4") + "' loop muted playsinline controls></video>" +
+       "<div class='bar'><button data-r='0.25'>0.25x</button><button data-r='0.5'>0.5x</button><button data-r='1' class='on'>1x</button>" +
+       "<button id='prev'>&#9664; frame</button><button id='next'>frame &#9654;</button><button id='jump' class='go'>Go to the start of the move</button><span class='frame' id='fr'></span></div>" +
+       "<div class='note' style='margin-top:8px'>" + esc(e.name) + " (" + esc(e.year) + ", " + esc(e.category) + "), " + esc(e.tc) + ", frames " + e.f0 + " to " + e.f1 + " at " + e.fps + " fps.</div>" +
+       "<a class='sheet' href='" + encodeURI(l.dir + "/reference.jpg") + "' target='_blank'><img class='sheet' loading='lazy' alt='Frames of the reference' src='" + encodeURI(l.dir + "/reference.jpg") + "'></a></div>";
+  h += "<h3>What to watch</h3><ul>" + l.watch.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>";
+  h += "<h3>Measured numbers</h3><div class='card'>" + rows(l.numbers) + "</div><p class='note' style='margin-top:8px'>These numbers are a recipe that reproduces the measured motion. The designer's own keyframes may have been different.</p>" +
+       "<h3>In the library</h3><div class='card'>" + rows(l.library_rows) + "</div>";
+  h += "<h3>Rebuild it in After Effects</h3><ol>" + l.steps.map(function (s) { return "<li>" + rich(s) + "</li>"; }).join("") + "</ol>";
+  h += "<h3>Practice</h3><p>Say one of these to Claude in this project:</p><div class='say'><div>start practice " + l.id + "</div><div>check my rebuild of " + l.id + "</div><div>show me the answer for " + l.id + "</div></div>" +
+       "<p class='note' style='margin-top:10px'>" + esc(l.trust) + " Practice rebuilds are for learning: a real project uses your own assets and an original design.</p>";
+  if (at.length) h += "<div class='card try'>" + at.map(function (a) { return "<div>Try " + a.n + " (" + esc(a.date) + "): <span class='" + (a.passed ? "ok" : "no") + "'>" + a.ok + " of " + a.checks + " checks match, " + a.close + " close, " + a.off + " off" + (a.passed ? ", passed" : "") + "</span> &middot; <a href='" + encodeURI(a.report) + "'>report</a>" + (a.fix && a.fix.length && !a.passed ? "<ul>" + a.fix.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") + "</div>"; }).join("") + "</div>";
+  h += "<h3>Quiz</h3><div id='quiz'>" + l.quiz.map(function (q, i) { return "<div class='q' data-a='" + q.answer + "'><div class='qq'>" + (i + 1) + ". " + esc(q.q) + "</div>" + q.options.map(function (o, j) { return "<label><input type='radio' name='q" + i + "' value='" + j + "'> " + esc(o) + "</label>"; }).join("") + "<div class='why'>" + esc(q.why) + "</div></div>"; }).join("") + "</div>" +
+       "<button class='go' id='mark'>Check my answers</button><span class='score' id='score'></span>";
+  if (l.more && l.more.length) h += "<h3>More examples</h3><ul>" + l.more.map(function (m) { return "<li>" + esc(m.name) + " at " + esc(m.tc) + " (frame " + m.f0 + ") &middot; <a href='" + encodeURI(m.digest) + "'>its numbers</a></li>"; }).join("") + "</ul>";
+  var M = document.getElementById("main"); M.innerHTML = h; window.scrollTo(0, 0);
+  var v = document.getElementById("v"), fr = document.getElementById("fr"), step = 1 / e.fps, start = Math.max(0, (e.f0 - e.clip_first_frame) / e.fps);
+  var tick = function () { fr.textContent = "frame " + (e.clip_first_frame + Math.round(v.currentTime * e.fps)) + " of the video"; };
+  v.addEventListener("timeupdate", tick); v.addEventListener("seeked", tick); v.play().catch(function () {});
+  Array.prototype.forEach.call(M.querySelectorAll("button[data-r]"), function (b) { b.onclick = function () { v.playbackRate = +b.dataset.r; Array.prototype.forEach.call(M.querySelectorAll("button[data-r]"), function (x) { x.className = x == b ? "on" : ""; }); v.play(); }; });
+  document.getElementById("prev").onclick = function () { v.pause(); v.currentTime = Math.max(0, v.currentTime - step); };
+  document.getElementById("next").onclick = function () { v.pause(); v.currentTime = Math.min(v.duration || 1e9, v.currentTime + step); };
+  document.getElementById("jump").onclick = function () { v.pause(); v.currentTime = start + step * 0.3; };
+  document.getElementById("mark").onclick = function () {
+    var qs = M.querySelectorAll(".q"), right = 0, all = true;
+    Array.prototype.forEach.call(qs, function (q) {
+      var c = q.querySelector("input:checked"), a = +q.dataset.a; if (!c) { all = false; return; }
+      Array.prototype.forEach.call(q.querySelectorAll("label"), function (lb, j) { lb.className = j == a ? "right" : (j == +c.value ? "wrong" : ""); });
+      q.className = "q done"; if (+c.value == a) right++;
+    });
+    if (!all) { document.getElementById("score").textContent = "Answer every question first."; return; }
+    document.getElementById("score").textContent = right + " of " + qs.length + " right";
+    store("quiz_" + l.id, { score: right, of: qs.length, date: new Date().toISOString().slice(0, 16).replace("T", " ") }); nav(l.id);
+  };
+}
+window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+---
+name: mgd
+description: MGD, the motion graphic designer. Make original SaaS and product motion-graphics videos in After Effects from a brief, using timings, easing curves, transitions and scene links measured from about 200 professional reference videos. Use when the user wants a video, promo, explainer or ad made or changed - brief, script, storyboard, motion spec, browser prototype, After Effects project built by script, render check against the spec, asset request, swapping placeholders for the real images, sound, and delivery in several formats. Also use to analyse or break down a reference video frame by frame and sound by sound (cuts, element moves with After Effects ease values, stagger, camera, what ties each scene to the next, text, colour, beat grid, sound effects, voiceover), to answer how a move, transition, easing or pacing was done, to add videos to the library, update the playbook or stats, search techniques, or check the analyzer's accuracy. It also has lessons, practice checks and quizzes, used only when the user asks to be taught.
+---
+
+# MGD: Motion Graphic Designer
+
+The skill's name is `mgd` (until 2026-12-04 it was `motion-video-analyzer`). The user starts it with "use mgd" or `/mgd`.
+
+**What this skill is for, in this order:**
+
+1. **Making videos (the main job).** The user gives a brief; you do the work: script, storyboard, spec, After Effects
+   build, check, sound, delivery. Go to "Making a video (build mode)". The user does not animate anything by hand.
+2. **Analysing reference videos** and keeping the knowledge base that build mode takes its numbers from.
+3. **Training mode**, only when the user asks to be taught. Never offer a lesson, a practice or a quiz when the user
+   asked for a video, and never make the user study before a video is made.
+
+Scripts measure; you read the result and write. A model cannot watch a video, so never describe timing, easing or
+sound from looking at frames alone: run the analyzer and quote its numbers, with frame numbers.
+
+## First, on any PC: what is here
+
+The skill is a folder, so it works on any PC and with any Claude account. What a PC can do depends on what is
+installed on it. Find out before anything else, with any Python 3.10 or newer (`python`, or `py -3` on Windows):
+
+```bash
+S="$HOME/.claude/skills/mgd/scripts"
+python "$S/setup.py"                 # check only: what this PC has, what works here, the work folder, the Python to use
+python "$S/setup.py" --install       # once per PC: the Python packages for build mode (200 MB download, 500 MB on disk) into <work folder>/.mva/venv
+python "$S/setup.py" --root "<folder>"   # where projects are kept (default: <home>/Motion Videos)
+PY="$(python "$S/setup.py" --python)"    # the Python to run every other script with
+```
+
+- **A new PC** (the check says the Python or its packages are missing): tell the user what is missing and that
+  `--install` downloads about 200 MB of Python packages, and wait for a yes. Python itself, ffmpeg, a browser,
+  After Effects and fonts are the user's to install: say which are missing, with the command the check prints.
+- **No After Effects on this PC:** say so once, before the build. `build.py render` then draws the video with the
+  browser prototype: the same spec, timing and layout, but no After Effects project to hand-edit, and `ae` and
+  `verify` are not available. Script, storyboard, sound and delivery work the same.
+- **No reference video library on this PC:** videos are made from the knowledge packed with the skill
+  (`<skill>/knowledge/`: PLAYBOOK.md, STATS.md, eases.json, measured on about 200 videos). Analysing new videos and
+  training mode are not available there; say so if asked, do not try.
+- **Names used below.** `ROOT` is the work folder the check prints. `Projects/` and `Knowledge/` are folders in it.
+  Where this file says `Knowledge/PLAYBOOK.md` and the PC has no library of its own, read `<skill>/knowledge/PLAYBOOK.md`.
+- Settings: `<skill>/config.json` holds the defaults; `<skill>/config.local.json` holds this PC's own values (work
+  folder, Python, After Effects folder, library folders) and is written by `setup.py`.
+- Keep heavy files in the work folder, not in the user profile. Ask before installing anything large.
+
+## Commands (analyzer: needs the reference library and its tools on this PC)
+
+```bash
+"$PY" "$S/mva.py" setup                       # once: OCR languages, face model, Demucs weights
+"$PY" "$S/mva.py" analyze "<video.mp4>"       # one video (add --force to redo, --no-audio to skip sound)
+"$PY" "$S/mva.py" batch                        # every video in the library not analysed yet; resumes; run in the background
+"$PY" "$S/mva.py" index                        # rebuild Knowledge/INDEX.md
+"$PY" "$S/mva.py" links                        # what ties each scene to the next, for every analysed video (no new decode; run kb after)
+"$PY" "$S/mva.py" kb --clips 6                 # rebuild STATS.md, PLAYBOOK.md, techniques.json, gallery.html (+ 6 loop clips per technique)
+"$PY" "$S/scriptboard.py"                      # script + storyboard of every analysed video, and Knowledge/SCRIPTS.md (structure per style)
+"$PY" "$S/mva.py" find "zoom transition"       # technique search: every example with time, frame sheet and clip (add --clips 6 to cut clips)
+"$PY" "$S/calibrate.py" --blur                 # accuracy check against a clip with known answers -> Knowledge/_calibration/report.md
+```
+
+Speed: about 2 seconds of work per second of video (first video in a run is slower: models load once). The moves
+stage runs on several processor cores (`"workers"` in config.json, default 5) while the sound stage runs on the graphics card.
+Run `batch` in the background; it skips videos that already have `analysis.json` and keeps Windows awake while it runs.
+
+## The knowledge base (Knowledge/)
+
+`kb` rebuilds everything from the `analysis.json` files and the lessons in each `breakdown.md`, so run it after new
+videos or new breakdowns. Nothing is appended twice: a technique is one row with "seen in N videos".
+
+| File | What it is |
+|---|---|
+| `INDEX.md` | Every analysed video. |
+| `STATS.md` | Medians overall, per category, per year, strong against the contrast set; reposts and showreels listed. |
+| `PLAYBOOK.md` | Easing library, transitions, how scenes are linked (section 2b), entrances, exits, stagger, camera, text, photo slots, colour, sound, lessons. The notes block at the top is hand-written and kept. |
+| `SCRIPTS.md`, `videos/<slug>/storyboard.md` | How scripts are built per style (length, words, beats, brand and call-to-action timing, end cards), and the script and storyboard of every video. Built by `scriptboard.py`; beat names are guesses. |
+| `gallery.html` | Browse techniques with frames and loop clips. Open it in a browser. |
+| `techniques.json`, `clips/`, `reels.json` | The search index, the loop clips, and which showreel shot came from which video. |
+
+Reposts (same picture, same length) count once. Showreels and compilations are matched back to their sources and kept
+out of the numbers. The contrast set is only used for the strong-against-weak table.
+
+## Making a video (build mode)
+
+Read `references/build.md` first: it has the order of work, the spec format and the limits. Short version:
+
+```bash
+B="$S/build.py"
+"$PY" "$B" new "Product name"      # Projects/<slug>/: brief.md, script.md, storyboard.md, starter motion_spec.json
+"$PY" "$B" check <project>          # compile the spec; lengths, scene links, empty frames, warnings
+"$PY" "$B" proto <project>          # proto/index.html: scrub the timing in a browser
+"$PY" "$B" ae <project>             # build the After Effects project (--shots S03 rebuilds only that shot)
+"$PY" "$B" render <project>         # aerender, in parts -> renders/<slug> 16x9 preview.mp4 (no After Effects, or --proto: drawn by the prototype)
+"$PY" "$B" verify <project>         # After Effects values against the spec, render against the prototype
+"$PY" "$B" assets <project>         # asset_request.md: which images to send, with a picture of each slot
+"$PY" "$B" replace <project>        # images from assets/inbox into their slots, with size / crop / face checks
+"$PY" "$B" voices                   # the ElevenLabs voices on the user's account
+"$PY" "$B" voice <project> --voice <id>   # one voice clip per script line with ElevenLabs -> audio/vo/
+"$PY" "$B" sfx <project>            # the effects the cues need, with ElevenLabs -> audio/sfx/<kind>.wav
+"$PY" "$B" sound <project>          # cues from the motion, effects from audio/sfx/, measured mix (--music, --vo, --no-sfx)
+"$PY" "$B" deliver <project>        # masters, other formats, captions, QA.md
+```
+
+- **Script and storyboard per style.** Before writing either, read `references/scripts.md`: the script formula for
+  each style (SaaS UI, 2D character, 3D and isometric, mobile app promo, collage, kinetic typography and branding,
+  logo promo or brand reveal), with word budgets and seconds per beat. The numbers are in `Knowledge/SCRIPTS.md`,
+  and every reference video has its own script and storyboard to read as an example
+  (`Knowledge/videos/<slug>/storyboard.md`, or `<skill>/knowledge/storyboards/<slug>.md` on a PC without the
+  library). Learn structure from them; never reuse their wording or design.
+- **Gates.** Brief, script, storyboard, then stop for the user's approval. Nothing is built before that. When the
+  user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
+  what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
+- **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.
+  Take eases and timings from the knowledge base (`"ease": "kb:entrance/expo-out"`, `Knowledge/eases.json`, `STATS.md`).
+- **Scenes are linked.** In the reference videos something nearly always carries from one scene into the next
+  (`PLAYBOOK.md` section 2b). A spec is held to that: `check` prints what carries across every scene change, and `ae`
+  stops when a scene change has no link or when too few of them carry content. Use a carried element (`carry`), a
+  shape that grows into the next background (`grow`), a `match_cut`, then `whip`, `overlap`, `push`, `zoom`.
+  A push or a zoom between two unrelated layouts links by motion only: the scenes still look unrelated.
+  Plan the links in the storyboard (its "Link to next scene" column), not afterwards.
+- **Real assets only.** Every logo, product screen and photo is an asset slot with a labelled placeholder. After the
+  build, run `assets` and give the user the table. Never draw a logo or a screen for a real brand.
+- **After Effects.** The scripts start After Effects if it is closed, build into the project's own .aep, back it up
+  first, and stop if the open project has unsaved changes. After Effects refuses a script while another one runs
+  (a panel that runs scripts, the user working in it) and shows "Attempt was made to run a second script": the
+  request is sent again by itself up to 3 times; if the message stays open, ask the user to click OK and run again. Tell the user before a full rebuild: hand edits are lost
+  (the backup keeps them); `--shots` rebuilds only the shots named.
+- **Verify, then say what was measured.** Report the numbers from `verify/report_*.md` and look at the
+  `compare_<shot>.jpg` sheets. Fix the largest difference first; stop after 5 rounds and say what is left.
+- **Voice and sound effects come from ElevenLabs or from the user. Never from the bundled effect kit** (the user
+  finds it poor; `--bundled` exists only for when they ask for it). Ask once, at the brief: generate with
+  ElevenLabs, or will they send files?
+  - ElevenLabs needs the environment variable `ELEVENLABS_API_KEY`, set by the user themselves (`setup.py` says
+    whether it is there). Never ask for the key in chat, never print it. Every call uses the user's credits: say
+    what will be generated (how many lines, how many effects) before running, and do not regenerate without a reason.
+  - Voice: `build.py voices`, then one script line in two voices (`voice <project> --voice <id> --lines L1 --take a`)
+    for the user to choose, then the full run. One clip per script line; a line longer than its slot means the
+    shot is re-timed, never the voice stretched.
+  - Effects: `build.py sfx <project>` makes one file per kind the cues need (`audio/sfx/<kind>.wav`). A kind that
+    comes back silent is reported: change its prompt in `audio/sfx/prompts.json` (concrete, literal wording) and
+    run again.
+  - Files from the user: voice as `audio/vo.wav` or `audio/vo/<line id>.wav`, effects as `audio/sfx/<kind>.wav`,
+    music as `audio/music.*`. `build.py sound` lists which kinds are still missing.
+  - Music: ask the user for a track (or, if they want it generated, the `ae-code-motion-ad` skill has an ElevenLabs
+    music script). Confirm the licence before delivery.
+- **Every effect is a separate part.** `sound` writes each placed effect as its own file (`audio/parts/NN fFFFF
+  <kind>.wav`) and `deliver` puts each on its own layer in After Effects (`AUDIO sfx ...`), next to `AUDIO voice`,
+  `AUDIO music` and the muted finished mix. When the user does not want a sound, switch it off by its frame:
+  `build.py sound <project> --off 290` (it stays off on later runs; `--on 290` or `--on all` brings it back),
+  then `deliver` again. Give the user the cue table from `SOUND.md` so they can name what to remove.
+- **No automatic riser.** A rising "shhh" into the logo is not added (the user disliked it). Only with `--risers`,
+  and only when the user asks for one.
+- **Sound check.** You cannot hear. Give the user the loudness numbers and the five moments from `SOUND.md` to
+  check by ear.
+- Tested end to end on `Projects/pipeline-test` (a made-up sample product, test images in the slots) and on
+  `Projects/pipeline-test-linked`: the same four scenes with every scene change linked (a carried dot, a whip,
+  a grow, a match cut). Compare the two to see what the links do.
+
+## Training mode
+
+Only when the user asks to be taught ("teach me", "next lesson", "start practice", "check my rebuild", "quiz me").
+The user's goal is finished videos made by you, so do not suggest training on your own. It needs the reference
+video library on this PC (the lessons cut their clips from it): `setup.py` says whether it is there.
+
+Read `references/training.md` first. The course is `D:/Motion Graphic Training/Training/index.html` (23 lessons in
+5 levels, from one eased move to linked scenes); each lesson is also `Training/lessons/<id> .../lesson.md`.
+
+```bash
+T="$S/train.py"
+"$PY" "$T" lessons                  # build or refresh every lesson and the course page (after kb, or after new videos)
+"$PY" "$T" candidates L06 --n 8     # the most typical examples of a lesson on one sheet; then: pin L06 3
+"$PY" "$T" list                     # lessons, practice tries, quiz results          (next: the next lesson to do)
+"$PY" "$T" show L03                 # print one lesson
+"$PY" "$T" start L03                # After Effects practice project: placeholders at rest, plus the reference clip
+"$PY" "$T" check L03 [render.mp4]   # measure the rebuild against the reference -> practice/L03/attempts/NN/report.md
+"$PY" "$T" answer L03 [--ae]        # the worked answer (prototype and video; --ae builds it in After Effects)
+"$PY" "$T" quiz L03 [--answers 2,1,4,3,1]
+"$PY" "$T" calibrate                # how exact the check is -> Knowledge/_calibration/training/report.md
+```
+
+- **One lesson at a time.** Give the idea, the reference (video, time, frames), the measured numbers and the steps.
+  You cannot watch the clip: quote numbers and look at `reference.jpg`.
+- **Check, then say what was measured.** `check` renders the *saved* practice project (ask the user to save first)
+  or takes a file. Report the rows marked OFF first with both numbers, then the fixes in the report's order. Look at
+  `compare.jpg` and `curves.png` before answering.
+- **Say how far the check can be trusted.** Each lesson states whether its check is by measurement, partly, or by
+  eye (from `calibrate`). Moves of one element are measured to about a frame; text reveals and counters are read
+  from letters and are rough; links are inferred. A pass means "no difference the measurement can see".
+- **Quiz in chat:** `quiz <id>` prints questions and answers. Ask one at a time, give the reason after each answer,
+  then record the result with `--answers`.
+- **References are chosen by eye.** The most typical example by numbers is often a poor one to look at. Use
+  `candidates`, look at the sheet, `pin`, then read the lesson's numbers again.
+- Practice rebuilds are one short move or scene change with placeholder shapes, for learning only.
+
+## What one analysis writes
+
+| File | What it is |
+|---|---|
+| `digest.md` | Every number on one page of tables. **Read this first.** It is written so a cheaper model can write the breakdown from it. |
+| `analysis.json` | The same numbers in full (every move, every text line, every sound hit). |
+| `timeline.png` | Motion, brightness, camera and sound on one time axis, with cuts and beats marked. |
+| `sheets/overview.jpg` | A few frames from every shot. |
+| `sheets/shot_NN.jpg` | Every Nth frame of one shot, each labelled with frame number and time. |
+| `sheets/trans_NN.jpg` | Every frame across one transition. |
+| `links.md` | One row per scene change: what carries across it (an element that stays, a shape that grows, a match, motion, colour). Labels are `(inferred)`. |
+| `sheets/move_mNNN.jpg` | One element's move, cropped to it. |
+| `_work/` | Stage caches (delete to free space; `gray.raw` is the largest). |
+
+## Writing a breakdown (one video at a time)
+
+1. Read `digest.md`. Look at `timeline.png` and `sheets/overview.jpg`.
+2. Look at the transition sheets and the move sheets the digest lists. Confirm or correct each `type guess`.
+   Read `links.md` and confirm on the sheets what carries across each scene change; add what the measurement cannot
+   see (the same character or device in a new framing, a link in meaning between two lines).
+3. Write `breakdown.md` in the video's folder. Quote numbers with their frame (`#482`). Mark anything you judge
+   from looking as `(inferred)`. Never state a number the analyzer did not produce.
+4. A cheaper model can do steps 1-3 for many videos in parallel; give it this section and the video's folder.
+
+## How far to trust each number
+
+Read `references/measuring.md` before quoting accuracy. Short version, from the calibration clip:
+
+- **Exact (to the frame):** hard cuts, flash cuts, shot lengths, pacing, animation on 2s, theme flips, specs.
+- **Good:** move start (about 1 frame), easing family, travel distance, scale and rotation amounts, stagger gap and order,
+  camera zoom and its easing, tempo and beat grid (about 20 ms), sound-effect start times (about 20 ms), voiceover words.
+- **Rough:** length of an eased move (a slow tail hides in the noise, so the fitted length can be off by a few frames
+  while the motion still matches), ducking depth and its attack/release, text reveal easing, counters.
+- **Weak:** the *kind* of a sound effect (named right for about half). Give the time and let the user listen.
+- **Scene links (inferred):** found from small frames. On a test video with known links the main link of each scene
+  change was found for 3 of 3 (whip, grow, match cut); a carried dot 26 px wide that moves was not seen at all, and a
+  big zoom with a content swap hides an element that stays. By eye on samples of 7 per link from the library: "element stays" 7 of 7 right,
+  "shape grows" 5 of 7 (the others were panels or unclear), "no link" 6 of 7, "match" 3 of 7. The direction in
+  "motion carries" cannot be judged from stills. So quote "match" as a maybe, and treat the content share as rough.
+- **Inferred, always say so:** transition names beyond cut/dissolve/flash, typeface, rig type, plugins, music genre, script structure.
+
+Each move carries a confidence (`high` / `medium` / `low`) and notes such as "start hidden" or "camera moving".
+Moves measured while the camera moves, with heavy motion blur, or with overlapping elements are the least reliable.
+
+## Rules
+
+- Easing comes as a cubic-bezier plus After Effects values: `out` = ease leaving the first key, `in` = ease arriving at
+  the second key, influence in %, speed as a multiple of the average speed of the move. See `references/ae-ease.md`.
+- Several (start, length, curve) triples describe the same eased motion. The fit prefers the simplest one (speed 0 at
+  both keys, whole frames). Do not present the bezier as "the" original keyframes; present it as a recipe that
+  reproduces the motion.
+- Sound-effect kinds are guesses from the signal. You cannot hear. Say so.
+- Photo slots are faces only. Add product shots, screenshots and logos yourself from the sheets.
+- Reference videos are for learning. Rebuild at most one short move with placeholder assets for practice; real
+  projects use the user's own brand assets and original designs. Never invent a logo or UI for a real brand.
+
+## After changing any script
+
+Run `calibrate.py --blur` and compare with the previous `Knowledge/_calibration/report.md`. A change that makes a
+row worse is not finished.
+
+## Moving the skill to another PC
+
+```bash
+"$PY" "$S/pack.py"        # ROOT/Portable/mgd.zip and INSTALL.md
+```
+
+The zip holds the skill, a snapshot of the knowledge base (playbook, statistics, eases), the sound effects and the
+face model. It does not hold reference videos, analyses, clips, projects or this PC's settings. On the other PC it
+is unzipped into `<home>/.claude/skills/` and `setup.py` is run. Re-pack after `kb` so the snapshot is current.
+Tested by unpacking into an empty folder with a fresh work folder and building the starter project there.
+
+## Scripts
+
+| Script | Job |
+|---|---|
+| `setup.py`, `mva_config.py` | What this PC has and what works on it; the one-time install for build mode; where the work folder, the Python and After Effects are. Standard library only. |
+| `pack.py` | One zip of the skill with the knowledge snapshot, for another PC. |
+| `mva.py` | Entry point: setup, analyze, batch, index. Writes digest, analysis, sheets. |
+| `shots.py` | Pass 1: one low-res decode; per-frame activity, camera estimate, brightness, content-replaced share. |
+| `scenes.py` | Cuts, transitions, shots, bursts of motion, events, holds, camera moves, pacing. |
+| `links.py` | What carries across each scene change (element stays, shape grows, match, motion, colour), from the pass-1 frames. Writes `links.md`. |
+| `motion.py` | Pass 2: element moves per burst (change energy, footprint, corner tracks), stagger groups, sequences. |
+| `easing.py` | Curve fitting: bezier, named easings, hidden-start fit, spring tail, After Effects ease conversion. |
+| `color.py`, `text.py`, `assets.py` | Palette and gradients; OCR, text timing, reveals, counters; photo slots. |
+| `audio.py`, `speech.py` | Demucs stems, beat grid, sound effects, loudness, ducking; Whisper transcript and picture/voice sync. |
+| `sheets.py` | Contact sheets, timeline, clips. |
+| `calib_render.py`, `calibrate.py` | The test clip with known answers and the accuracy report. |
+| `kb.py` | Knowledge base: stats, playbook, technique index, clips, gallery, `eases.json`. |
+| `scriptboard.py` | Script and storyboard of every video from its analysis (voice lines, scenes, on-screen text, moves, links, guessed beats); `SCRIPTS.md` per style. |
+| `build.py` | Build mode entry point: new, check, proto, ae, render, verify, assets, replace, sound, deliver. |
+| `spec.py` | Motion spec -> compiled spec (flat layers, whole-frame keys, one bezier per stretch); fonts; formats; carried elements, grow, whip, overlap, match cuts. |
+| `scene_links.py` | The build's link check: what carries across each scene change of a spec, empty frames, and the gate that stops an unlinked build. |
+| `proto.py`, `proto/player.html` | The browser prototype (one canvas, same maths as After Effects) and its frame capture. |
+| `ae/aectl.py` | Starts After Effects, runs a .jsx in it, waits for its log. |
+| `ae/build_from_spec.jsx`, `ae/lib.jsx` | The After Effects builder: comps, layers, exact-ease keys, slots, markers. |
+| `ae/dump_values.jsx`, `verify.py` | Reads back every animated value; compares values and picture with the spec. |
+| `assets_req.py`, `ae/replace_assets.jsx` | Asset request table; image checks and crops; placeholder swap. |
+| `gen_audio.py` | Voice (one clip per script line) and sound effects (one per kind) from ElevenLabs; standard library only; key from `ELEVENLABS_API_KEY`. |
+| `sound.py`, `deliver.py`, `ae/add_audio.jsx` | Sound pass; masters, formats, captions, QA checklist. |
+| `train.py` | Training mode entry point: lessons, candidates, pin, start, check, answer, quiz, calibrate. |
+| `curriculum.py` | The lessons: what to pick from the library, the rebuild plan, the After Effects steps, the worked answer as a spec. |
+| `practice.py` | What a clip shows as one record, and the row-by-row comparison of a rebuild with its reference. |
+| `train/course.html`, `ae/practice_reference.jsx` | The course page; puts the reference clip into a practice project. |
+
+What was taken from reanimate (github.com/niazmorshed2007/reanimate) and what was replaced: `references/reanimate-notes.md`.

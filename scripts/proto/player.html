@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__ - timing prototype</title>
+<style>
+__FONTFACES__
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0f1115; color: #d7dae0; font: 13px/1.4 system-ui, "Segoe UI", sans-serif; }
+#stage { display: flex; justify-content: center; padding: 16px 16px 8px; }
+#c { max-width: 100%; max-height: calc(100vh - 150px); background: #000; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+#bar { max-width: 1280px; margin: 0 auto; padding: 0 16px 16px; }
+#row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+button, select { background: #1c2028; color: #d7dae0; border: 1px solid #2c323d; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+button:hover { background: #262c37; }
+button.on { background: #3b5bff; border-color: #3b5bff; color: #fff; }
+#tl { width: 100%; height: 46px; display: block; cursor: pointer; border-radius: 6px; background: #171a21; }
+#info { font-variant-numeric: tabular-nums; min-width: 300px; }
+#hint { color: #7d8594; margin-left: auto; }
+body.capture { background: #000; }
+body.capture #stage { padding: 0; }
+body.capture #c { max-width: none; max-height: none; box-shadow: none; }
+body.capture #bar { display: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="bar">
+  <canvas id="tl"></canvas>
+  <div id="row">
+    <button id="play">Play</button>
+    <button id="prev" title="one frame back (left arrow)">&#9664;</button>
+    <button id="next" title="one frame forward (right arrow)">&#9654;</button>
+    <select id="speed"><option value="1">1x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option><option value="0.1">0.1x</option></select>
+    <button id="loop" class="on">Loop</button>
+    <span id="shots"></span>
+    <span id="info"></span>
+    <span id="hint">space: play, arrows: frame, click the bar: jump</span>
+  </div>
+</div>
+<script>const SPEC = __SPEC__;</script>
+<script>
+"use strict";
+// One draw(frame) function. Keys, eases and transforms are the same numbers the After Effects build uses.
+const C = document.getElementById("c"), X = C.getContext("2d");
+const W = SPEC.W, H = SPEC.H, FPS = SPEC.fps, TOTAL = SPEC.frames;
+C.width = W; C.height = H;
+const CAPTURE = new URLSearchParams(location.search).has("capture");
+if (CAPTURE) document.body.classList.add("capture");
+
+function bez(e, t) {
+  if (t <= 0) return 0; if (t >= 1) return 1;
+  let lo = 0, hi = 1, u = 0.5;
+  for (let i = 0; i < 40; i++) {
+    u = (lo + hi) / 2;
+    const x = 3 * (1 - u) * (1 - u) * u * e[0] + 3 * (1 - u) * u * u * e[2] + u * u * u;
+    if (x < t) lo = u; else hi = u;
+  }
+  u = (lo + hi) / 2;
+  return 3 * (1 - u) * (1 - u) * u * e[1] + 3 * (1 - u) * u * u * e[3] + u * u * u;
+}
+function val(p, f) {
+  if (!p) return null;
+  if (!p.keys) return p.v;
+  const K = p.keys;
+  if (f <= K[0].f) return K[0].v;
+  if (f >= K[K.length - 1].f) return K[K.length - 1].v;
+  for (let i = 0; i < K.length - 1; i++) {
+    const a = K[i], b = K[i + 1];
+    if (f >= a.f && f < b.f) {
+      if (a.e === "hold") return a.v;
+      const s = bez(a.e, (f - a.f) / (b.f - a.f));
+      return Array.isArray(a.v) ? a.v.map((x, k) => x + (b.v[k] - x) * s) : a.v + (b.v - a.v) * s;
+    }
+  }
+  return K[K.length - 1].v;
+}
+const css = (c, a) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a === undefined ? 1 : a})`;
+
+// ---------------------------------------------------------------- per-shot layer tables
+const EVERY = SPEC.shots.concat(SPEC.carry ? [SPEC.carry] : []);     // the carried elements are one more comp, above every shot
+for (const sh of EVERY) { sh.by = {}; for (const l of sh.layers) sh.by[l.id] = l; sh.cv = null; }
+function matrix(sh, l, f, memo) {
+  if (memo[l.id]) return memo[l.id];
+  const p = l.p, sc = val(p.scale, f), an = val(p.anchor, f);
+  const m = new DOMMatrix();
+  m.translateSelf(val(p.x, f), val(p.y, f)).rotateSelf(val(p.rot, f)).scaleSelf(sc[0] / 100, sc[1] / 100).translateSelf(-an[0], -an[1]);
+  let alpha = val(p.opacity, f) / 100, M = m;
+  if (l.parent) { const q = matrix(sh, sh.by[l.parent], f, memo); M = q.m.multiply(m); alpha *= q.alpha; }   // a group's opacity carries to its children
+  return memo[l.id] = { m: M, alpha, ws: Math.sqrt(Math.abs(M.a * M.d - M.b * M.c)) };
+}
+function shapePath(x, l, f) {
+  x.beginPath();
+  if (l.type === "rect") { const s = val(l.p.size, f), r = Math.min(val(l.p.radius, f), s[0] / 2, s[1] / 2); x.roundRect(-s[0] / 2, -s[1] / 2, s[0], s[1], Math.max(0, r)); }
+  else if (l.type === "ellipse") { const s = val(l.p.size, f); x.ellipse(0, 0, Math.max(0, s[0] / 2), Math.max(0, s[1] / 2), 0, 0, Math.PI * 2); }
+  else if (l.type === "path") pathInto(x, l.path);
+  else if (l.type === "slot") maskPath(x, l);
+}
+function pathInto(x, P) {
+  const v = P.v, n = v.length;
+  x.moveTo(v[0][0], v[0][1]);
+  const seg = (a, b) => x.bezierCurveTo(v[a][0] + P.o[a][0], v[a][1] + P.o[a][1], v[b][0] + P.i[b][0], v[b][1] + P.i[b][1], v[b][0], v[b][1]);
+  for (let i = 1; i < n; i++) seg(i - 1, i);
+  if (P.closed) { seg(n - 1, 0); x.closePath(); }
+}
+function pathLength(P) {
+  if (P.len) return P.len;
+  const v = P.v, n = v.length; let len = 0;
+  const seg = (a, b) => { let px = v[a][0], py = v[a][1];
+    for (let k = 1; k <= 40; k++) { const u = k / 40, w = 1 - u,
+      x = w * w * w * v[a][0] + 3 * w * w * u * (v[a][0] + P.o[a][0]) + 3 * w * u * u * (v[b][0] + P.i[b][0]) + u * u * u * v[b][0],
+      y = w * w * w * v[a][1] + 3 * w * w * u * (v[a][1] + P.o[a][1]) + 3 * w * u * u * (v[b][1] + P.i[b][1]) + u * u * u * v[b][1];
+      len += Math.hypot(x - px, y - py); px = x; py = y; } };
+  for (let i = 1; i < n; i++) seg(i - 1, i);
+  if (P.closed) seg(n - 1, 0);
+  return P.len = len;
+}
+function maskPath(x, l) {
+  const w = l.w, h = l.h;
+  if (l.mask.shape === "circle") x.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+  else if (l.mask.shape === "rounded") x.roundRect(-w / 2, -h / 2, w, h, Math.min(l.mask.radius, w / 2, h / 2));
+  else x.rect(-w / 2, -h / 2, w, h);
+}
+function counterText(c, v) {
+  let s = v.toFixed(c.decimals), parts = s.split(".");
+  if (c.thousands) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, c.thousands);
+  return c.prefix + parts.join(".") + c.suffix;
+}
+const IMG = {}, SLOTCV = {};
+// A slot is flattened first (like its comp in After Effects), then drawn as one picture, so opacity and blur act on the whole.
+function slotCanvas(sid) {
+  if (SLOTCV[sid]) return SLOTCV[sid];
+  const S = SPEC.slots[sid], pw = S.px[0], ph = S.px[1], cv = document.createElement("canvas"); cv.width = pw; cv.height = ph;
+  const x = cv.getContext("2d"); x.textRendering = "geometricPrecision";
+  if (S.placed && IMG[sid] && IMG[sid].complete && IMG[sid].naturalWidth) x.drawImage(IMG[sid], 0, 0, pw, ph);
+  else for (const q of S.placeholder) {
+    if (q.t === "rect") { x.beginPath(); x.roundRect(q.x - q.w / 2, q.y - q.h / 2, q.w, q.h, q.r || 0); if (q.fill) { x.fillStyle = css(q.fill); x.fill(); } if (q.stroke) { x.strokeStyle = css(q.stroke); x.lineWidth = q.sw; x.stroke(); } }
+    else if (q.t === "ellipse") { x.beginPath(); x.ellipse(q.x, q.y, q.w / 2, q.h / 2, 0, 0, Math.PI * 2); x.fillStyle = css(q.fill); x.fill(); }
+    else if (q.t === "text") { x.font = `${q.size}px "F_${q.font}"`; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = css(q.fill); x.fillText(q.text, q.x, q.y); }
+  }
+  return SLOTCV[sid] = cv;
+}
+// The mask is cut into a copy of the slot picture, so a blur softens the masked edge too (masks come before effects).
+const MASKED = {};
+function drawSlot(x, l) {
+  const src = slotCanvas(l.slot), key = l.slot + "|" + l.mask.shape + "|" + l.mask.radius + "|" + l.w;
+  let cv = MASKED[key];
+  if (!cv) {
+    cv = MASKED[key] = document.createElement("canvas"); cv.width = src.width; cv.height = src.height;
+    const m = cv.getContext("2d"); m.translate(src.width / 2, src.height / 2); m.scale(src.width / l.w, src.height / l.h);
+    m.beginPath(); maskPath(m, l); m.clip(); m.drawImage(src, -l.w / 2, -l.h / 2, l.w, l.h);
+  }
+  x.imageSmoothingQuality = "high"; x.drawImage(cv, -l.w / 2, -l.h / 2, l.w, l.h);
+}
+let TMP = null;
+function drawLayer(x0, sh, l, f, memo) {
+  if (l.type === "null" || l.matteOnly || f < l.in || f >= l.out) return;
+  const t = matrix(sh, l, f, memo), p = l.p;
+  if (t.alpha <= 0.0005) return;
+  // After Effects draws a layer whole and then applies its opacity. With a stroke over a fill, or a shadow, drawing each
+  // part half-transparent would look different, so such a layer is drawn opaque on a spare canvas and laid in as one.
+  const whole = t.alpha < 0.999 && l.type !== "slot" && (l.shadow || (p.fill && p.stroke));
+  let x = x0;
+  if (whole) { if (!TMP) { TMP = document.createElement("canvas"); TMP.width = W; TMP.height = H; } x = TMP.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); t.draw = 1; }
+  x.save();
+  if (l.matte) { const ml = sh.by[l.matte], mt = matrix(sh, ml, f, memo); x.setTransform(mt.m); shapePath(x, ml, f); x.clip(); }
+  x.setTransform(t.m); x.globalAlpha = whole ? 1 : Math.min(1, t.alpha); x.textRendering = "geometricPrecision";
+  const blur = p.blur ? val(p.blur, f) : 0;
+  if (blur > 0.05) x.filter = `blur(${(blur * 0.3 * t.ws).toFixed(2)}px)`;
+  const shadow = () => { if (!l.shadow) return; const s = l.shadow; x.shadowColor = css(s.color, s.opacity / 100); x.shadowBlur = s.blur / 2 * t.ws; x.shadowOffsetX = s.x * t.ws; x.shadowOffsetY = s.y * t.ws; };
+  const noShadow = () => { x.shadowColor = "transparent"; };
+  if (l.type === "slot") drawSlot(x, l);
+  else if (l.type === "text") {
+    const T = l.text; let str = T.text;
+    if (l.counter) str = counterText(l.counter, val(p.value, f));
+    if (p.chars) str = str.substr(0, Math.floor(val(p.chars, f) + 0.37));
+    x.font = `${T.size}px "F_${T.fontKey}"`; x.textAlign = T.align; x.textBaseline = "alphabetic"; x.letterSpacing = (T.tracking / 1000 * T.size) + "px";
+    x.fillStyle = css(val(p.fill, f)); shadow(); x.fillText(str, 0, 0);
+  } else {
+    shapePath(x, l, f);
+    const fill = val(p.fill, f), stroke = val(p.stroke, f), sw = val(p.strokeWidth, f);
+    if (fill) { x.fillStyle = css(fill); shadow(); x.fill(); noShadow(); }
+    if (stroke && sw > 0) {
+      x.strokeStyle = css(stroke); x.lineWidth = sw; x.lineJoin = "round"; x.lineCap = l.cap === "butt" ? "butt" : "round";
+      if (l.type === "path" && p.trimEnd) { const len = pathLength(l.path), a = val(p.trimStart, f) / 100, b = val(p.trimEnd, f) / 100;
+        if (b - a <= 0.0005) { x.restore(); return; }
+        x.setLineDash([len * (b - a), len * 2]); x.lineDashOffset = -len * a; }
+      if (!fill) shadow();
+      x.stroke();
+    }
+  }
+  x.restore();
+  if (whole) { x0.save(); x0.setTransform(1, 0, 0, 1, 0, 0); x0.globalAlpha = Math.min(1, t.alpha); x0.drawImage(TMP, 0, 0); x0.restore(); }
+}
+function drawShot(sh, f) {
+  if (!sh.cv) { sh.cv = document.createElement("canvas"); sh.cv.width = W; sh.cv.height = H; }
+  const x = sh.cv.getContext("2d");
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = "none";
+  if (sh.overlay) x.clearRect(0, 0, W, H); else { x.fillStyle = css(sh.bg); x.fillRect(0, 0, W, H); }
+  const memo = {};
+  for (const l of sh.layers) drawLayer(x, sh, l, f, memo);
+  return sh.cv;
+}
+function draw(F) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
+  X.fillStyle = css(SPEC.bg); X.fillRect(0, 0, W, H);
+  for (const sh of SPEC.shots) {
+    if (F < sh.start || F >= sh.start + sh.frames) continue;
+    const cv = drawShot(sh, F - sh.start), m = sh.main || {};
+    const x = m.x ? val(m.x, F) : W / 2, y = m.y ? val(m.y, F) : H / 2, s = m.scale ? val(m.scale, F) : [100, 100], o = m.opacity ? val(m.opacity, F) : 100;
+    if (o <= 0.05) continue;
+    X.setTransform(new DOMMatrix().translateSelf(x, y).scaleSelf(s[0] / 100, s[1] / 100).translateSelf(-W / 2, -H / 2));
+    X.globalAlpha = o / 100; X.drawImage(cv, 0, 0);
+  }
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
+  if (SPEC.carry) X.drawImage(drawShot(SPEC.carry, F), 0, 0);
+}
+
+// ---------------------------------------------------------------- for the build scripts
+window.renderAt = F => { draw(F); return true; };
+window.frameJpeg = (F, q) => { draw(F); return C.toDataURL("image/jpeg", q || 0.93).split(",")[1]; };
+// where each asset slot is biggest and fully visible: [{slot, layer, shot, frame (global), box [x, y, w, h], opacity}]
+window.slotBoxes = () => {
+  const out = [];
+  for (const sh of EVERY) for (const l of sh.layers) {
+    if (l.type !== "slot") continue;
+    let best = null;
+    for (let f = 0; f < sh.dur; f++) {
+      const t = matrix(sh, l, f, {}); if (f < l.in || f >= l.out) continue;
+      const pts = [[-l.w / 2, -l.h / 2], [l.w / 2, -l.h / 2], [l.w / 2, l.h / 2], [-l.w / 2, l.h / 2]].map(q => t.m.transformPoint(new DOMPoint(q[0], q[1])));
+      const xs = pts.map(q => q.x), ys = pts.map(q => q.y), box = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+      const inside = box[0] >= -2 && box[1] >= -2 && box[0] + box[2] <= W + 2 && box[1] + box[3] <= H + 2;
+      const score = t.alpha * box[2] * box[3] * (inside ? 1 : 0.3);
+      if (!best || score > best.score * 1.0001) best = { slot: l.slot, layer: l.id, shot: sh.id, frame: sh.start + f, box, opacity: t.alpha, score, first: sh.start + l.in, last: sh.start + Math.min(l.out, sh.dur) - 1 };
+    }
+    if (best) out.push(best);
+  }
+  return out;
+};
+const loads = Object.values(SPEC.fonts).map((f, i) => document.fonts.load(`20px "F_${Object.keys(SPEC.fonts)[i]}"`));
+for (const [sid, S] of Object.entries(SPEC.slots)) if (S.placed) { const im = new Image(); IMG[sid] = im; loads.push(new Promise(r => { im.onload = im.onerror = r; })); im.src = "../assets/placed/" + S.placed + "?v=" + (SPEC.stamp || 0); }
+window.ready = Promise.all(loads).then(() => { draw(START); return true; });
+
+// ---------------------------------------------------------------- the player
+let START = Math.max(0, Math.min(TOTAL - 1, +(new URLSearchParams(location.search).get("f") || 0)));
+if (!CAPTURE) {
+  let F = START, playing = false, t0 = 0, f0 = 0, speed = 1, loop = true;
+  const $ = id => document.getElementById(id), tl = $("tl"), TX = tl.getContext("2d");
+  const tc = f => { const s = f / FPS; return `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, "0")}`; };
+  function shotAt(f) { let cur = SPEC.shots[0]; for (const s of SPEC.shots) if (f >= s.start) cur = s; return cur; }
+  function timeline() {
+    const w = tl.width = tl.clientWidth * devicePixelRatio, h = tl.height = 46 * devicePixelRatio, k = w / TOTAL;
+    TX.clearRect(0, 0, w, h);
+    SPEC.shots.forEach((s, i) => { TX.fillStyle = i % 2 ? "#232936" : "#1c212c"; TX.fillRect(s.start * k, 0, s.dur * k, h);
+      TX.fillStyle = "#8b93a3"; TX.font = `${11 * devicePixelRatio}px system-ui`; TX.fillText(s.id + " " + s.name, s.start * k + 6, 14 * devicePixelRatio);
+      if (s.tr_out) { TX.fillStyle = "rgba(59,91,255,.45)"; TX.fillRect(s.tr_out.at * k, 0, s.tr_out.dur * k, h); } });
+    if (SPEC.carry) { TX.fillStyle = "#b98cff";        // when a carried element is on screen
+      for (const l of SPEC.carry.layers) if (l.type !== "null") TX.fillRect(l.in * k, h * 0.42, (l.out - l.in) * k, Math.max(1, devicePixelRatio)); }
+    TX.fillStyle = "#f5b945"; for (const c of SPEC.cues) TX.fillRect(c.f * k, h * 0.55, Math.max(1, devicePixelRatio), h * 0.3);
+    TX.fillStyle = "#3ecf8e"; for (const l of SPEC.script) TX.fillRect(l.at * k, h * 0.88, l.dur * k, h * 0.12);
+    TX.fillStyle = "#fff"; TX.fillRect(F * k - devicePixelRatio, 0, 2 * devicePixelRatio, h);
+  }
+  const linkAt = f => { const l = (SPEC.links || []).find(l => Math.abs(l.at - f) <= 12); return l ? `  ·  link ${l.from} > ${l.to}: ${(l.content.concat(l.motion).join(", ")) || "none"}` : ""; };
+  function show() { draw(F); const s = shotAt(F); $("info").textContent = `frame ${F} / ${TOTAL - 1}  ·  ${tc(F)}  ·  ${s.id} ${s.name} (local ${F - s.start})${linkAt(F)}`; timeline(); }
+  function tick(now) { if (!playing) return;
+    let f = f0 + Math.floor((now - t0) / 1000 * FPS * speed);
+    if (f >= TOTAL) { if (loop) { f0 = 0; t0 = now; f = 0; } else { f = TOTAL - 1; playing = false; $("play").textContent = "Play"; } }
+    if (f !== F) { F = f; show(); } requestAnimationFrame(tick); }
+  function play(on) { playing = on; $("play").textContent = on ? "Pause" : "Play"; if (on) { if (F >= TOTAL - 1) F = 0; f0 = F; t0 = performance.now(); requestAnimationFrame(tick); } }
+  function go(f) { play(false); F = Math.max(0, Math.min(TOTAL - 1, f)); show(); }
+  $("play").onclick = () => play(!playing); $("prev").onclick = () => go(F - 1); $("next").onclick = () => go(F + 1);
+  $("speed").onchange = e => { speed = +e.target.value; if (playing) { f0 = F; t0 = performance.now(); } };
+  $("loop").onclick = e => { loop = !loop; e.target.classList.toggle("on", loop); };
+  tl.onclick = e => go(Math.floor(e.offsetX / tl.clientWidth * TOTAL));
+  for (const s of SPEC.shots) { const b = document.createElement("button"); b.textContent = s.id; b.title = s.name; b.onclick = () => go(s.start); $("shots").appendChild(b); $("shots").append(" "); }
+  addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); play(!playing); } else if (e.code === "ArrowLeft") go(F - (e.shiftKey ? 10 : 1)); else if (e.code === "ArrowRight") go(F + (e.shiftKey ? 10 : 1)); });
+  addEventListener("resize", timeline);
+  window.ready.then(show);
+}
+</script>
+</body>
+</html>

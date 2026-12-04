@@ -1,0 +1,3852 @@
+{
+ "built": "2026-12-04 14:22",
+ "videos": 199,
+ "defaults": {
+  "entrance_ms": 563.4,
+  "exit_ms": 484.2,
+  "stagger_ms": 170.0,
+  "transition_ms": 1084.5,
+  "ms_per_word": 720.0,
+  "shots_per_min": 15.1,
+  "sfx_per_min": 56.0,
+  "sfx_offset_ms": 9.0,
+  "voice_over_music_lu": 8.9,
+  "loudness_lufs": -15.2,
+  "voice_words_per_s": 2.8,
+  "links": {
+   "content_share_p25": 0.053,
+   "content_share_median": 0.111,
+   "content_share_p75": 0.186,
+   "motion_only_share_p25": 0.438,
+   "motion_only_share_median": 0.6,
+   "motion_only_share_p75": 0.714,
+   "none_share_p25": 0.0,
+   "none_share_median": 0.0,
+   "none_share_p75": 0.071,
+   "bg_carries_share_p25": 0.538,
+   "bg_carries_share_median": 0.688,
+   "bg_carries_share_p75": 0.842,
+   "weak_only_share_p25": 0.154,
+   "weak_only_share_median": 0.231,
+   "weak_only_share_p75": 0.348,
+   "videos": 197
+  }
+ },
+ "eases": {
+  "move/anticipation": {
+   "bezier": [
+    0.14,
+    0.0,
+    0.16,
+    0.98
+   ],
+   "ms": 876,
+   "videos": 192,
+   "moves": 1191,
+   "overshoot_pct": 0.6,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.14,
+      0.0,
+      0.16,
+      0.98
+     ],
+     "ms": 876,
+     "videos": 192,
+     "moves": 1191
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.18,
+      0.0,
+      0.17,
+      0.92
+     ],
+     "ms": 560,
+     "videos": 183,
+     "moves": 937
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.28,
+      0.0,
+      0.17,
+      0.93
+     ],
+     "ms": 1440,
+     "videos": 149,
+     "moves": 511
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.41,
+      -0.3,
+      0.37,
+      0.54
+     ],
+     "ms": 300,
+     "videos": 141,
+     "moves": 330
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.51,
+      -0.03,
+      0.66,
+      0.0
+     ],
+     "ms": 160,
+     "videos": 38,
+     "moves": 51
+    }
+   }
+  },
+  "move/back/overshoot": {
+   "bezier": [
+    0.57,
+    0.0,
+    0.49,
+    1.0
+   ],
+   "ms": 880,
+   "videos": 186,
+   "moves": 916,
+   "overshoot_pct": 6.1,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.57,
+      0.0,
+      0.49,
+      1.0
+     ],
+     "ms": 880,
+     "videos": 186,
+     "moves": 916
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.53,
+      0.09,
+      0.64,
+      1.0
+     ],
+     "ms": 567,
+     "videos": 183,
+     "moves": 766
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.62,
+      0.0,
+      0.27,
+      1.0
+     ],
+     "ms": 1480,
+     "videos": 146,
+     "moves": 463
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.56,
+      0.23,
+      0.59,
+      1.21
+     ],
+     "ms": 320,
+     "videos": 106,
+     "moves": 234
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.65,
+      0.0,
+      0.32,
+      1.0
+     ],
+     "ms": 132,
+     "videos": 44,
+     "moves": 56
+    }
+   }
+  },
+  "move/strong ease-in": {
+   "bezier": [
+    0.77,
+    0.05,
+    0.93,
+    0.48
+   ],
+   "ms": 267,
+   "videos": 184,
+   "moves": 907,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.77,
+      0.05,
+      0.93,
+      0.48
+     ],
+     "ms": 267,
+     "videos": 184,
+     "moves": 907
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.75,
+      0.07,
+      0.88,
+      0.35
+     ],
+     "ms": 480,
+     "videos": 142,
+     "moves": 409
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.86,
+      0.0,
+      0.94,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 122,
+     "moves": 277
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.96,
+      0.13,
+      0.73,
+      0.09
+     ],
+     "ms": 800,
+     "videos": 20,
+     "moves": 22
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.95,
+      0.22,
+      0.34,
+      0.09
+     ],
+     "ms": 1680,
+     "videos": 14,
+     "moves": 17
+    }
+   }
+  },
+  "move/ease-in": {
+   "bezier": [
+    0.5,
+    0.1,
+    0.83,
+    0.49
+   ],
+   "ms": 280,
+   "videos": 181,
+   "moves": 826,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.5,
+      0.1,
+      0.83,
+      0.49
+     ],
+     "ms": 280,
+     "videos": 181,
+     "moves": 826
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.48,
+      0.1,
+      0.83,
+      0.58
+     ],
+     "ms": 457,
+     "videos": 151,
+     "moves": 516
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.49,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 97,
+     "moves": 189
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.63,
+      0.0,
+      0.81,
+      0.74
+     ],
+     "ms": 880,
+     "videos": 56,
+     "moves": 78
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.57,
+      0.14,
+      0.36,
+      0.38
+     ],
+     "ms": 1694,
+     "videos": 46,
+     "moves": 64
+    }
+   }
+  },
+  "move/ease-out": {
+   "bezier": [
+    0.16,
+    0.31,
+    0.45,
+    0.86
+   ],
+   "ms": 480,
+   "videos": 179,
+   "moves": 774,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.16,
+      0.31,
+      0.45,
+      0.86
+     ],
+     "ms": 480,
+     "videos": 179,
+     "moves": 774
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.14,
+      0.38,
+      0.47,
+      0.88
+     ],
+     "ms": 300,
+     "videos": 168,
+     "moves": 634
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.17,
+      0.0,
+      0.38,
+      1.0
+     ],
+     "ms": 840,
+     "videos": 94,
+     "moves": 165
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.57,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 88,
+     "moves": 165
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.19,
+      0.18,
+      0.37,
+      0.97
+     ],
+     "ms": 1600,
+     "videos": 64,
+     "moves": 90
+    }
+   }
+  },
+  "move/near-linear": {
+   "bezier": [
+    0.42,
+    0.88,
+    0.6,
+    0.18
+   ],
+   "ms": 305,
+   "videos": 174,
+   "moves": 704,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.42,
+      0.88,
+      0.6,
+      0.18
+     ],
+     "ms": 305,
+     "videos": 174,
+     "moves": 704
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.52,
+      0.84,
+      0.61,
+      0.23
+     ],
+     "ms": 445,
+     "videos": 155,
+     "moves": 459
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.63,
+      0.94,
+      0.4,
+      0.08
+     ],
+     "ms": 880,
+     "videos": 52,
+     "moves": 62
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.65,
+      0.97,
+      0.26,
+      -0.02
+     ],
+     "ms": 1720,
+     "videos": 39,
+     "moves": 51
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.51,
+      0.88,
+      0.58,
+      0.03
+     ],
+     "ms": 169,
+     "videos": 24,
+     "moves": 42
+    }
+   }
+  },
+  "move/strong ease-out": {
+   "bezier": [
+    0.17,
+    0.56,
+    0.21,
+    0.92
+   ],
+   "ms": 480,
+   "videos": 159,
+   "moves": 464,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.17,
+      0.56,
+      0.21,
+      0.92
+     ],
+     "ms": 480,
+     "videos": 159,
+     "moves": 464
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.09,
+      0.3,
+      0.18,
+      1.0
+     ],
+     "ms": 290,
+     "videos": 150,
+     "moves": 420
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.22,
+      0.0,
+      0.09,
+      1.0
+     ],
+     "ms": 840,
+     "videos": 90,
+     "moves": 145
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.2,
+      1.0
+     ],
+     "ms": 144,
+     "videos": 83,
+     "moves": 144
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.25,
+      0.22,
+      0.12,
+      1.0
+     ],
+     "ms": 1560,
+     "videos": 65,
+     "moves": 99
+    }
+   }
+  },
+  "move/ease-in-out": {
+   "bezier": [
+    0.49,
+    0.0,
+    0.46,
+    1.0
+   ],
+   "ms": 520,
+   "videos": 147,
+   "moves": 343,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.49,
+      0.0,
+      0.46,
+      1.0
+     ],
+     "ms": 520,
+     "videos": 147,
+     "moves": 343
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.48,
+      0.0,
+      0.44,
+      1.0
+     ],
+     "ms": 880,
+     "videos": 109,
+     "moves": 235
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.73,
+      0.0,
+      0.17,
+      1.0
+     ],
+     "ms": 291,
+     "videos": 91,
+     "moves": 151
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.56,
+      0.0,
+      0.37,
+      1.0
+     ],
+     "ms": 1520,
+     "videos": 80,
+     "moves": 140
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.76,
+      0.0,
+      0.23,
+      1.0
+     ],
+     "ms": 134,
+     "videos": 68,
+     "moves": 125
+    }
+   }
+  },
+  "move/ease-in-out (fast start)": {
+   "bezier": [
+    0.48,
+    0.0,
+    0.11,
+    1.0
+   ],
+   "ms": 560,
+   "videos": 143,
+   "moves": 361,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.48,
+      0.0,
+      0.11,
+      1.0
+     ],
+     "ms": 560,
+     "videos": 143,
+     "moves": 361
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.5,
+      0.0,
+      0.12,
+      1.0
+     ],
+     "ms": 880,
+     "videos": 142,
+     "moves": 400
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.56,
+      0.0,
+      0.11,
+      1.0
+     ],
+     "ms": 1480,
+     "videos": 114,
+     "moves": 221
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.55,
+      0.0,
+      0.01,
+      1.0
+     ],
+     "ms": 301,
+     "videos": 68,
+     "moves": 104
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.52,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ms": 143,
+     "videos": 38,
+     "moves": 54
+    }
+   }
+  },
+  "entrance/expo-out": {
+   "bezier": [
+    0.14,
+    0.88,
+    0.16,
+    0.98
+   ],
+   "ms": 920,
+   "videos": 131,
+   "moves": 287,
+   "overshoot_pct": 0.3,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.14,
+      0.88,
+      0.16,
+      0.98
+     ],
+     "ms": 920,
+     "videos": 131,
+     "moves": 287
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.21,
+      0.99,
+      0.21,
+      0.94
+     ],
+     "ms": 520,
+     "videos": 128,
+     "moves": 254
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.12,
+      0.91,
+      0.12,
+      1.05
+     ],
+     "ms": 1480,
+     "videos": 125,
+     "moves": 229
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.24,
+      1.02,
+      0.09,
+      0.94
+     ],
+     "ms": 320,
+     "videos": 64,
+     "moves": 100
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.11,
+      1.01,
+      0.27,
+      1.0
+     ],
+     "ms": 96,
+     "videos": 23,
+     "moves": 30
+    }
+   }
+  },
+  "entrance/strong ease-out": {
+   "bezier": [
+    0.21,
+    0.7,
+    0.21,
+    0.89
+   ],
+   "ms": 503,
+   "videos": 125,
+   "moves": 249,
+   "overshoot_pct": 0.3,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.21,
+      0.7,
+      0.21,
+      0.89
+     ],
+     "ms": 503,
+     "videos": 125,
+     "moves": 249
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.23,
+      0.67,
+      0.16,
+      0.89
+     ],
+     "ms": 320,
+     "videos": 93,
+     "moves": 179
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.21,
+      0.76,
+      0.23,
+      0.9
+     ],
+     "ms": 880,
+     "videos": 81,
+     "moves": 130
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.2,
+      0.79,
+      0.23,
+      0.88
+     ],
+     "ms": 1440,
+     "videos": 51,
+     "moves": 71
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.2,
+      0.0,
+      0.2,
+      1.0
+     ],
+     "ms": 144,
+     "videos": 21,
+     "moves": 32
+    }
+   }
+  },
+  "move/expo-in": {
+   "bezier": [
+    0.78,
+    0.12,
+    0.88,
+    -0.19
+   ],
+   "ms": 280,
+   "videos": 114,
+   "moves": 234,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.78,
+      0.12,
+      0.88,
+      -0.19
+     ],
+     "ms": 280,
+     "videos": 114,
+     "moves": 234
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.74,
+      0.09,
+      0.84,
+      -0.1
+     ],
+     "ms": 440,
+     "videos": 95,
+     "moves": 149
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.7,
+      0.0,
+      0.84,
+      0.0
+     ],
+     "ms": 144,
+     "videos": 85,
+     "moves": 140
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.86,
+      0.05,
+      0.65,
+      -0.25
+     ],
+     "ms": 780,
+     "videos": 12,
+     "moves": 12
+    },
+    "over 1200 ms": {
+     "bezier": [
+      1.0,
+      0.16,
+      0.34,
+      -0.25
+     ],
+     "ms": 1480,
+     "videos": 4,
+     "moves": 4
+    }
+   }
+  },
+  "move/linear": {
+   "bezier": [
+    0.04,
+    0.0,
+    0.96,
+    1.0
+   ],
+   "ms": 480,
+   "videos": 105,
+   "moves": 273,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.04,
+      0.0,
+      0.96,
+      1.0
+     ],
+     "ms": 480,
+     "videos": 105,
+     "moves": 273
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.08,
+      0.0,
+      0.95,
+      1.0
+     ],
+     "ms": 320,
+     "videos": 88,
+     "moves": 201
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.03,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "ms": 851,
+     "videos": 61,
+     "moves": 104
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.99,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 52,
+     "moves": 94
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.03,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "ms": 1560,
+     "videos": 39,
+     "moves": 63
+    }
+   }
+  },
+  "entrance/anticipation": {
+   "bezier": [
+    0.52,
+    -0.42,
+    0.14,
+    0.7
+   ],
+   "ms": 516,
+   "videos": 104,
+   "moves": 181,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.52,
+      -0.42,
+      0.14,
+      0.7
+     ],
+     "ms": 516,
+     "videos": 104,
+     "moves": 181
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.54,
+      -0.4,
+      0.45,
+      0.1
+     ],
+     "ms": 280,
+     "videos": 90,
+     "moves": 149
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.5,
+      -0.37,
+      0.09,
+      0.9
+     ],
+     "ms": 880,
+     "videos": 85,
+     "moves": 115
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.46,
+      0.0,
+      0.08,
+      0.87
+     ],
+     "ms": 1560,
+     "videos": 50,
+     "moves": 66
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.6,
+      0.0,
+      0.73,
+      1.0
+     ],
+     "ms": 120,
+     "videos": 13,
+     "moves": 15
+    }
+   }
+  },
+  "entrance/ease-out": {
+   "bezier": [
+    0.28,
+    0.56,
+    0.44,
+    0.83
+   ],
+   "ms": 300,
+   "videos": 98,
+   "moves": 173,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.28,
+      0.56,
+      0.44,
+      0.83
+     ],
+     "ms": 300,
+     "videos": 98,
+     "moves": 173
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.3,
+      0.57,
+      0.3,
+      0.77
+     ],
+     "ms": 480,
+     "videos": 94,
+     "moves": 150
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.35,
+      0.64,
+      0.21,
+      0.74
+     ],
+     "ms": 920,
+     "videos": 40,
+     "moves": 44
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.35,
+      0.72,
+      0.31,
+      0.75
+     ],
+     "ms": 1580,
+     "videos": 32,
+     "moves": 44
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.58,
+      1.0
+     ],
+     "ms": 159,
+     "videos": 20,
+     "moves": 23
+    }
+   }
+  },
+  "entrance/back/overshoot": {
+   "bezier": [
+    0.29,
+    0.57,
+    0.24,
+    1.12
+   ],
+   "ms": 920,
+   "videos": 98,
+   "moves": 162,
+   "overshoot_pct": 4.7,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.29,
+      0.57,
+      0.24,
+      1.12
+     ],
+     "ms": 920,
+     "videos": 98,
+     "moves": 162
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.31,
+      0.89,
+      0.26,
+      1.24
+     ],
+     "ms": 1640,
+     "videos": 90,
+     "moves": 150
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.37,
+      0.62,
+      0.23,
+      0.98
+     ],
+     "ms": 560,
+     "videos": 86,
+     "moves": 126
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.34,
+      0.76,
+      0.64,
+      1.0
+     ],
+     "ms": 280,
+     "videos": 53,
+     "moves": 65
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.34,
+      0.0,
+      0.32,
+      1.0
+     ],
+     "ms": 135,
+     "videos": 29,
+     "moves": 38
+    }
+   }
+  },
+  "exit/strong ease-in": {
+   "bezier": [
+    0.83,
+    0.0,
+    0.95,
+    1.0
+   ],
+   "ms": 267,
+   "videos": 92,
+   "moves": 151,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.83,
+      0.0,
+      0.95,
+      1.0
+     ],
+     "ms": 267,
+     "videos": 92,
+     "moves": 151
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.69,
+      0.09,
+      0.84,
+      0.27
+     ],
+     "ms": 462,
+     "videos": 69,
+     "moves": 91
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.98,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 27,
+     "moves": 37
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.71,
+      0.11,
+      0.84,
+      0.11
+     ],
+     "ms": 800,
+     "videos": 10,
+     "moves": 10
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.9,
+      0.25,
+      0.81,
+      0.26
+     ],
+     "ms": 2040,
+     "videos": 5,
+     "moves": 5
+    }
+   }
+  },
+  "move/expo-out": {
+   "bezier": [
+    0.18,
+    1.01,
+    0.2,
+    0.94
+   ],
+   "ms": 507,
+   "videos": 91,
+   "moves": 184,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.18,
+      1.01,
+      0.2,
+      0.94
+     ],
+     "ms": 507,
+     "videos": 91,
+     "moves": 184
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.07,
+      1.13,
+      0.12,
+      0.91
+     ],
+     "ms": 302,
+     "videos": 91,
+     "moves": 174
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.2,
+      1.14,
+      0.23,
+      0.96
+     ],
+     "ms": 880,
+     "videos": 50,
+     "moves": 61
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.09,
+      1.0,
+      0.17,
+      1.0
+     ],
+     "ms": 132,
+     "videos": 41,
+     "moves": 65
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.23,
+      1.03,
+      0.05,
+      0.96
+     ],
+     "ms": 1424,
+     "videos": 18,
+     "moves": 21
+    }
+   }
+  },
+  "exit/back/overshoot": {
+   "bezier": [
+    0.83,
+    0.0,
+    0.41,
+    1.24
+   ],
+   "ms": 909,
+   "videos": 91,
+   "moves": 140,
+   "overshoot_pct": 12.8,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.83,
+      0.0,
+      0.41,
+      1.24
+     ],
+     "ms": 909,
+     "videos": 91,
+     "moves": 140
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.62,
+      0.15,
+      0.58,
+      1.25
+     ],
+     "ms": 560,
+     "videos": 90,
+     "moves": 135
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.88,
+      0.0,
+      0.23,
+      1.55
+     ],
+     "ms": 1520,
+     "videos": 68,
+     "moves": 97
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.44,
+      0.67,
+      0.49,
+      1.22
+     ],
+     "ms": 284,
+     "videos": 29,
+     "moves": 40
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.37,
+      0.0,
+      0.32,
+      1.0
+     ],
+     "ms": 144,
+     "videos": 10,
+     "moves": 11
+    }
+   }
+  },
+  "move/spring/bounce": {
+   "bezier": [
+    0.42,
+    0.0,
+    0.3,
+    1.23
+   ],
+   "ms": 880,
+   "videos": 88,
+   "moves": 143,
+   "overshoot_pct": 6.8,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.42,
+      0.0,
+      0.3,
+      1.23
+     ],
+     "ms": 880,
+     "videos": 88,
+     "moves": 143
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.35,
+      0.0,
+      0.37,
+      1.08
+     ],
+     "ms": 600,
+     "videos": 77,
+     "moves": 126
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.37,
+      0.0,
+      0.31,
+      1.14
+     ],
+     "ms": 1520,
+     "videos": 60,
+     "moves": 109
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.27,
+      -0.07,
+      0.18,
+      1.01
+     ],
+     "ms": 320,
+     "videos": 18,
+     "moves": 20
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.94,
+      -1.32,
+      0.62,
+      1.22
+     ],
+     "ms": 167,
+     "videos": 3,
+     "moves": 3
+    }
+   }
+  },
+  "exit/ease-in": {
+   "bezier": [
+    0.52,
+    0.12,
+    0.87,
+    0.66
+   ],
+   "ms": 253,
+   "videos": 74,
+   "moves": 104,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.52,
+      0.12,
+      0.87,
+      0.66
+     ],
+     "ms": 253,
+     "videos": 74,
+     "moves": 104
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.62,
+      0.24,
+      0.74,
+      0.44
+     ],
+     "ms": 440,
+     "videos": 33,
+     "moves": 40
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.37,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 13,
+     "moves": 16
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.37,
+      0.09,
+      0.87,
+      0.88
+     ],
+     "ms": 2080,
+     "videos": 10,
+     "moves": 10
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.41,
+      0.0,
+      0.97,
+      0.78
+     ],
+     "ms": 804,
+     "videos": 6,
+     "moves": 6
+    }
+   }
+  },
+  "entrance/near-linear": {
+   "bezier": [
+    0.19,
+    0.99,
+    0.73,
+    0.15
+   ],
+   "ms": 280,
+   "videos": 71,
+   "moves": 105,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.19,
+      0.99,
+      0.73,
+      0.15
+     ],
+     "ms": 280,
+     "videos": 71,
+     "moves": 105
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.48,
+      1.0,
+      0.84,
+      0.33
+     ],
+     "ms": 455,
+     "videos": 35,
+     "moves": 43
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.28,
+      0.95,
+      0.46,
+      0.09
+     ],
+     "ms": 880,
+     "videos": 10,
+     "moves": 10
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.15,
+      0.76,
+      0.22,
+      0.1
+     ],
+     "ms": 1563,
+     "videos": 8,
+     "moves": 8
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.3,
+      1.01,
+      0.53,
+      0.14
+     ],
+     "ms": 167,
+     "videos": 7,
+     "moves": 7
+    }
+   }
+  },
+  "move/ease-in-out (slow start)": {
+   "bezier": [
+    0.87,
+    0.0,
+    0.39,
+    1.0
+   ],
+   "ms": 534,
+   "videos": 66,
+   "moves": 110,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.87,
+      0.0,
+      0.39,
+      1.0
+     ],
+     "ms": 534,
+     "videos": 66,
+     "moves": 110
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.92,
+      0.0,
+      0.38,
+      1.0
+     ],
+     "ms": 880,
+     "videos": 62,
+     "moves": 85
+    },
+    "200-400 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      0.29,
+      1.0
+     ],
+     "ms": 280,
+     "videos": 53,
+     "moves": 71
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.92,
+      0.0,
+      0.36,
+      1.0
+     ],
+     "ms": 1654,
+     "videos": 48,
+     "moves": 60
+    },
+    "under 200 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      0.53,
+      1.0
+     ],
+     "ms": 138,
+     "videos": 43,
+     "moves": 56
+    }
+   }
+  },
+  "exit/near-linear": {
+   "bezier": [
+    0.28,
+    0.8,
+    0.68,
+    0.13
+   ],
+   "ms": 285,
+   "videos": 48,
+   "moves": 56,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.28,
+      0.8,
+      0.68,
+      0.13
+     ],
+     "ms": 285,
+     "videos": 48,
+     "moves": 56
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.52,
+      0.88,
+      0.71,
+      -0.01
+     ],
+     "ms": 440,
+     "videos": 21,
+     "moves": 24
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.71,
+      1.03,
+      0.46,
+      -0.18
+     ],
+     "ms": 1560,
+     "videos": 5,
+     "moves": 5
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.46,
+      1.04,
+      0.61,
+      0.0
+     ],
+     "ms": 823,
+     "videos": 5,
+     "moves": 5
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.35,
+      0.94,
+      0.0,
+      -0.07
+     ],
+     "ms": 169,
+     "videos": 2,
+     "moves": 2
+    }
+   }
+  },
+  "exit/anticipation": {
+   "bezier": [
+    0.24,
+    -0.3,
+    0.05,
+    0.9
+   ],
+   "ms": 880,
+   "videos": 45,
+   "moves": 62,
+   "overshoot_pct": 0.5,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.24,
+      -0.3,
+      0.05,
+      0.9
+     ],
+     "ms": 880,
+     "videos": 45,
+     "moves": 62
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.17,
+      -0.24,
+      0.35,
+      0.87
+     ],
+     "ms": 582,
+     "videos": 39,
+     "moves": 50
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.41,
+      -0.28,
+      0.63,
+      0.41
+     ],
+     "ms": 280,
+     "videos": 29,
+     "moves": 30
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.45,
+      -0.1,
+      0.09,
+      0.87
+     ],
+     "ms": 1500,
+     "videos": 25,
+     "moves": 32
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.6,
+      0.0,
+      0.93,
+      1.0
+     ],
+     "ms": 125,
+     "videos": 5,
+     "moves": 5
+    }
+   }
+  },
+  "exit/expo-in": {
+   "bezier": [
+    0.9,
+    0.1,
+    1.0,
+    -0.22
+   ],
+   "ms": 282,
+   "videos": 43,
+   "moves": 54,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.9,
+      0.1,
+      1.0,
+      -0.22
+     ],
+     "ms": 282,
+     "videos": 43,
+     "moves": 54
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.72,
+      0.07,
+      0.84,
+      -0.05
+     ],
+     "ms": 480,
+     "videos": 40,
+     "moves": 46
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.7,
+      0.0,
+      0.84,
+      0.0
+     ],
+     "ms": 160,
+     "videos": 9,
+     "moves": 9
+    },
+    "over 1200 ms": {
+     "bezier": [
+      1.0,
+      0.08,
+      0.74,
+      -0.38
+     ],
+     "ms": 1280,
+     "videos": 4,
+     "moves": 5
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.42,
+      0.07,
+      0.72,
+      -0.21
+     ],
+     "ms": 1152,
+     "videos": 3,
+     "moves": 3
+    }
+   }
+  },
+  "exit/ease-out": {
+   "bezier": [
+    0.17,
+    0.51,
+    0.45,
+    0.85
+   ],
+   "ms": 280,
+   "videos": 40,
+   "moves": 46,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.17,
+      0.51,
+      0.45,
+      0.85
+     ],
+     "ms": 280,
+     "videos": 40,
+     "moves": 46
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.24,
+      0.4,
+      0.47,
+      0.84
+     ],
+     "ms": 448,
+     "videos": 24,
+     "moves": 26
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.58,
+      1.0
+     ],
+     "ms": 144,
+     "videos": 12,
+     "moves": 13
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.18,
+      0.0,
+      0.49,
+      1.0
+     ],
+     "ms": 800,
+     "videos": 9,
+     "moves": 9
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.43,
+      0.5,
+      0.0,
+      0.58
+     ],
+     "ms": 1848,
+     "videos": 8,
+     "moves": 8
+    }
+   }
+  },
+  "entrance/ease-in-out (fast start)": {
+   "bezier": [
+    0.64,
+    0.08,
+    0.03,
+    0.95
+   ],
+   "ms": 960,
+   "videos": 36,
+   "moves": 43,
+   "overshoot_pct": 0.4,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.64,
+      0.08,
+      0.03,
+      0.95
+     ],
+     "ms": 960,
+     "videos": 36,
+     "moves": 43
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.59,
+      0.0,
+      0.0,
+      0.98
+     ],
+     "ms": 520,
+     "videos": 28,
+     "moves": 37
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.56,
+      0.08,
+      0.02,
+      1.0
+     ],
+     "ms": 1460,
+     "videos": 23,
+     "moves": 24
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.52,
+      0.0,
+      0.01,
+      0.91
+     ],
+     "ms": 280,
+     "videos": 20,
+     "moves": 22
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.47,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ms": 144,
+     "videos": 8,
+     "moves": 9
+    }
+   }
+  },
+  "entrance/ease-in": {
+   "bezier": [
+    0.53,
+    0.17,
+    0.67,
+    0.32
+   ],
+   "ms": 262,
+   "videos": 29,
+   "moves": 29,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.53,
+      0.17,
+      0.67,
+      0.32
+     ],
+     "ms": 262,
+     "videos": 29,
+     "moves": 29
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.42,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 120,
+     "videos": 21,
+     "moves": 30
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.57,
+      0.13,
+      0.72,
+      0.43
+     ],
+     "ms": 520,
+     "videos": 21,
+     "moves": 22
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.43,
+      0.01,
+      0.09,
+      0.33
+     ],
+     "ms": 1668,
+     "videos": 5,
+     "moves": 5
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.41,
+      -0.01,
+      0.57,
+      0.41
+     ],
+     "ms": 820,
+     "videos": 4,
+     "moves": 4
+    }
+   }
+  },
+  "entrance/spring/bounce": {
+   "bezier": [
+    0.42,
+    0.74,
+    0.1,
+    1.0
+   ],
+   "ms": 1884,
+   "videos": 23,
+   "moves": 26,
+   "overshoot_pct": 5.0,
+   "lengths": {
+    "over 1200 ms": {
+     "bezier": [
+      0.42,
+      0.74,
+      0.1,
+      1.0
+     ],
+     "ms": 1884,
+     "videos": 23,
+     "moves": 26
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.33,
+      -0.01,
+      0.07,
+      1.0
+     ],
+     "ms": 899,
+     "videos": 22,
+     "moves": 24
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.72,
+      -0.23,
+      0.05,
+      1.05
+     ],
+     "ms": 600,
+     "videos": 15,
+     "moves": 16
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.31,
+      0.19,
+      0.29,
+      1.34
+     ],
+     "ms": 293,
+     "videos": 4,
+     "moves": 4
+    }
+   }
+  },
+  "exit/spring/bounce": {
+   "bezier": [
+    0.31,
+    0.0,
+    0.3,
+    1.23
+   ],
+   "ms": 520,
+   "videos": 22,
+   "moves": 24,
+   "overshoot_pct": 10.4,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.31,
+      0.0,
+      0.3,
+      1.23
+     ],
+     "ms": 520,
+     "videos": 22,
+     "moves": 24
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.52,
+      0.0,
+      0.43,
+      1.2
+     ],
+     "ms": 840,
+     "videos": 21,
+     "moves": 21
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.3,
+      0.0,
+      0.57,
+      1.0
+     ],
+     "ms": 1400,
+     "videos": 5,
+     "moves": 5
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.0,
+      0.72,
+      0.0,
+      1.69
+     ],
+     "ms": 320,
+     "videos": 3,
+     "moves": 3
+    }
+   }
+  },
+  "exit/ease-in-out (fast start)": {
+   "bezier": [
+    0.55,
+    0.0,
+    0.08,
+    1.0
+   ],
+   "ms": 1600,
+   "videos": 21,
+   "moves": 27,
+   "overshoot_pct": 0.2,
+   "lengths": {
+    "over 1200 ms": {
+     "bezier": [
+      0.55,
+      0.0,
+      0.08,
+      1.0
+     ],
+     "ms": 1600,
+     "videos": 21,
+     "moves": 27
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.6,
+      0.0,
+      0.07,
+      1.0
+     ],
+     "ms": 960,
+     "videos": 21,
+     "moves": 24
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.58,
+      0.0,
+      0.06,
+      1.0
+     ],
+     "ms": 560,
+     "videos": 14,
+     "moves": 15
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.59,
+      0.0,
+      0.06,
+      1.0
+     ],
+     "ms": 280,
+     "videos": 3,
+     "moves": 3
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.3,
+      0.0,
+      0.16,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/linear": {
+   "bezier": [
+    0.04,
+    0.0,
+    0.97,
+    1.0
+   ],
+   "ms": 278,
+   "videos": 20,
+   "moves": 32,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.04,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "ms": 278,
+     "videos": 20,
+     "moves": 32
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 20,
+     "moves": 30
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.03,
+      0.0,
+      0.99,
+      1.0
+     ],
+     "ms": 417,
+     "videos": 15,
+     "moves": 19
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.39,
+      0.3,
+      0.55,
+      0.62
+     ],
+     "ms": 820,
+     "videos": 2,
+     "moves": 2
+    },
+    "over 1200 ms": {
+     "bezier": [
+      1.0,
+      0.96,
+      0.1,
+      0.13
+     ],
+     "ms": 1480,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "exit/strong ease-out": {
+   "bezier": [
+    0.17,
+    0.95,
+    0.26,
+    0.87
+   ],
+   "ms": 262,
+   "videos": 19,
+   "moves": 24,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.17,
+      0.95,
+      0.26,
+      0.87
+     ],
+     "ms": 262,
+     "videos": 19,
+     "moves": 24
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.14,
+      0.51,
+      0.22,
+      0.88
+     ],
+     "ms": 489,
+     "videos": 18,
+     "moves": 20
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.33,
+      0.31,
+      0.0,
+      0.93
+     ],
+     "ms": 2080,
+     "videos": 4,
+     "moves": 5
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.2,
+      1.0
+     ],
+     "ms": 120,
+     "videos": 3,
+     "moves": 4
+    }
+   }
+  },
+  "entrance/strong ease-in": {
+   "bezier": [
+    0.72,
+    0.0,
+    0.93,
+    0.5
+   ],
+   "ms": 267,
+   "videos": 15,
+   "moves": 16,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.72,
+      0.0,
+      0.93,
+      0.5
+     ],
+     "ms": 267,
+     "videos": 15,
+     "moves": 16
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.64,
+      0.11,
+      0.74,
+      0.34
+     ],
+     "ms": 480,
+     "videos": 11,
+     "moves": 11
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.32,
+      0.0,
+      0.67,
+      0.0
+     ],
+     "ms": 144,
+     "videos": 6,
+     "moves": 6
+    },
+    "over 1200 ms": {
+     "bezier": [
+      1.0,
+      0.38,
+      0.67,
+      -0.11
+     ],
+     "ms": 2035,
+     "videos": 1,
+     "moves": 1
+    },
+    "700-1200 ms": {
+     "bezier": [
+      1.0,
+      0.54,
+      1.0,
+      -0.47
+     ],
+     "ms": 801,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "exit/ease-in-out": {
+   "bezier": [
+    0.36,
+    0.0,
+    0.56,
+    1.0
+   ],
+   "ms": 560,
+   "videos": 14,
+   "moves": 16,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.36,
+      0.0,
+      0.56,
+      1.0
+     ],
+     "ms": 560,
+     "videos": 14,
+     "moves": 16
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.76,
+      0.0,
+      0.25,
+      0.95
+     ],
+     "ms": 820,
+     "videos": 14,
+     "moves": 14
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.66,
+      0.0,
+      0.31,
+      1.0
+     ],
+     "ms": 1840,
+     "videos": 13,
+     "moves": 13
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.76,
+      0.0,
+      0.24,
+      1.0
+     ],
+     "ms": 132,
+     "videos": 9,
+     "moves": 9
+    },
+    "200-400 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ms": 205,
+     "videos": 8,
+     "moves": 10
+    }
+   }
+  },
+  "exit/expo-out": {
+   "bezier": [
+    0.0,
+    0.9,
+    0.11,
+    0.93
+   ],
+   "ms": 304,
+   "videos": 14,
+   "moves": 14,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.0,
+      0.9,
+      0.11,
+      0.93
+     ],
+     "ms": 304,
+     "videos": 14,
+     "moves": 14
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.11,
+      1.13,
+      0.44,
+      0.9
+     ],
+     "ms": 465,
+     "videos": 9,
+     "moves": 9
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.16,
+      0.77,
+      0.0,
+      0.99
+     ],
+     "ms": 788,
+     "videos": 3,
+     "moves": 3
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.17,
+      1.04,
+      0.47,
+      1.0
+     ],
+     "ms": 80,
+     "videos": 3,
+     "moves": 3
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.54,
+      1.21,
+      0.0,
+      0.86
+     ],
+     "ms": 1540,
+     "videos": 2,
+     "moves": 2
+    }
+   }
+  },
+  "exit/linear": {
+   "bezier": [
+    0.0,
+    0.0,
+    0.98,
+    1.0
+   ],
+   "ms": 160,
+   "videos": 13,
+   "moves": 14,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "under 200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.98,
+      1.0
+     ],
+     "ms": 160,
+     "videos": 13,
+     "moves": 14
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.06,
+      0.0,
+      0.92,
+      1.0
+     ],
+     "ms": 520,
+     "videos": 12,
+     "moves": 13
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.05,
+      0.0,
+      0.97,
+      1.0
+     ],
+     "ms": 317,
+     "videos": 11,
+     "moves": 14
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.02,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 900,
+     "videos": 6,
+     "moves": 8
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.01,
+      0.0,
+      0.94,
+      1.0
+     ],
+     "ms": 1760,
+     "videos": 6,
+     "moves": 6
+    }
+   }
+  },
+  "entrance/ease-in-out": {
+   "bezier": [
+    0.56,
+    0.12,
+    0.33,
+    0.96
+   ],
+   "ms": 480,
+   "videos": 12,
+   "moves": 15,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.56,
+      0.12,
+      0.33,
+      0.96
+     ],
+     "ms": 480,
+     "videos": 12,
+     "moves": 15
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.73,
+      0.11,
+      0.23,
+      0.9
+     ],
+     "ms": 920,
+     "videos": 12,
+     "moves": 13
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.45,
+      0.01,
+      0.4,
+      0.95
+     ],
+     "ms": 320,
+     "videos": 11,
+     "moves": 11
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.59,
+      0.04,
+      0.48,
+      0.97
+     ],
+     "ms": 1371,
+     "videos": 10,
+     "moves": 10
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.42,
+      0.0,
+      0.58,
+      1.0
+     ],
+     "ms": 140,
+     "videos": 8,
+     "moves": 8
+    }
+   }
+  },
+  "exit/ease-in-out (slow start)": {
+   "bezier": [
+    0.99,
+    0.0,
+    0.4,
+    1.0
+   ],
+   "ms": 600,
+   "videos": 11,
+   "moves": 12,
+   "overshoot_pct": 0.1,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.99,
+      0.0,
+      0.4,
+      1.0
+     ],
+     "ms": 600,
+     "videos": 11,
+     "moves": 12
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.96,
+      0.0,
+      0.34,
+      1.0
+     ],
+     "ms": 1440,
+     "videos": 9,
+     "moves": 9
+    },
+    "200-400 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      0.55,
+      1.0
+     ],
+     "ms": 250,
+     "videos": 7,
+     "moves": 9
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.92,
+      0.0,
+      0.39,
+      1.0
+     ],
+     "ms": 910,
+     "videos": 6,
+     "moves": 8
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.76,
+      0.0,
+      0.66,
+      1.0
+     ],
+     "ms": 155,
+     "videos": 2,
+     "moves": 2
+    }
+   }
+  },
+  "entrance/expo-in": {
+   "bezier": [
+    1.0,
+    0.13,
+    1.0,
+    -0.34
+   ],
+   "ms": 280,
+   "videos": 6,
+   "moves": 7,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      1.0,
+      0.13,
+      1.0,
+      -0.34
+     ],
+     "ms": 280,
+     "videos": 6,
+     "moves": 7
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.5,
+      0.0,
+      0.75,
+      0.0
+     ],
+     "ms": 144,
+     "videos": 4,
+     "moves": 4
+    },
+    "700-1200 ms": {
+     "bezier": [
+      1.0,
+      0.03,
+      0.29,
+      -0.18
+     ],
+     "ms": 880,
+     "videos": 4,
+     "moves": 4
+    },
+    "400-700 ms": {
+     "bezier": [
+      1.0,
+      0.16,
+      0.64,
+      -0.34
+     ],
+     "ms": 500,
+     "videos": 4,
+     "moves": 4
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.97,
+      -0.07,
+      0.38,
+      0.2
+     ],
+     "ms": 1880,
+     "videos": 2,
+     "moves": 2
+    }
+   }
+  },
+  "entrance/ease-in-out (slow start)": {
+   "bezier": [
+    0.97,
+    0.11,
+    0.24,
+    0.91
+   ],
+   "ms": 1640,
+   "videos": 6,
+   "moves": 6,
+   "overshoot_pct": 0.6,
+   "lengths": {
+    "over 1200 ms": {
+     "bezier": [
+      0.97,
+      0.11,
+      0.24,
+      0.91
+     ],
+     "ms": 1640,
+     "videos": 6,
+     "moves": 6
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.98,
+      0.0,
+      0.13,
+      1.0
+     ],
+     "ms": 320,
+     "videos": 6,
+     "moves": 6
+    },
+    "under 200 ms": {
+     "bezier": [
+      0.9,
+      0.0,
+      0.23,
+      1.0
+     ],
+     "ms": 133,
+     "videos": 5,
+     "moves": 5
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.94,
+      0.06,
+      0.31,
+      0.66
+     ],
+     "ms": 547,
+     "videos": 4,
+     "moves": 4
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.95,
+      0.17,
+      0.18,
+      0.78
+     ],
+     "ms": 900,
+     "videos": 4,
+     "moves": 4
+    }
+   }
+  },
+  "move/back/overshoot (held, on 2s)": {
+   "bezier": [
+    0.52,
+    0.0,
+    0.58,
+    1.0
+   ],
+   "ms": 920,
+   "videos": 5,
+   "moves": 8,
+   "overshoot_pct": 7.4,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.52,
+      0.0,
+      0.58,
+      1.0
+     ],
+     "ms": 920,
+     "videos": 5,
+     "moves": 8
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.39,
+      0.0,
+      0.51,
+      1.0
+     ],
+     "ms": 1435,
+     "videos": 4,
+     "moves": 9
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.53,
+      0.23,
+      0.78,
+      0.9
+     ],
+     "ms": 597,
+     "videos": 4,
+     "moves": 4
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.0,
+      0.39,
+      0.0,
+      1.28
+     ],
+     "ms": 367,
+     "videos": 1,
+     "moves": 1
+    },
+    "under 200 ms": {
+     "bezier": [
+      1.0,
+      -3.15,
+      0.0,
+      1.18
+     ],
+     "ms": 196,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/ease-in-out (fast start) (held, on 2s)": {
+   "bezier": [
+    0.59,
+    0.0,
+    0.05,
+    1.0
+   ],
+   "ms": 1020,
+   "videos": 5,
+   "moves": 6,
+   "overshoot_pct": 0.1,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.59,
+      0.0,
+      0.05,
+      1.0
+     ],
+     "ms": 1020,
+     "videos": 5,
+     "moves": 6
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.28,
+      0.0,
+      0.51,
+      1.0
+     ],
+     "ms": 560,
+     "videos": 1,
+     "moves": 1
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.99,
+      0.14,
+      0.0,
+      1.02
+     ],
+     "ms": 1240,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/strong ease-out (held, on 2s)": {
+   "bezier": [
+    0.0,
+    0.0,
+    0.17,
+    1.0
+   ],
+   "ms": 480,
+   "videos": 4,
+   "moves": 5,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.17,
+      1.0
+     ],
+     "ms": 480,
+     "videos": 4,
+     "moves": 5
+    }
+   }
+  },
+  "move/anticipation (held, on 2s)": {
+   "bezier": [
+    0.38,
+    0.0,
+    0.59,
+    1.0
+   ],
+   "ms": 801,
+   "videos": 3,
+   "moves": 17,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.38,
+      0.0,
+      0.59,
+      1.0
+     ],
+     "ms": 801,
+     "videos": 3,
+     "moves": 17
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.2,
+      0.0,
+      0.41,
+      1.0
+     ],
+     "ms": 622,
+     "videos": 3,
+     "moves": 8
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.51,
+      -0.09,
+      0.46,
+      0.25
+     ],
+     "ms": 1381,
+     "videos": 2,
+     "moves": 2
+    }
+   }
+  },
+  "move/strong ease-in (held, on 2s)": {
+   "bezier": [
+    1.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ms": 480,
+   "videos": 3,
+   "moves": 7,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 480,
+     "videos": 3,
+     "moves": 7
+    },
+    "700-1200 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 794,
+     "videos": 2,
+     "moves": 4
+    }
+   }
+  },
+  "move/strong ease-out (held, on 2s)": {
+   "bezier": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "ms": 534,
+   "videos": 3,
+   "moves": 6,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ms": 534,
+     "videos": 3,
+     "moves": 6
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.12,
+      1.0
+     ],
+     "ms": 720,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/ease-in (held, on 2s)": {
+   "bezier": [
+    0.61,
+    0.0,
+    0.95,
+    1.0
+   ],
+   "ms": 500,
+   "videos": 3,
+   "moves": 5,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.61,
+      0.0,
+      0.95,
+      1.0
+     ],
+     "ms": 500,
+     "videos": 3,
+     "moves": 5
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.56,
+      0.31,
+      1.0,
+      0.78
+     ],
+     "ms": 997,
+     "videos": 2,
+     "moves": 2
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.72,
+      -0.02,
+      0.17,
+      0.26
+     ],
+     "ms": 1935,
+     "videos": 1,
+     "moves": 1
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.31,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 200,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/ease-out (held, on 2s)": {
+   "bezier": [
+    0.0,
+    0.0,
+    0.55,
+    1.0
+   ],
+   "ms": 434,
+   "videos": 3,
+   "moves": 4,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.55,
+      1.0
+     ],
+     "ms": 434,
+     "videos": 3,
+     "moves": 4
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.87,
+      0.93,
+      0.0,
+      0.54
+     ],
+     "ms": 1418,
+     "videos": 2,
+     "moves": 2
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.84,
+      1.0
+     ],
+     "ms": 770,
+     "videos": 2,
+     "moves": 2
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.65,
+      1.0
+     ],
+     "ms": 334,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/linear (held, on 2s)": {
+   "bezier": [
+    0.01,
+    0.0,
+    0.96,
+    1.0
+   ],
+   "ms": 600,
+   "videos": 3,
+   "moves": 3,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.01,
+      0.0,
+      0.96,
+      1.0
+     ],
+     "ms": 600,
+     "videos": 3,
+     "moves": 3
+    }
+   }
+  },
+  "move/ease-in-out (held, on 2s)": {
+   "bezier": [
+    0.46,
+    0.0,
+    0.45,
+    1.0
+   ],
+   "ms": 991,
+   "videos": 2,
+   "moves": 2,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.46,
+      0.0,
+      0.45,
+      1.0
+     ],
+     "ms": 991,
+     "videos": 2,
+     "moves": 2
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.42,
+      0.0,
+      0.73,
+      1.0
+     ],
+     "ms": 634,
+     "videos": 1,
+     "moves": 1
+    },
+    "200-400 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "ms": 280,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/near-linear (held, on 2s)": {
+   "bezier": [
+    1.0,
+    0.86,
+    0.89,
+    0.38
+   ],
+   "ms": 260,
+   "videos": 2,
+   "moves": 2,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      1.0,
+      0.86,
+      0.89,
+      0.38
+     ],
+     "ms": 260,
+     "videos": 2,
+     "moves": 2
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.58,
+      1.1,
+      0.1,
+      -0.14
+     ],
+     "ms": 640,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/expo-out (held, on 2s)": {
+   "bezier": [
+    0.0,
+    1.33,
+    0.0,
+    0.83
+   ],
+   "ms": 260,
+   "videos": 2,
+   "moves": 2,
+   "overshoot_pct": 0.1,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.0,
+      1.33,
+      0.0,
+      0.83
+     ],
+     "ms": 260,
+     "videos": 2,
+     "moves": 2
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.02,
+      1.08,
+      0.71,
+      0.92
+     ],
+     "ms": 880,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/anticipation (held, on 2s)": {
+   "bezier": [
+    0.63,
+    -0.08,
+    0.5,
+    0.85
+   ],
+   "ms": 617,
+   "videos": 1,
+   "moves": 2,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.63,
+      -0.08,
+      0.5,
+      0.85
+     ],
+     "ms": 617,
+     "videos": 1,
+     "moves": 2
+    }
+   }
+  },
+  "move/ease-in-out (held, on 3s)": {
+   "bezier": [
+    0.36,
+    0.0,
+    0.57,
+    1.0
+   ],
+   "ms": 840,
+   "videos": 1,
+   "moves": 2,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.36,
+      0.0,
+      0.57,
+      1.0
+     ],
+     "ms": 840,
+     "videos": 1,
+     "moves": 2
+    }
+   }
+  },
+  "entrance/back/overshoot (held, on 2s)": {
+   "bezier": [
+    0.0,
+    1.58,
+    0.35,
+    0.4
+   ],
+   "ms": 434,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 15.8,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.0,
+      1.58,
+      0.35,
+      0.4
+     ],
+     "ms": 434,
+     "videos": 1,
+     "moves": 1
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.03,
+      0.0,
+      0.76,
+      1.0
+     ],
+     "ms": 760,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "exit/anticipation (held, on 2s)": {
+   "bezier": [
+    0.85,
+    -0.66,
+    0.95,
+    -0.5
+   ],
+   "ms": 1268,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "over 1200 ms": {
+     "bezier": [
+      0.85,
+      -0.66,
+      0.95,
+      -0.5
+     ],
+     "ms": 1268,
+     "videos": 1,
+     "moves": 1
+    },
+    "400-700 ms": {
+     "bezier": [
+      0.89,
+      0.65,
+      0.99,
+      0.67
+     ],
+     "ms": 467,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/expo-out (held, on 2s)": {
+   "bezier": [
+    0.3,
+    1.11,
+    0.0,
+    0.8
+   ],
+   "ms": 601,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.3,
+      1.11,
+      0.0,
+      0.8
+     ],
+     "ms": 601,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "exit/strong ease-in (held, on 2s)": {
+   "bezier": [
+    1.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ms": 440,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      1.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 440,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/ease-out (held, on 2s)": {
+   "bezier": [
+    0.0,
+    0.0,
+    0.37,
+    1.0
+   ],
+   "ms": 520,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.0,
+      0.0,
+      0.37,
+      1.0
+     ],
+     "ms": 520,
+     "videos": 1,
+     "moves": 1
+    },
+    "200-400 ms": {
+     "bezier": [
+      0.0,
+      1.03,
+      0.0,
+      0.37
+     ],
+     "ms": 360,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/linear (held, on 2s)": {
+   "bezier": [
+    0.01,
+    0.0,
+    0.93,
+    1.0
+   ],
+   "ms": 440,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.01,
+      0.0,
+      0.93,
+      1.0
+     ],
+     "ms": 440,
+     "videos": 1,
+     "moves": 1
+    },
+    "over 1200 ms": {
+     "bezier": [
+      0.01,
+      0.0,
+      0.98,
+      1.0
+     ],
+     "ms": 1200,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "exit/back/overshoot (held, on 2s)": {
+   "bezier": [
+    1.0,
+    0.06,
+    1.0,
+    -0.23
+   ],
+   "ms": 1840,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 3.9,
+   "lengths": {
+    "over 1200 ms": {
+     "bezier": [
+      1.0,
+      0.06,
+      1.0,
+      -0.23
+     ],
+     "ms": 1840,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/near-linear (held, on 3s)": {
+   "bezier": [
+    0.14,
+    0.72,
+    0.19,
+    -0.36
+   ],
+   "ms": 440,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.14,
+      0.72,
+      0.19,
+      -0.36
+     ],
+     "ms": 440,
+     "videos": 1,
+     "moves": 1
+    },
+    "700-1200 ms": {
+     "bezier": [
+      0.92,
+      0.86,
+      0.23,
+      -0.17
+     ],
+     "ms": 800,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/expo-in (held, on 2s)": {
+   "bezier": [
+    1.0,
+    0.25,
+    0.55,
+    -0.31
+   ],
+   "ms": 480,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      1.0,
+      0.25,
+      0.55,
+      -0.31
+     ],
+     "ms": 480,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/anticipation (held, on 3s)": {
+   "bezier": [
+    0.0,
+    -1.19,
+    0.53,
+    0.77
+   ],
+   "ms": 720,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "700-1200 ms": {
+     "bezier": [
+      0.0,
+      -1.19,
+      0.53,
+      0.77
+     ],
+     "ms": 720,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/near-linear (held, on 2s)": {
+   "bezier": [
+    0.02,
+    0.53,
+    0.0,
+    -0.21
+   ],
+   "ms": 360,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "200-400 ms": {
+     "bezier": [
+      0.02,
+      0.53,
+      0.0,
+      -0.21
+     ],
+     "ms": 360,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "entrance/ease-in (held, on 2s)": {
+   "bezier": [
+    0.21,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "ms": 400,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.21,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "ms": 400,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  },
+  "move/ease-in-out (slow start) (held, on 2s)": {
+   "bezier": [
+    0.92,
+    0.0,
+    0.17,
+    1.0
+   ],
+   "ms": 640,
+   "videos": 1,
+   "moves": 1,
+   "overshoot_pct": 0.0,
+   "lengths": {
+    "400-700 ms": {
+     "bezier": [
+      0.92,
+      0.0,
+      0.17,
+      1.0
+     ],
+     "ms": 640,
+     "videos": 1,
+     "moves": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "work": ".mva",
+  "knowledge": "Knowledge",
+  "projects": "Projects",
+  "libraries": [],
+  "contrast_sets": [],
+  "whisper_model": "medium",
+  "ae_dismiss_compat_report": true
+}

@@ -203,7 +203,10 @@ content than the share three quarters of the library's videos reach (never fewer
 Every real image is a slot under `slots`, used by `photo` layers. Kinds: `avatar`, `portrait`, `logo`, `screenshot`,
 `product`, `background`. One slot used in several shots is one placeholder and one file to send. The slot's name in
 After Effects and on disk is `PHOTO_avatar_01`, `LOGO_main`, `SCREEN_dashboard` and so on.
-Never draw a logo or a product screen for a real brand: make a slot and ask for the file.
+Never draw a logo for a real brand: make a slot and ask for the file. A product screen is different: rebuild it as
+layers (cards, rows, text, chart lines, buttons, cursor) **from the real screenshot the user gave**, so its parts can
+animate like in the reference videos; keep the real layout, labels and colours, add nothing the product does not
+have. Without a real screen to copy, use a `screenshot` slot and ask for the file.
 
 ## What the build makes in After Effects
 

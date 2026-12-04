@@ -132,8 +132,21 @@ B="$S/build.py"
   shape that grows into the next background (`grow`), a `match_cut`, then `whip`, `overlap`, `push`, `zoom`.
   A push or a zoom between two unrelated layouts links by motion only: the scenes still look unrelated.
   Plan the links in the storyboard (its "Link to next scene" column), not afterwards.
-- **Real assets only.** Every logo, product screen and photo is an asset slot with a labelled placeholder. After the
-  build, run `assets` and give the user the table. Never draw a logo or a screen for a real brand.
+- **Product screens are rebuilt as layers, not pasted as flat screenshots.** In the reference videos the product's
+  interface is redrawn so that every part can move: panels rise, rows arrive one after another, numbers count, a
+  chart draws itself, the cursor clicks a real button. Do the same: build each product screen from shapes, text,
+  lines and icons in the spec, and animate its parts (entrance stagger, counters, chart lines, toggles, cursor).
+  - **Rebuild from the real thing, never from imagination.** Before the storyboard, get the real screens: ask the
+    user for screenshots of every screen the video shows (or, with their OK, open the product or its site in the
+    browser and look). Copy the real layout, labels, colours, icons' meaning and wording. Simplify (fewer rows,
+    bigger type) but do not add features, numbers or claims the product does not have. Numbers shown on screen are
+    the user's to confirm.
+  - No real screen to look at yet: draw nothing made up. Use a `screenshot` slot placeholder for that scene, and
+    say in the asset request that it will be rebuilt as layers once the screenshot arrives.
+  - A flat screenshot in a slot is the fallback, for a screen too dense to rebuild or when the user asks for it.
+  - Show the rebuilt screens in the visual storyboard so the user can check them against the product.
+- **Logos and photos are real files.** Every logo and photo is an asset slot with a labelled placeholder. After the
+  build, run `assets` and give the user the table. Never draw a logo, and never invent an interface for a real brand.
 - **After Effects.** The scripts start After Effects if it is closed, build into the project's own .aep, back it up
   first, and stop if the open project has unsaved changes. After Effects refuses a script while another one runs
   (a panel that runs scripts, the user working in it) and shows "Attempt was made to run a second script": the
@@ -260,7 +273,7 @@ Moves measured while the camera moves, with heavy motion blur, or with overlappi
 - Sound-effect kinds are guesses from the signal. You cannot hear. Say so.
 - Photo slots are faces only. Add product shots, screenshots and logos yourself from the sheets.
 - Reference videos are for learning. Rebuild at most one short move with placeholder assets for practice; real
-  projects use the user's own brand assets and original designs. Never invent a logo or UI for a real brand.
+  projects use the user's own brand assets and original designs. Never invent a logo or UI for a real brand: a product screen is rebuilt from the real screen, with the user's files.
 
 ## After changing any script
 

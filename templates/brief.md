@@ -33,7 +33,7 @@ Started {{DATE}}. Fill every line. Where something is not known yet, write "to d
 Nothing here is ever invented. If a file is missing, the build keeps a labelled placeholder and the asset request lists it.
 
 - [ ] Logo: vector or a large PNG with a transparent background.
-- [ ] Product screens: real screenshots of every screen the video shows, at 2x if possible.
+- [ ] Product screens: real screenshots of every screen the video shows, at 2x if possible. They are the source the screens are rebuilt from as animated layers (say if you want one shown as a flat screenshot instead).
 - [ ] Photos of people: who, and confirmation that the user may use them.
 - [ ] Font files, if the fonts are not installed on this machine.
 - [ ] Voiceover file or the approved script for it.

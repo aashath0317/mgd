@@ -50,7 +50,7 @@ def request(proj, quiet=False):
                     break
         else:
             import io
-            got = {f: Image.open(io.BytesIO(pg.jpeg(f))).convert("RGB") for f in want}
+            got = {f: Image.open(io.BytesIO(pg.jpeg(f, blur=False))).convert("RGB") for f in want}
     placed = SP.placed_assets(proj)
     fps = c["fps"]; rows = []; pics = []
     for sid, S in c["slots"].items():

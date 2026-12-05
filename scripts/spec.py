@@ -331,8 +331,28 @@ class Compiler:
         elif st != "reveal-up":
             raise SpecError(f"{L['id']}: unknown entrance style {st!r}")
 
+    def flow_notes(self):
+        """Warnings from the rules of references/flow.md: one pointer, leave by scale, cut only when needed."""
+        shots = list(self.spec.get("shots") or []); every = []
+
+        def walk(Ls, sid):
+            for L in Ls or []:
+                every.append((sid, L)); walk(L.get("layers"), sid)
+        for s in shots:
+            walk(s.get("layers"), s.get("id", "?"))
+        walk([dict(c) for c in (self.spec.get("carry") or []) if isinstance(c, dict)], "carry")
+        cur = [f"{sid}/{L.get('id')}" for sid, L in every if L.get("type") == "cursor"]
+        if len(cur) > 1:
+            self.warn.append(f"{len(cur)} pointers ({', '.join(cur[:5])}): use one pointer for the whole video. It comes in once by moving, stays on screen and travels to the next thing; it is not hidden and shown again")
+        fades = [f"{sid}/{L.get('id')}" for sid, L in every if (L.get("exit") or {}).get("style") == "fade"]
+        if fades:
+            self.warn.append(f"{len(fades)} elements leave by fading ({', '.join(fades[:6])}): let them scale down (\"shrink\") while the next element scales up, or let the camera travel past them")
+        cuts = sum(1 for s in shots[:-1] if ((s.get("out") or {}).get("type") or "cut") == "cut")
+        if cuts > max(3, len(shots) // 4):
+            self.warn.append(f"{len(shots)} scenes joined by {cuts} cuts: design the video as one continuous shot on one canvas and cut only where a real break is needed (references/flow.md)")
+
     def exit(self, L, ex, tw):
-        st = ex.get("style", "fade"); at = int(ex["at"]); dur = int(ex.get("dur", self.D["exit"])); e = ex.get("ease")
+        st = ex.get("style", "shrink"); at = int(ex["at"]); dur = int(ex.get("dur", self.D["exit"])); e = ex.get("ease")   # leave by scale, not by opacity
         op = L.get("opacity", 100)
         fade = lambda: tw.setdefault("opacity", []).append({"at": at + dur // 2, "dur": max(2, dur - dur // 2), "to": 0, "ease": "ease-in"})
         if st == "fade":
@@ -343,9 +363,9 @@ class Compiler:
         elif st in ("slide-left", "slide-right"):
             dist = ex.get("dist", 160) * (-1 if st == "slide-left" else 1)
             tw.setdefault("x", []).append({"at": at, "dur": dur, "to": L["x"] + dist, "ease": e or "expo-in"}); fade()
-        elif st == "pop":
+        elif st in ("pop", "shrink"):
             for c in ("sx", "sy"):
-                tw.setdefault(c, []).append({"at": at, "dur": dur, "to": 0, "ease": e or "back-in"})
+                tw.setdefault(c, []).append({"at": at, "dur": dur, "to": 0, "ease": e or ("back-in" if st == "pop" else "expo-in")})
         elif st == "wipe":
             tw.setdefault("sx", []).append({"at": at, "dur": dur, "to": 0, "ease": e or "expo-in"})
         else:
@@ -640,10 +660,14 @@ class Compiler:
         dur = int(S["dur"]); tail = int(tr_out["dur"]) if tr_out and tr_out.get("type") not in ("grow", "whip") else 0   # grow and whip finish on the cut
         sh = {"id": S["id"], "name": S.get("name", ""), "start": start, "dur": dur, "frames": dur + tail, "bg": self.colv(S.get("bg", (self.spec.get("meta") or {}).get("bg", "#FFFFFF"))),
               "layers": [], "_events": [], "_stagger": []}
+        sh["moments"] = sorted(({"at": int(m["at"]), "name": m.get("name", ""), "next": m.get("next", "")} for m in S.get("moments") or []), key=lambda m: m["at"])
         cam = dict({"x": self.W / 2, "y": self.H / 2, "zoom": 100, "rot": 0}, **(S.get("camera") or {}))
         tw = {}
         for t in cam.get("anim") or []:
             tw.setdefault(t["p"], []).append({k: v for k, v in t.items() if k != "p"})
+            lin = [f"{k[0]}" for k in (t.get("keys") or [])[1:] if len(k) > 2 and k[2] == "linear"] + ([f"{t.get('at', 0)}"] if t.get("ease") == "linear" else [])
+            if lin:
+                self.warn.append(f"{S['id']} / camera.{t['p']}: linear camera move arriving at frame " + ", ".join(lin[:6]) + ('. Every camera move eases in and out: use "sine", "easy" or "smooth" (references/flow.md)'))
         if cam.get("drift") and "zoom" not in tw:
             tw["zoom"] = [{"at": 0, "dur": sh["frames"], "from": cam["zoom"], "to": cam["zoom"] + cam["drift"], "ease": "linear"}]
         what = f"{S['id']} / camera"
@@ -702,7 +726,7 @@ class Compiler:
         if not shots:
             raise SpecError("the spec has no shots")
         out = {"name": m.get("name", "Untitled"), "fps": self.fps, "W": self.FW, "H": self.FH, "baseW": self.W, "baseH": self.H, "format": self.fmt, "base_format": self.base_fmt,
-               "bg": self.colv(m.get("bg", "#FFFFFF")), "palette": {k: v for k, v in self.pal.items()}, "motion_blur": bool(m.get("motion_blur", False)), "one_comp": m.get("comps", "one") != "shots", "palette_controls": bool(m.get("palette_controls", True)),
+               "bg": self.colv(m.get("bg", "#FFFFFF")), "palette": {k: v for k, v in self.pal.items()}, "motion_blur": bool(m.get("motion_blur", True)), "one_comp": m.get("comps", "one") != "shots", "palette_controls": bool(m.get("palette_controls", True)),
                "fonts": {k: {"ps": f["ps"], "family": f["family"], "style": f["style"], "file": f["file"]} for k, f in self.fonts.items()}, "shots": [], "slots": {}}
         start = 0
         for i, S in enumerate(shots):
@@ -790,6 +814,7 @@ class Compiler:
         for sh in every:
             sh.pop("_events", None); sh.pop("_n", None)
         out["eases_used"] = self.E.used
+        self.flow_notes()
         out["warnings"] = self.warn
         import scene_links as SL
         out["link_rules"] = m.get("links") or {}

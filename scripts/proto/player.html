@@ -219,7 +219,16 @@ function draw(F) {
 
 // ---------------------------------------------------------------- for the build scripts
 window.renderAt = F => { draw(F); return true; };
-window.frameJpeg = (F, q) => { draw(F); return C.toDataURL("image/jpeg", q || 0.93).split(",")[1]; };
+// Motion blur ("motion_blur": true in meta): a 180-degree shutter that opens on the frame, drawn as 8 moments and averaged.
+// It never reaches the next frame, so a cut stays a clean cut.
+const BLUR_N = 8; let ACC = null;
+function drawBlurred(F) {
+  if (!ACC) { ACC = document.createElement("canvas"); ACC.width = W; ACC.height = H; }
+  const a = ACC.getContext("2d"); a.setTransform(1, 0, 0, 1, 0, 0);
+  for (let j = 0; j < BLUR_N; j++) { draw(F + 0.5 * j / BLUR_N); a.globalAlpha = 1 / (j + 1); a.drawImage(C, 0, 0); }
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(ACC, 0, 0);
+}
+window.frameJpeg = (F, q, sharp) => { if (SPEC.motion_blur && !sharp) drawBlurred(F); else draw(F); return C.toDataURL("image/jpeg", q || 0.93).split(",")[1]; };
 // where each asset slot is biggest and fully visible: [{slot, layer, shot, frame (global), box [x, y, w, h], opacity}]
 window.slotBoxes = () => {
   const out = [];

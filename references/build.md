@@ -83,7 +83,7 @@ base frame (1920 x 1080 unless `meta.size` says otherwise), origin top-left.
 
 ```json
 {
-  "meta": {"name": "...", "fps": 25, "size": [1920, 1080], "bg": "bg", "formats": ["9:16"], "motion_blur": false},
+  "meta": {"name": "...", "fps": 25, "size": [1920, 1080], "bg": "bg", "formats": ["9:16"], "motion_blur": true},
   "palette": {"bg": "#F5F6FA", "ink": "#12142B", "brand": "#3D5AFE"},
   "fonts": {"head": {"family": "Inter 24pt", "style": "SemiBold"}},
   "eases": {"in": "kb:entrance/expo-out", "move": "smooth"},
@@ -153,7 +153,12 @@ are medians of very different curves and look odd: read the four numbers before 
 ### Camera, transitions, formats
 
 - `camera`: {`x`, `y` (the point that sits in the middle of the frame), `zoom`, `rot`, `anim`, `drift`}. `drift: 3`
-  is a slow 3 % push over the shot, so nothing is ever fully still.
+  is a slow 3 % push over the shot, so nothing is ever fully still. **Every keyed camera move eases in and out**
+  (`sine`, `easy`, `smooth`; never `linear`, `check` warns), and `x`, `y` and `zoom` are keyed at different frames
+  so the camera never stops on all three at once.
+- `meta.motion_blur` is on unless set to `false`: every layer, 180-degree shutter, in the prototype's renders
+  (8 moments per frame, so a render takes about 8 times longer) and in After Effects.
+- `exit` without a `style` is `shrink` (scale to 0). `fade` still exists; `check` warns about it.
 - `out` on a shot: `cut` (default), `dissolve`, `overlap`, `push` (`dir`), `zoom` (`amount`), `grow` (`from`), `whip` (`dir`),
   each with `dur` and `ease`. `dissolve`, `overlap`, `push` and `zoom` take their frames from the start of the next
   shot while the outgoing shot plays on underneath; `grow` and `whip` finish on the cut. See Scene links below.
@@ -199,8 +204,10 @@ them must carry content.
   on screen from its first frame, or the whip moves an empty picture.
 - **`overlap`**: no cut. The old shot plays on underneath for `dur` frames; give its layers exits that end inside
   that time. With the same background colour in both shots nothing pops; with different colours the new background fades in.
-- A whole sequence can also be **one shot**: one canvas, the camera keyed from area to area, layers with `in` /
-  `out` and exits. Then there is no scene change to link.
+- **One shot is the normal way to build a video** (`references/flow.md`): one canvas, the camera keyed from area
+  to area, layers that stay and change shape. Then there is no scene change to link. Give the shot `moments`
+  (`[{"at": 0, "name": "Hook", "next": "what carries on"}, ...]`, frames of the shot): they do not change the
+  picture, and `board` draws one storyboard card per moment (M01, M02 ...).
 
 `build.py check` prints, per scene change, the content links, the motion links, the weak ones (background colour
 kept, a colour carried, the focus point kept) and the numbers behind them (a match's centre distance in px, speeds).
@@ -303,8 +310,8 @@ lines, and `QA.md` with the measured checks ticked and the checks only a person 
   whether a link reads well. Watch the prototype around every scene change.
 - **Close, not exact:** blur and glow (After Effects' Gaussian blur against the browser's), drop shadows, colour eases
   with a hard start or end, the edges of scaled shots inside a transition.
-- **Not in the prototype:** motion blur (`meta.motion_blur` turns it on in After Effects only; the picture check then
-  differs on moving frames).
+- **Motion blur** is drawn by both. The prototype averages 8 moments of a 180-degree shutter that opens on the frame;
+  After Effects is set to the same shutter. Fast moves can still differ a little in the picture check.
 - **Not built yet:** gradients, 3D layers, characters, particles, per-character text animators, mask feather, effects
   other than Gaussian blur and drop shadow, sound panning. Build those by hand in After Effects on top of the project.
 - A tall or square format from re-framing alone is small and plain. It needs `fmt` overrides and a person's eye.

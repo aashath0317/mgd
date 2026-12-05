@@ -61,7 +61,7 @@ def measure(proj, c):
     import shots, scenes, proto as PR
     proj = Path(proj); out = proj / "storyboard"; out.mkdir(exist_ok=True)
     PR.build_html(proj, c)
-    mp4 = PR.video(proj, c, out / "_life.mp4"); raw = out / "_life.raw"
+    mp4 = PR.video(proj, c, out / "_life.mp4", blur=False); raw = out / "_life.raw"
     info = probe(mp4); fps = info["fps"]
     a = shots.measure(mp4, info, store=str(raw)); sh = scenes.analyse(a, fps)
     for f in (raw, mp4):

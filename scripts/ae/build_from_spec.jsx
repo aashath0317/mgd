@@ -181,6 +181,7 @@ function buildShot(C, sh, comp, flat) {
   }
   for (i = 0; i < sh.layers.length; i++) { d = sh.layers[i]; if (d.matte) by[d.id].setTrackMatte(by[d.matte], TrackMatteType.ALPHA); }
   comp.motionBlur = !!C.motion_blur;
+  if (C.motion_blur) { comp.shutterAngle = 180; comp.shutterPhase = 0; }           // opens on the frame, like the prototype's blur
   return sh.layers.length;
 }
 

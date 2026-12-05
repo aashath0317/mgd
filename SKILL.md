@@ -104,6 +104,24 @@ B="$S/build.py"
 "$PY" "$B" deliver <project>        # masters, other formats, captions, QA.md
 ```
 
+- **Design the video as one continuous piece, not as a list of scenes. Read `references/flow.md` before the
+  storyboard; it comes before every other design rule here.** The user's first finished video was built scene by
+  scene and they rated it 30 % against the references; the same opening rebuilt as one shot was accepted. In short:
+  - **One shot on one large canvas; the camera travels.** Cut only for a real break (about 0 to 3 cuts in 60 s),
+    and then the new picture is already there on the first frame.
+  - **Elements are reused.** The same layer stays and changes position, size, corner radius and colour into the
+    next thing (the head of a line grows into the logo badge, the badge becomes the first card). Do not end one
+    set of elements and start another.
+  - **Leave by scale or by the camera passing, never by opacity.** One goes down to 0 while the next comes up.
+  - **One pointer for the whole video.** It moves in once, stays on screen, travels and clicks. Never hide it.
+  - **Motion never stops, least of all while the camera moves.** Something else is always moving: a line drawing,
+    a ring pulsing, a number counting, parts arriving one after another.
+  - **Every camera move eases in and out** (`sine`, `easy`, `smooth`, never `linear`), with `x`, `y` and `zoom`
+    keyed at different frames so the camera never stands still.
+  - **Motion blur is on for everything** (the default, in the prototype's renders and in After Effects).
+  - Name the beats of the shot with `moments`; `board` then draws one storyboard card per moment (M01, M02 ...),
+    and the storyboard says for each: what stays, what it becomes, what the camera does and with which ease.
+  - `check` warns about linear camera keys, more than one pointer, fade exits and many cuts. Fix them.
 - **Script and storyboard per style.** Before writing either, read `references/scripts.md`: the script formula for
   each style (SaaS UI, 2D character, 3D and isometric, mobile app promo, collage, kinetic typography and branding,
   logo promo or brand reveal), with word budgets and seconds per beat. The numbers are in `Knowledge/SCRIPTS.md`,
@@ -149,7 +167,7 @@ B="$S/build.py"
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.
   Take eases and timings from the knowledge base (`"ease": "kb:entrance/expo-out"`, `Knowledge/eases.json`, `STATS.md`).
-- **How one scene becomes the next (the user's first finished video failed here).** That video put a small green
+- **Where a cut is really needed: how one scene becomes the next (the user's first finished video failed here).** That video put a small green
   dot in every scene so that the link check passed. At each change the old scene vanished at a cut, the screen
   showed only the dot, and the new scene then built up from nothing; the dot sat on top of buttons and numbers.
   The user's words: motion looks stopped, it overlaps, the circle is not needed. Do this instead:
@@ -176,7 +194,7 @@ B="$S/build.py"
   and for asset slots. This is the default and what the user wants; `"comps": "shots"` in `meta` gives one comp
   per scene (training projects use that). With one comp, `ae --shots` rebuilds all of MAIN: hand edits to layers in
   MAIN are replaced (the backup keeps them), so tell the user first.
-- **Scenes are linked.** In the reference videos something nearly always carries from one scene into the next
+- **Scenes are linked (for the few cuts that remain).** In the reference videos something nearly always carries from one scene into the next
   (`PLAYBOOK.md` section 2b). A spec is held to that: `check` prints what carries across every scene change, and `ae`
   stops when a scene change has no link or when too few of them carry content. Use a carried element (`carry`), a
   shape that grows into the next background (`grow`), a `match_cut`, then `whip`, `overlap`, `push`, `zoom`.
@@ -232,6 +250,8 @@ B="$S/build.py"
 - Tested end to end on `Projects/pipeline-test` (a made-up sample product, test images in the slots) and on
   `Projects/pipeline-test-linked`: the same four scenes with every scene change linked (a carried dot, a whip,
   a grow, a match cut). Compare the two to see what the links do.
+  Both are scene-by-scene and are not the model for a video. The model is `Projects/fydblock-flow` (20 s, one shot,
+  no cut), described in `references/flow.md`.
 
 ## Training mode
 
@@ -340,6 +360,11 @@ The zip holds the skill, a snapshot of the knowledge base (playbook, statistics,
 face model. It does not hold reference videos, analyses, clips, projects or this PC's settings. On the other PC it
 is unzipped into `<home>/.claude/skills/` and `setup.py` is run. Re-pack after `kb` so the snapshot is current.
 Tested by unpacking into an empty folder with a fresh work folder and building the starter project there.
+
+The skill is also on GitHub (public): `https://github.com/aashath0317/mgd`. To install or update on any PC:
+`git clone https://github.com/aashath0317/mgd "$HOME/.claude/skills/mgd"` (later: `git pull` in that folder), then
+`setup.py`. On the PC where the skill is developed, `pack.py --public --dir "<checkout>"` writes the public copy
+(no reference scripts' wording, no videos, no projects, no keys); push only when the user asks.
 
 ## Scripts
 

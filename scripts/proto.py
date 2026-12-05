@@ -64,8 +64,9 @@ class Page:
         self.page.goto(f"http://127.0.0.1:{self.srv.server_address[1]}/proto/{page_name(c)}?capture=1")
         self.page.evaluate("window.ready")
 
-    def jpeg(self, f, q=0.96):
-        return base64.b64decode(self.page.evaluate("([f, q]) => window.frameJpeg(f, q)", [f, q]))
+    def jpeg(self, f, q=0.96, blur=True):
+        """One frame. blur=False draws it sharp even when the spec has motion blur (8 times faster: for measuring)."""
+        return base64.b64decode(self.page.evaluate("([f, q, sharp]) => window.frameJpeg(f, q, sharp)", [f, q, not blur]))
 
     def slot_boxes(self):
         return self.page.evaluate("window.slotBoxes()")
@@ -80,7 +81,7 @@ class Page:
         self.close()
 
 
-def video(proj, c, out=None, frames=None):
+def video(proj, c, out=None, frames=None, blur=True):
     """Render the prototype to an mp4, frame for frame (frame N of the file is frame N of the spec)."""
     proj = Path(proj)
     out = Path(out) if out else proj / "proto" / f"proto_{tag(c)}.mp4"
@@ -91,7 +92,7 @@ def video(proj, c, out=None, frames=None):
                                "-vf", "scale=in_range=full:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast",
                                "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
         for f in frames:
-            ff.stdin.write(pg.jpeg(f))
+            ff.stdin.write(pg.jpeg(f, blur=blur))
         ff.stdin.close(); ff.wait()
         if pg.errors:
             raise RuntimeError("the prototype page raised errors: " + "; ".join(pg.errors[:3]))

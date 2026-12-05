@@ -17,7 +17,23 @@ FORMATS = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080), "4:5
 EASES = {k: [float(x) for x in v] for k, v in EZ.NAMED.items()}
 EASES.update({"linear": LINEAR, "expo-out": [0.16, 1, 0.3, 1], "expo-in": [0.7, 0, 0.84, 0], "expo-in-out": [0.87, 0, 0.13, 1],
               "back-out": [0.34, 1.56, 0.64, 1], "back-in": [0.36, 0, 0.66, -0.56], "smooth": [0.76, 0, 0.24, 1],
-              "soft-out": [0.2, 0.7, 0.2, 1], "sine": [0.37, 0, 0.63, 1], "easy": [0.333, 0, 0.667, 1]})
+              "soft-out": [0.2, 0.7, 0.2, 1], "sine": [0.37, 0, 0.63, 1], "easy": [0.333, 0, 0.667, 1], "ease-ease": [0.66, 0, 0.34, 1]})
+EASE_EASE = EASES["ease-ease"]
+
+
+def zero_ease(e):
+    """The user's rule for every key: the speed graph starts at zero, rises to a high peak and ends at zero.
+    A linear stretch becomes ease-ease; any other curve keeps where its peak sits (early, middle, late) but leaves and
+    arrives at zero speed, with the two influences adding up to at least 100 % so that the peak is high, not a low hump."""
+    if e == "hold" or e is None:
+        return e
+    x1, y1, x2, y2 = e
+    if abs(y1 - x1) < 0.02 and abs(y2 - x2) < 0.02:
+        return list(EASE_EASE)
+    out = max(x1, 0.15); inn = max(1 - x2, 0.15); tot = out + inn
+    if tot < 1.0:
+        out = min(1.0, out / tot); inn = min(1.0, inn / tot)
+    return [round(out, 4), 0.0, round(1 - inn, 4), 1.0]
 VEC = {"scale": ("sx", "sy"), "size": ("w", "h")}   # compiled vector props and the names used when writing a spec
 COLOURS = ("fill", "stroke")
 
@@ -195,6 +211,7 @@ class Compiler:
         self.D.update(m.get("defaults") or {})
         self.fonts = {k: find_font(v["family"], v["style"]) for k, v in (spec.get("fonts") or {}).items()}
         self.warn = []
+        self.zero = m.get("ease_rule", "zero") != "free"      # every key leaves and arrives at zero speed (the default); "free" keeps eases as written
         self.slot_use = {}
 
     # ---- values
@@ -222,7 +239,7 @@ class Compiler:
             if "keys" in t:                                         # [[frame, value, ease into this key], ...]
                 ks = t["keys"]
                 for a, b in zip(ks, ks[1:]):
-                    tw.append({"at": a[0], "dur": b[0] - a[0], "from": a[1], "to": b[1], "ease": b[2] if len(b) > 2 else t.get("ease")})
+                    tw.append({"at": a[0], "dur": b[0] - a[0], "from": a[1], "to": b[1], "ease": b[2] if len(b) > 2 else t.get("ease"), "free": t.get("free")})
             else:
                 tw.append(t)
         tw.sort(key=lambda t: t["at"])
@@ -255,7 +272,8 @@ class Compiler:
                 for s0, f0, t0, e0, n0 in self.spring(frm, t["to"], a, d, t["ease"]["spring"]):
                     put(s0, n0, f0, t0, e0)
             else:
-                put(a, d, frm, t["to"], self.E.get(t.get("ease")))
+                e = self.E.get(t.get("ease"))
+                put(a, d, frm, t["to"], zero_ease(e) if self.zero and not t.get("free") else e)
         return K or None
 
     def spring(self, a, b, at, dur, sp):
@@ -325,7 +343,7 @@ class Compiler:
             tw.setdefault("sx", []).append({"at": at, "dur": dur, "from": 0, "to": L["sx"], "ease": e or "kb:entrance/expo-out"})
         elif st == "type":
             n = len(L["text"])
-            tw.setdefault("chars", []).append({"at": at, "dur": int(en.get("dur", max(2, n * 2))), "from": 0, "to": n, "ease": "linear"})
+            tw.setdefault("chars", []).append({"at": at, "dur": int(en.get("dur", max(2, n * 2))), "from": 0, "to": n, "ease": "linear", "free": True})   # typing keeps an even pace
         elif st == "count":
             tw.setdefault("value", []).append({"at": at, "dur": dur, "from": en.get("from", 0), "to": L["value"], "ease": e or "kb:entrance/expo-out"})
         elif st != "reveal-up":
@@ -666,8 +684,8 @@ class Compiler:
         for t in cam.get("anim") or []:
             tw.setdefault(t["p"], []).append({k: v for k, v in t.items() if k != "p"})
             lin = [f"{k[0]}" for k in (t.get("keys") or [])[1:] if len(k) > 2 and k[2] == "linear"] + ([f"{t.get('at', 0)}"] if t.get("ease") == "linear" else [])
-            if lin:
-                self.warn.append(f"{S['id']} / camera.{t['p']}: linear camera move arriving at frame " + ", ".join(lin[:6]) + ('. Every camera move eases in and out: use "sine", "easy" or "smooth" (references/flow.md)'))
+            if lin and not self.zero:
+                self.warn.append(f"{S['id']} / camera.{t['p']}: linear camera move arriving at frame " + ", ".join(lin[:6]) + ('. Every camera move eases in and out: use "ease-ease", "sine" or "smooth" (references/flow.md)'))
         if cam.get("drift") and "zoom" not in tw:
             tw["zoom"] = [{"at": 0, "dur": sh["frames"], "from": cam["zoom"], "to": cam["zoom"] + cam["drift"], "ease": "linear"}]
         what = f"{S['id']} / camera"

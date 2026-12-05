@@ -35,9 +35,15 @@ PC it was made on (its spec is a single shot of 500 frames).
 6. **Motion never stops, least of all during a camera move.** While the camera moves, elements move too: a line
    keeps drawing, a ring pulses, a number counts, parts arrive one after another. While elements rest, the camera
    still drifts. Plan every 2 seconds: what is moving now?
-7. **Every camera move eases in and out.** No `linear` camera keys. Use `sine`, `easy` or `smooth`. Key `x`, `y`
-   and `zoom` at different frames (offset by 10 to 30 frames) so that the three never stop on the same frame: the
-   camera then never stands still, and never changes speed with a jerk.
+7. **Every key is ease-ease: in After Effects' speed graph each move starts at zero, rises to a high peak
+   and ends at zero.** The user showed this in the graph editor: flat steps (linear keys) are wrong, low humps
+   are wrong. This holds for every property of every layer and the camera: position, scale, a line's trim, colour.
+   The build enforces it (`meta.ease_rule`, default `"zero"`): a `linear` stretch becomes `ease-ease`
+   ([0.66, 0, 0.34, 1]); any other curve keeps where its peak sits but leaves and arrives at zero speed, with
+   the two influences adding up to at least 100 %. Only typed text keeps an even pace. So do not chain many short
+   keys to fake a constant speed: each key is a visible stop and start; use fewer, longer moves.
+   For the camera, key `x`, `y` and `zoom` at different frames (offset by 10 to 30 frames) so that the three never
+   stop on the same frame: the camera then never stands still.
 8. **Motion blur on everything.** `meta.motion_blur` is on by default, in the prototype and in After Effects.
 
 ## How to write it in the spec
@@ -72,7 +78,7 @@ PC it was made on (its spec is a single shot of 500 frames).
   following moment). They change nothing in the picture. `build.py board` draws one storyboard card per moment
   (M01, M02 ...), so a one-shot video still gets a storyboard the user can read and change by number.
 - A line that an element rides: give the line `trimEnd` keys at each corner and the rider `x` / `y` keys at the
-  same frames, both `linear` between corners (the line itself is the only place linear is right).
+  same frames with the same ease name. Both get the same ease-ease curve, so the rider stays on the end of the line.
 - A change of shape: key `w`, `h`, `radius`, `fill`, `stroke` on the same layer at the same frames. Content that
   belongs to the new shape (a card's title and button) is separate layers that scale up from 0 as the shape arrives.
 - The element a change starts from and the one it ends as should be the same layer wherever possible; `match_cut`
@@ -80,8 +86,7 @@ PC it was made on (its spec is a single shot of 500 frames).
 
 ## Checking it
 
-- `build.py check`: warns about linear camera keys, more than one pointer, fade exits, and many scenes joined by
-  cuts. Treat each warning as a fault to fix, or say why it stays.
+- `build.py check`: warns about more than one pointer, fade exits, and many scenes joined by cuts. Treat each warning as a fault to fix, or say why it stays.
 - `build.py life`: the share of still frames must be in the library's range (13 to 16 % for SaaS), with no long
   stretch where the camera moves and nothing else does.
 - Look at stills taken mid-move (`board` gives one per moment boundary): is something other than the camera moving,

@@ -116,12 +116,18 @@ B="$S/build.py"
   - **One pointer for the whole video.** It moves in once, stays on screen, travels and clicks. Never hide it.
   - **Motion never stops, least of all while the camera moves.** Something else is always moving: a line drawing,
     a ring pulsing, a number counting, parts arriving one after another.
-  - **Every camera move eases in and out** (`sine`, `easy`, `smooth`, never `linear`), with `x`, `y` and `zoom`
-    keyed at different frames so the camera never stands still.
+  - **Every key is ease-ease: in After Effects' speed graph each move starts at zero, rises to a high peak
+    and ends at zero.** The user showed this in the graph editor: flat steps (linear keys) are wrong, low humps
+    are wrong. This holds for every property of every layer and the camera: position, scale, a line's trim, colour.
+    The build enforces it (`meta.ease_rule`, default `"zero"`): a `linear` stretch becomes `ease-ease`
+    ([0.66, 0, 0.34, 1]); any other curve keeps where its peak sits but leaves and arrives at zero speed, with
+    the two influences adding up to at least 100 %. Only typed text keeps an even pace. So do not chain many short
+    keys to fake a constant speed: each key is a visible stop and start; use fewer, longer moves.
+  - **The camera too**, with `x`, `y` and `zoom` keyed at different frames so the camera never stands still.
   - **Motion blur is on for everything** (the default, in the prototype's renders and in After Effects).
   - Name the beats of the shot with `moments`; `board` then draws one storyboard card per moment (M01, M02 ...),
     and the storyboard says for each: what stays, what it becomes, what the camera does and with which ease.
-  - `check` warns about linear camera keys, more than one pointer, fade exits and many cuts. Fix them.
+  - `check` warns about more than one pointer, fade exits and many cuts. Fix them.
 - **Script and storyboard per style.** Before writing either, read `references/scripts.md`: the script formula for
   each style (SaaS UI, 2D character, 3D and isometric, mobile app promo, collage, kinetic typography and branding,
   logo promo or brand reveal), with word budgets and seconds per beat. The numbers are in `Knowledge/SCRIPTS.md`,

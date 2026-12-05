@@ -153,9 +153,12 @@ are medians of very different curves and look odd: read the four numbers before 
 ### Camera, transitions, formats
 
 - `camera`: {`x`, `y` (the point that sits in the middle of the frame), `zoom`, `rot`, `anim`, `drift`}. `drift: 3`
-  is a slow 3 % push over the shot, so nothing is ever fully still. **Every keyed camera move eases in and out**
-  (`sine`, `easy`, `smooth`; never `linear`, `check` warns), and `x`, `y` and `zoom` are keyed at different frames
-  so the camera never stops on all three at once.
+  is a slow 3 % push over the shot, so nothing is ever fully still. `x`, `y` and `zoom` are keyed at different frames so the camera never stops on all three at once.
+- **Ease rule** (`meta.ease_rule`, default `"zero"`): every stretch between two keys, on every layer and the
+  camera, leaves and arrives at zero speed with a high peak. `linear` becomes `ease-ease` ([0.66, 0, 0.34, 1]);
+  other curves keep where their peak sits (`expo-out` becomes about [0.19, 0, 0.19, 1]: zero start, early peak,
+  long settle). An overshoot ease (`back-out`) loses its overshoot: use a `spring` for that. Typed text is
+  exempt; `"free": true` on one `anim` entry exempts it; `"ease_rule": "free"` in `meta` turns the rule off.
 - `meta.motion_blur` is on unless set to `false`: every layer, 180-degree shutter, in the prototype's renders
   (8 moments per frame, so a render takes about 8 times longer) and in After Effects.
 - `exit` without a `style` is `shrink` (scale to 0). `fade` still exists; `check` warns about it.

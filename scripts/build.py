@@ -94,7 +94,8 @@ def cmd_new(name):
     fill = {"{{NAME}}": name, "{{DATE}}": time.strftime("%Y-%m-%d"), "{{ENTER_F}}": str(d["enter"]), "{{EXIT_F}}": str(d["exit"]), "{{STAGGER_F}}": str(d["stagger"]),
             "{{MS_PER_WORD}}": str(round(d["ms_per_word"])), "{{WPS}}": str(kb.get("voice_words_per_s", 2.8)), "{{SHOTS_PER_MIN}}": str(kb.get("shots_per_min", 15)),
             "{{SFX_PER_MIN}}": str(kb.get("sfx_per_min", 56)), "{{LUFS}}": str(kb.get("loudness_lufs", -15.2)), "{{VO_OVER_MUSIC}}": str(kb.get("voice_over_music_lu", 8.9))}
-    for src, dst in (("brief.md", "brief.md"), ("script.md", "script.md"), ("storyboard.md", "storyboard.md"), ("motion_spec.starter.json", "motion_spec.json")):
+    for src, dst in (("brief.md", "brief.md"), ("storylines.md", "storylines.md"), ("script.md", "script.md"), ("direction.md", "direction.md"),
+                     ("storyboard.md", "storyboard.md"), ("motion_spec.starter.json", "motion_spec.json")):
         t = (T / src).read_text(encoding="utf-8")
         for k, v in fill.items():
             t = t.replace(k, v)

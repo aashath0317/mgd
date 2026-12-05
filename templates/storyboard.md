@@ -1,11 +1,13 @@
 # Storyboard: {{NAME}}
 
-One row per scene. Times in seconds and frames at the video's frame rate. The example storyboards of the brief's style
+The video is one continuous piece (`<skill>/references/flow.md`): one row per **moment** of the shot (M01, M02 ...), and a new
+scene (S02 ...) only where a real cut is needed. For each moment also write what the viewer reads and when, and the object that
+opens the next moment (`<skill>/references/plan.md`, section 7). Times in seconds and frames at the video's frame rate. The example storyboards of the brief's style
 (`<skill>/references/scripts.md` says where they are) show how many scenes, how long, and how each one leaves. This is the plan in words. After it comes the spec and `build.py board`, which draws it as pictures: **the user approves the pictures before anything is built in After Effects.**
 
-| # | Time (frames) | Length | Words (voice / on screen) | Picture | Shot type | Moves and easing (name the ease) | Transition out | Link to next scene (what carries across) | Sound | Music state | Colour / theme | Assets (slot names) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| S01 | 0:00.00 (0-74) | 3.0 s | | | | | | | | | | |
+| # | Time (frames) | Length | Words (voice / on screen) | Reads (what, with its window in s) | Picture | Framing and camera (with ease) | What stays, and what it becomes | The one main move | Hands off to next (the object that opens it) | Sound | Assets (slot names) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| M01 | 0:00.00 (0-74) | 3.0 s | | | | | | | | | |
 
 ## Asset slots in this storyboard
 

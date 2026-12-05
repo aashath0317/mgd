@@ -128,6 +128,20 @@ B="$S/build.py"
   - Name the beats of the shot with `moments`; `board` then draws one storyboard card per moment (M01, M02 ...),
     and the storyboard says for each: what stays, what it becomes, what the camera does and with which ease.
   - `check` warns about more than one pointer, fade exits and many cuts. Fix them.
+- **Plan before the script: read `references/plan.md`.** `build.py new` writes the files for it.
+  - `storylines.md`: the one thing the video says, then **three story options** that are three different videos
+    (a device and a form each), in words only. Show them, recommend one, and stop until the user picks. Skip only
+    when the user handed over a finished script or storyboard.
+  - `direction.md`: the look and the motion **in numbers** (hex, px, frames, eases), one line per moment, and the
+    list of **banned defaults** (small things floating in an empty frame, decoration glow, everything centred,
+    everything fading and sliding up, three cards in a row, the logo in a corner, every part entering the same way).
+  - Changes between parts have a **cause on screen** (zoom through the button that was clicked, a card grows into
+    the next place, a colour flood, a whip); 3 to 5 kinds in a video.
+  - The **pointer is big** (about 6 % of the frame height, the default) and enters from outside the frame.
+  - Keep motion going with **real work** (numbers counting, charts drawing, rows arriving), not with decorative
+    pulses. A title being read holds still; the motion is elsewhere.
+  - **Review before the user sees the video** and write `REVIEW.md`: describe each still as a stranger would,
+    rank faults P0 / P1 / P2 with the exact change, fix every P0, and say what was only judged from stills.
 - **Script and storyboard per style.** Before writing either, read `references/scripts.md`: the script formula for
   each style (SaaS UI, 2D character, 3D and isometric, mobile app promo, collage, kinetic typography and branding,
   logo promo or brand reveal), with word budgets and seconds per beat. The numbers are in `Knowledge/SCRIPTS.md`,
@@ -168,7 +182,7 @@ B="$S/build.py"
   - Something new happens every 2 to 3 seconds inside a scene; a scene longer than 5 s has a camera move or a
     second moment.
   - Say in the storyboard, per scene, the framing (close / medium / wide) and what the camera does.
-- **Gates.** Brief, script, visual storyboard, then stop for the user's approval. When the
+- **Gates.** Brief, three story options (stop: the user picks), script, direction in numbers, visual storyboard (stop: the user approves), build, review. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.

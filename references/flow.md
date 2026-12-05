@@ -32,8 +32,10 @@ PC it was made on (its spec is a single shot of 500 frames).
    things only (a glow, a shadow, a dim).
 5. **One pointer.** One `cursor` layer for the whole video. It comes in once, by moving in from outside the frame,
    and then stays: it travels to the next thing, waits near it, clicks. It is never hidden and shown again.
-6. **Motion never stops, least of all during a camera move.** While the camera moves, elements move too: a line
-   keeps drawing, a ring pulses, a number counts, parts arrive one after another. While elements rest, the camera
+6. **Motion never stops, least of all during a camera move.** While the camera moves, elements move too, and
+   the motion is **real work**: a line keeps drawing, a number counts, a chart fills, parts arrive one after
+   another, the pointer travels. A decorative pulse or float is the last resort (`plan.md`). A title that is
+   being read holds still; the motion is elsewhere in the frame. While elements rest, the camera
    still drifts. Plan every 2 seconds: what is moving now?
 7. **Every key is ease-ease: in After Effects' speed graph each move starts at zero, rises to a high peak
    and ends at zero.** The user showed this in the graph editor: flat steps (linear keys) are wrong, low humps

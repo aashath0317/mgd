@@ -23,6 +23,16 @@ this was made on: build 3 s, render about 6 frames per second, verify about 40 s
 `Knowledge/...` below means the knowledge base: `ROOT/Knowledge/` when a library was analysed on this PC, otherwise
 the snapshot in `<skill>/knowledge/` (PLAYBOOK.md, STATS.md, eases.json). The scripts pick the right one themselves.
 
+**One main comp.** `ae` builds every scene's layers into the MAIN comp (layer names `<scene id> <layer id>`, keys at
+the scene's start, in and out points at the scene's ends, one marker per scene). Only a scene whose whole picture
+moves or fades as one piece (push, whip, zoom, overlap) and the asset slots get comps of their own.
+`"meta": {"comps": "shots"}` returns to one comp per scene. `verify` reads either layout.
+
+**Scene changes.** `check` lists for every scene change what carries across. A match or a carried element smaller
+than 2 % of the frame is reported as "only a small marker" and does not count. A cut into a scene that shows under
+30 % of its later content 4 frames in is reported as STARTS EMPTY and stops `ae`: put the scene's main elements on
+screen at the cut, or let them move in from the old scene's elements.
+
 **A PC without After Effects.** `render` draws the video with the browser prototype (also with `--proto`): the same
 spec, frame for frame, in the same preview file, so `assets`, `replace --no-render` then `render`, `sound` and
 `deliver` work as usual. `ae` and `verify` stop with a message. Say in your report that the picture came from the

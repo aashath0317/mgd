@@ -702,7 +702,7 @@ class Compiler:
         if not shots:
             raise SpecError("the spec has no shots")
         out = {"name": m.get("name", "Untitled"), "fps": self.fps, "W": self.FW, "H": self.FH, "baseW": self.W, "baseH": self.H, "format": self.fmt, "base_format": self.base_fmt,
-               "bg": self.colv(m.get("bg", "#FFFFFF")), "palette": {k: v for k, v in self.pal.items()}, "motion_blur": bool(m.get("motion_blur", False)), "palette_controls": bool(m.get("palette_controls", True)),
+               "bg": self.colv(m.get("bg", "#FFFFFF")), "palette": {k: v for k, v in self.pal.items()}, "motion_blur": bool(m.get("motion_blur", False)), "one_comp": m.get("comps", "one") != "shots", "palette_controls": bool(m.get("palette_controls", True)),
                "fonts": {k: {"ps": f["ps"], "family": f["family"], "style": f["style"], "file": f["file"]} for k, f in self.fonts.items()}, "shots": [], "slots": {}}
         start = 0
         for i, S in enumerate(shots):

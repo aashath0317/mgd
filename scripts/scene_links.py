@@ -190,6 +190,14 @@ def _velocity(c, sh, f0, f1):
 
 
 # ---------------------------------------------------------------- the links
+MARKER = 0.02      # share of the frame. Something smaller (a dot, a cursor) on both sides of a cut does not tie two scenes together.
+FULL_AT = 4        # local frame of the new scene at which a cut is judged: is the scene there, or does it start empty?
+
+
+def _shown(c, sh, f):
+    return sum(d["area"] * d["alpha"] for d in drawn(c, sh, f) if d["area"] < 0.6)
+
+
 def boundary_links(c):
     """One record per scene change of a compiled spec."""
     W, H = c["W"], c["H"]; out = []
@@ -204,8 +212,11 @@ def boundary_links(c):
         if carry:
             before = {d["id"]: d for d in drawn(c, carry, max(0, s - 3))}; after = {d["id"]: d for d in drawn(c, carry, min(c["frames"] - 1, s + T + 3))}
             stay = [i for i in before if i in after]
-            if stay:
-                strong.append(STRONG[0]); notes.append("stays: " + ", ".join(f"CARRY/{i}" for i in stay[:4]))
+            big = [i for i in stay if max(before[i]["area"], after[i]["area"]) >= MARKER]
+            if big:
+                strong.append(STRONG[0]); notes.append("stays: " + ", ".join(f"CARRY/{i}" for i in big[:4]))
+            elif stay:
+                notes.append("only a small marker stays (" + ", ".join(stay[:3]) + f", under {MARKER * 100:.0f} % of the frame): that does not link two scenes")
         # 2. the transition itself
         if typ in BY_TRANSITION:
             strong.append(BY_TRANSITION[typ])
@@ -218,14 +229,18 @@ def boundary_links(c):
         # 3. a match on position and size across a cut
         da, db0 = drawn(c, A, fa), drawn(c, B, 0)
         if typ in ("cut", "dissolve"):
-            best = None
+            best = None; small = None
             for p in da:
                 for q in db0:
                     if p["alpha"] < 0.3 or q["alpha"] < 0.3 or not (0.003 <= p["area"] <= 0.6 and 0.003 <= q["area"] <= 0.6):
                         continue
                     v = _iou(p["box"], q["box"])
+                    if v >= 0.6 and min(p["area"], q["area"]) < MARKER:
+                        small = (p, q); continue
                     if v >= 0.6 and (best is None or v > best[0]):
                         best = (v, p, q)
+            if small and not best:
+                notes.append(f"only a small marker matches ({A['id']}/{small[0]['id']} -> {B['id']}/{small[1]['id']}, under {MARKER * 100:.0f} % of the frame): a dot on both sides does not link two scenes")
             if best:
                 v, p, q = best
                 off = math.hypot((p["box"][0] + p["box"][2] - q["box"][0] - q["box"][2]) / 2, (p["box"][1] + p["box"][3] - q["box"][1] - q["box"][3]) / 2)
@@ -259,9 +274,19 @@ def boundary_links(c):
         none = decl.get("link") == "none"
         if none and not decl.get("why"):
             notes.append('"link": "none" needs a "why"')
+        # a cut into a scene that is not there yet: the viewer sees the old picture vanish and a blank frame
+        empty = False
+        if typ == "cut" and B["frames"] > 12:
+            now = _shown(c, B, min(FULL_AT, B["frames"] - 1)); later = sorted(_shown(c, B, f) for f in range(0, B["frames"], 5))
+            full = later[len(later) // 2]
+            if full > 0.01 and now < 0.3 * full:
+                empty = True
+                notes.append(f"STARTS EMPTY: {FULL_AT} frames after the cut {B['id']} shows {now / full * 100:.0f} % of what it shows later. The old scene vanishes and the screen is blank. "
+                             "Have the scene's main elements on screen at the cut (already in place, or moving in from where the old ones were), or bring it in with a transition that moves both.")
         out.append({"from": A["id"], "to": B["id"], "at": s, "transition": typ, "content": [k for k in strong if k in CONTENT], "motion": [k for k in strong if k in MOTION],
                     "strong": strong, "weak": weak, "notes": notes, "eye_jump": round(jump, 3),
-                    "declared_none": decl.get("why") if none else None, "ok": bool(strong) or (none and bool(decl.get("why")))})
+                    "declared_none": decl.get("why") if none else None, "starts_empty": empty,
+                    "ok": (bool(strong) and not empty) or (none and bool(decl.get("why")))})
     return out
 
 
@@ -336,11 +361,12 @@ def gate(cs):
         L = c.get("links") or []
         for l in L:
             if not l["ok"]:
-                bad.append(f"{l['from']} -> {l['to']} ({c['format']}) has no link" + (": " + l["notes"][-1] if l["notes"] and "needs" in l["notes"][-1] else ""))
+                bad.append(f"{l['from']} -> {l['to']} ({c['format']}) " + ("cuts into an empty scene" if l.get("starts_empty") else "has no link") + (": " + l["notes"][-1] if l["notes"] and "needs" in l["notes"][-1] else ""))
         need, share = content_need(c); ct = sum(1 for l in L if l["content"])
         if ct < need:
             bad.append(f"{c['format']}: {ct} of {len(L)} scene changes carry content from one shot into the next; at least {need} must (a push, zoom, whip or overlap "
                        f"moves between shots but carries nothing)")
     if bad:
-        raise SpecError("scene links: " + "; ".join(bad) + '. Carry content with a "carry" element, a grow transition or a match_cut; link the rest with whip, push, zoom '
-                        'or overlap; or mark a hard break on purpose in the shot\'s "out": {"type": "cut", "link": "none", "why": "..."}. See references/build.md, Scene links.')
+        raise SpecError("scene links: " + "; ".join(bad) + '. Link scenes the way the reference videos do: a real element of the old scene (a card, a panel, a line: not a dot) moves or '
+                        'changes into an element of the new one (match_cut, "carry" with a path), a shape grows into the next background, or the camera travels '
+                        '(whip, push, zoom, overlap) with the new scene already on screen; or mark a hard break on purpose in the shot\'s "out": {"type": "cut", "link": "none", "why": "..."}. See references/build.md, Scene links.')

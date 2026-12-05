@@ -149,6 +149,33 @@ B="$S/build.py"
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.
   Take eases and timings from the knowledge base (`"ease": "kb:entrance/expo-out"`, `Knowledge/eases.json`, `STATS.md`).
+- **How one scene becomes the next (the user's first finished video failed here).** That video put a small green
+  dot in every scene so that the link check passed. At each change the old scene vanished at a cut, the screen
+  showed only the dot, and the new scene then built up from nothing; the dot sat on top of buttons and numbers.
+  The user's words: motion looks stopped, it overlaps, the circle is not needed. Do this instead:
+  - **The new scene is already there at the cut.** Its main elements are on screen on the first frames, in place
+    or moving in from where the old ones were. Entrances that start from an empty frame belong only to the first
+    scene. `check` flags a cut into an empty scene as STARTS EMPTY and `ae` stops on it.
+  - **Real elements carry the change, by position.** A card of the old scene moves, grows or changes shape into a
+    panel of the new one; a headline slides to become the label; a chart line runs on into the next chart; the
+    cursor's click opens the next screen from the button it clicked. Use `match_cut` on large elements and `carry`
+    with a `path` for an element that travels.
+  - **Or the camera carries it.** Scenes are places on one canvas and the camera travels, pushes in or whips to the
+    next; both scenes are visible during the move.
+  - **No marker threaded through the video.** A dot, halo or line added to every scene only to satisfy the check is
+    not a link (the check ignores anything under 2 % of the frame) and it covers content. One travelling element
+    is fine when it belongs to the story (the price line of a trading product) and when it never sits on text,
+    buttons or numbers.
+  - Vary the kind of change. Not every scene needs a special transition: a cut inside a camera move, with the new
+    scene in place, reads as flow.
+  - Look at the frames around every scene change in the storyboard (`S01_out.jpg` ...) before showing it: is the
+    new scene visible, is anything covered?
+- **One main comp.** The After Effects project is built with every scene's layers in the MAIN comp itself, named
+  `<scene> <layer>` ("S03 Headline"), each living for the length of its scene, with a marker at every scene start.
+  A scene gets a comp of its own only when the scene has to move or fade as one piece (push, whip, zoom, overlap)
+  and for asset slots. This is the default and what the user wants; `"comps": "shots"` in `meta` gives one comp
+  per scene (training projects use that). With one comp, `ae --shots` rebuilds all of MAIN: hand edits to layers in
+  MAIN are replaced (the backup keeps them), so tell the user first.
 - **Scenes are linked.** In the reference videos something nearly always carries from one scene into the next
   (`PLAYBOOK.md` section 2b). A spec is held to that: `check` prints what carries across every scene change, and `ae`
   stops when a scene change has no link or when too few of them carry content. Use a carried element (`carry`), a

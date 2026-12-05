@@ -9,22 +9,17 @@
   "script": [
     {"id": "L1", "text": "The first line of the script.", "at": 6, "dur": 60}
   ],
-  "carry": [
-    {"id": "Dot", "type": "ellipse", "w": 24, "h": 24, "fill": "brand", "in": 24, "sfx": false,
-     "pos": {"layer": "S01/Headline L2", "anchor": [1, 1], "dx": 20, "dy": -12},
-     "enter": {"style": "pop", "at": 24, "dur": 10},
-     "path": [{"at": 67, "dur": 22, "to": {"layer": "S02/Title", "anchor": [0, 0.5], "dx": -32}, "ease": "smooth"}]}
-  ],
   "shots": [
-    {"id": "S01", "name": "Hook", "dur": 75, "bg": "bg", "camera": {"drift": 3}, "out": {"type": "whip", "dir": "left", "dur": 16},
+    {"id": "S01", "name": "Hook", "dur": 75, "bg": "bg", "camera": {"drift": 3}, "out": {"type": "grow", "from": "Accent", "dur": 16},
      "layers": [
        {"id": "Headline", "type": "text", "font": "head", "size": 120, "fill": "ink", "align": "center", "tracking": -18, "x": 960, "y": 520, "leading": 146,
         "text": ["The first line", "of the script"], "enter": {"style": "reveal-up", "at": 6, "dur": {{ENTER_F}}, "lineGap": {{STAGGER_F}}, "ease": "in"}},
+       {"id": "Accent", "type": "rect", "x": 960, "y": 668, "w": 220, "h": 14, "radius": 7, "fill": "brand", "enter": {"style": "fade", "at": 22, "dur": 8}, "sfx": false},
        {"id": "Logo", "type": "photo", "slot": "logo_main", "x": 960, "y": 860, "w": 300, "h": 100, "enter": {"style": "fade", "at": 30, "dur": 10}, "sfx": false}
      ]},
-    {"id": "S02", "name": "Second scene", "dur": 75, "bg": "bg", "camera": {"drift": 2},
+    {"id": "S02", "name": "Second scene", "dur": 75, "bg": "brand", "camera": {"drift": 2},
      "layers": [
-       {"id": "Title", "type": "text", "font": "head", "size": 72, "fill": "ink", "align": "left", "tracking": -10, "x": 200, "y": 240, "text": "The second line of the script"},
+       {"id": "Title", "type": "text", "font": "head", "size": 72, "fill": "white", "align": "left", "tracking": -10, "x": 200, "y": 240, "text": "The second line of the script"},
        {"id": "Card", "type": "rect", "x": 960, "y": 640, "w": 1200, "h": 480, "radius": 32, "fill": "white", "shadow": {"color": "#1B2559", "opacity": 14, "blur": 60, "y": 24},
         "enter": {"style": "rise", "at": 0, "dur": {{ENTER_F}}, "dist": 90, "ease": "in"}}
      ]}

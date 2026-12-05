@@ -460,7 +460,7 @@ def spec(lesson, P, mode="solution", err=None):
     """mode: 'solution' (the worked answer) or 'starter' (the same layers at rest, nothing animated).
     err: a known mistake for the accuracy test: {"dur": 1.5}, {"ease": "linear"}, {"no_overshoot": True}, {"gap": 2}, {"zoom": 0.5}, {"plain": True}."""
     err = err or {}; fps = P["fps"]; sol = mode == "solution"
-    S = {"meta": {"name": f"{lesson['id']} {'answer' if sol else 'practice'}", "fps": fps, "size": [W, H], "bg": "bg", "links": {"content_share": 0}},
+    S = {"meta": {"name": f"{lesson['id']} {'answer' if sol else 'practice'}", "fps": fps, "size": [W, H], "bg": "bg", "comps": "shots", "links": {"content_share": 0}},
          "palette": dict(PALETTE), "fonts": dict(FONTS), "eases": {}, "shots": []}
     shot = {"id": "S01", "name": "Practice", "dur": P["frames"], "bg": "bg", "sfx": False, "layers": []}
     k = P["kind"]

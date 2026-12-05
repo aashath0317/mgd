@@ -116,33 +116,43 @@ function paletteLink(prop, name, C) {
   try { prop.expression = "comp(" + L.json(C.main_base) + ").layer(\"CONTROL\").effect(" + L.json(name) + ")(\"Color\")"; } catch (e) {}
 }
 
-function buildShot(C, sh, comp) {
+function hasMain(sh) { var k; if (!sh.main) return false; for (k in sh.main) if (sh.main.hasOwnProperty(k)) return true; return false; }
+
+// One shot's layers. In its own comp (flat = false), or straight into MAIN (flat = true): every layer is then named
+// "<shot id> <layer id>", its keys are shifted to the shot's start, and it lives only for the length of the shot.
+function buildShot(C, sh, comp, flat) {
   var fps = C.fps, i, d, l, by = {}, defs = {}, tr, names = ["size", "radius", "fill", "stroke", "strokeWidth", "trimStart", "trimEnd", "blur", "value", "chars"], n, pr;
-  for (i = comp.numLayers; i >= 1; i--) comp.layer(i).remove();
-  comp.duration = sh.frames / fps; if (sh.bg) comp.bgColor = sh.bg;
+  var t0 = flat ? (sh.start || 0) : 0, pre = flat ? sh.id + " " : "";
+  function AP(prop, pp, conv) { L.apply(prop, pp, fps, conv, t0); }
+  function span(layer, a, b) { layer.outPoint = (t0 + b) / fps; layer.inPoint = (t0 + a) / fps; layer.outPoint = (t0 + b) / fps; }
+  if (!flat) {
+    for (i = comp.numLayers; i >= 1; i--) comp.layer(i).remove();
+    comp.duration = sh.frames / fps; if (sh.bg) comp.bgColor = sh.bg;
+  }
   if (!sh.overlay) {                             // carried elements, and a shot that overlaps the one before it, have no fixed background of their own
-    var bg = shapeLayer(comp, "BG"); bg.label = LABEL.bg;
+    var bg = shapeLayer(comp, pre + "BG"); bg.label = LABEL.bg;
     L.contents(bg).addProperty("ADBE Vector Shape - Rect"); L.contents(bg).property("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([C.W, C.H]);
     fill(bg, sh.bg); L.TR(bg).property("ADBE Position").setValue([C.W / 2, C.H / 2]); bg.locked = false;
+    if (flat) span(bg, 0, sh.frames);
   }
-  for (i = 0; i < sh.layers.length; i++) { d = sh.layers[i]; by[d.id] = make(comp, d, C, sh); defs[d.id] = d; }
+  for (i = 0; i < sh.layers.length; i++) { d = sh.layers[i]; by[d.id] = make(comp, d, C, sh); if (flat) by[d.id].name = pre + d.id; defs[d.id] = d; }
   for (i = 0; i < sh.layers.length; i++) {
     d = sh.layers[i]; l = by[d.id]; tr = L.TR(l);
     if (d.parent) l.setParentWithJump(by[d.parent]);
     tr.property("ADBE Position").dimensionsSeparated = true;
-    if (d.type != "slot") L.apply(tr.property("ADBE Anchor Point"), d.p.anchor, fps);
-    L.apply(L.prop(l, d.type, "x"), d.p.x, fps); L.apply(L.prop(l, d.type, "y"), d.p.y, fps);
+    if (d.type != "slot") AP(tr.property("ADBE Anchor Point"), d.p.anchor);
+    AP(L.prop(l, d.type, "x"), d.p.x); AP(L.prop(l, d.type, "y"), d.p.y);
     if (d.type == "slot") { var k = d.w / C.slots[d.slot].px[0] * 100; tr.property("ADBE Scale").setValue([k, k]); }
-    else L.apply(tr.property("ADBE Scale"), d.p.scale, fps);
-    L.apply(tr.property("ADBE Rotate Z"), d.p.rot, fps);
-    L.apply(tr.property("ADBE Opacity"), d.p.opacity, fps);
+    else AP(tr.property("ADBE Scale"), d.p.scale);
+    AP(tr.property("ADBE Rotate Z"), d.p.rot);
+    AP(tr.property("ADBE Opacity"), d.p.opacity);
     for (n = 0; n < names.length; n++) {
       var nm = names[n], p = d.p[nm];
       if (!p) continue;
       if (d.type == "text" && nm == "fill" && !p.keys) continue;               // a still colour sits in the text itself
       pr = L.prop(l, d.type, nm);
       if (d.type == "slot" && nm == "blur") { pr.setValue(p.v * C.slots[d.slot].px[0] / d.w); continue; }   // an effect works in the slot's own pixels
-      L.apply(pr, p, fps, L.conv(nm));
+      AP(pr, p, L.conv(nm));
       if (!p.keys && p.pal && (nm == "fill" || nm == "stroke") && C.palette_controls) paletteLink(pr, p.pal, C);
     }
     if (d.p.blur) { try { L.fx(l, "ADBE Gaussian Blur 2", "Blur").property("ADBE Gaussian Blur 2-0003").setValue(0); } catch (e1) {} }
@@ -154,8 +164,11 @@ function buildShot(C, sh, comp) {
       fx.property("ADBE Drop Shadow-0004").setValue(Math.sqrt(d.shadow.x * d.shadow.x + d.shadow.y * d.shadow.y));
       fx.property("ADBE Drop Shadow-0005").setValue(d.shadow.blur);
     }
-    if (d["in"] > 0) l.inPoint = d["in"] / fps;
-    if (d.out < sh.frames) l.outPoint = d.out / fps;
+    if (flat) span(l, Math.max(0, d["in"] || 0), Math.min(d.out, sh.frames));
+    else {
+      if (d["in"] > 0) l.inPoint = d["in"] / fps;
+      if (d.out < sh.frames) l.outPoint = d.out / fps;
+    }
     if (C.motion_blur && d.type != "null") l.motionBlur = true;
   }
   // a group's opacity does not carry to its children in After Effects: multiply it in with an expression
@@ -163,7 +176,7 @@ function buildShot(C, sh, comp) {
     d = sh.layers[i];
     if (d.type == "null") continue;
     var ex = "", a = d.parent;
-    while (a) { var o = defs[a].p.opacity; if (o.keys || o.v != 100) ex += "o *= thisComp.layer(" + L.json(a) + ").transform.opacity / 100; "; a = defs[a].parent; }
+    while (a) { var o = defs[a].p.opacity; if (o.keys || o.v != 100) ex += "o *= thisComp.layer(" + L.json(pre + a) + ").transform.opacity / 100; "; a = defs[a].parent; }
     if (ex) L.TR(by[d.id]).property("ADBE Opacity").expression = "var o = value; " + ex + "o;";
   }
   for (i = 0; i < sh.layers.length; i++) { d = sh.layers[i]; if (d.matte) by[d.id].setTrackMatte(by[d.matte], TrackMatteType.ALPHA); }
@@ -176,17 +189,23 @@ function buildMain(C, main, shotComps) {
   for (i = main.numLayers; i >= 1; i--) { if (main.layer(i).name == "CONTROL" || main.layer(i).name.indexOf("AUDIO") == 0) continue; main.layer(i).remove(); }
   main.duration = C.frames / fps; main.bgColor = C.bg;
   for (i = main.markerProperty.numKeys; i >= 1; i--) main.markerProperty.removeKey(i);
+  var made = 0;
   for (i = 0; i < C.shots.length; i++) {
-    sh = C.shots[i]; l = main.layers.add(shotComps[sh.id]); l.startTime = sh.start / fps; l.name = shotComps[sh.id].name;
+    sh = C.shots[i];
+    var mk = new MarkerValue(sh.id + " " + sh.name); mk.label = 9; main.markerProperty.setValueAtTime(sh.start / fps, mk);
+    if (!shotComps[sh.id]) { made += buildShot(C, sh, main, true); continue; }      // one comp: this shot's layers sit in MAIN itself
+    l = main.layers.add(shotComps[sh.id]); l.startTime = sh.start / fps; l.name = shotComps[sh.id].name;
     m = sh.main;
     if (m) {
       var tr = L.TR(l);
       if (m.x || m.y) { tr.property("ADBE Position").dimensionsSeparated = true; L.apply(tr.property("ADBE Position_0"), m.x, fps); L.apply(tr.property("ADBE Position_1"), m.y, fps); }
       L.apply(tr.property("ADBE Scale"), m.scale, fps); L.apply(tr.property("ADBE Opacity"), m.opacity, fps);
     }
-    var mk = new MarkerValue(sh.id + " " + sh.name); mk.label = 9; main.markerProperty.setValueAtTime(sh.start / fps, mk);
   }
-  if (C.carry) { l = main.layers.add(shotComps[C.carry.id]); l.startTime = 0; l.name = shotComps[C.carry.id].name; l.label = 10; }   // above every shot
+  if (C.carry) {                                                                    // above every shot
+    if (!shotComps[C.carry.id]) made += buildShot(C, C.carry, main, true);
+    else { l = main.layers.add(shotComps[C.carry.id]); l.startTime = 0; l.name = shotComps[C.carry.id].name; l.label = 10; }
+  }
   for (i = 0; i < C.script.length; i++) {
     var s = C.script[i], mv = new MarkerValue(s.id + ": " + s.text); mv.duration = s.dur / fps; mv.label = 3;
     try { main.markerProperty.setValueAtTime(s.at / fps + (main.markerProperty.numKeys && Math.abs(main.markerProperty.keyTime(main.markerProperty.nearestKeyIndex(s.at / fps)) - s.at / fps) < 0.001 ? 1 / fps : 0), mv); } catch (e) {}
@@ -196,6 +215,7 @@ function buildMain(C, main, shotComps) {
   var ctl = L.layer(main, "CONTROL");
   if (ctl) ctl.moveToBeginning();
   for (i = main.numLayers; i >= 1; i--) if (main.layer(i).name.indexOf("AUDIO") == 0) { main.layer(i).moveToEnd(); break; }
+  return made;
 }
 
 try {
@@ -229,6 +249,9 @@ try {
     var every = C.carry ? C.shots.concat([C.carry]) : C.shots;
     for (i = 0; i < every.length; i++) {
       var sh = every[i], name = sh.id + " " + sh.name + (isBase ? "" : " " + tag), c = L.comp(name), want = !patch;
+      // One comp (the default): a shot gets a comp of its own only when the comp itself has to move or fade as one piece
+      // (push, whip, zoom, overlap). Every other shot is built straight into MAIN.
+      if (C.one_comp && !hasMain(sh)) { comps[sh.id] = null; continue; }
       if (patch) for (var q = 0; q < patch.length; q++) if (patch[q] == sh.id) want = true;
       if (!c) { c = p.items.addComp(name, C.W, C.H, 1, sh.frames / C.fps, C.fps); c.parentFolder = fShots; want = true; }
       if (want) { total += buildShot(C, sh, c); built++; log("  " + name + ": " + sh.layers.length + " layers, " + sh.frames + " frames"); }
@@ -237,7 +260,7 @@ try {
     var mname = isBase ? mainBase : "MAIN " + tag + " - " + C.name, main = L.comp(mname), fresh = !main || main.numLayers < 2;
     if (!main) { main = p.items.addComp(mname, C.W, C.H, 1, C.frames / C.fps, C.fps); main.parentFolder = fMain; }
     // rebuilding some shots leaves MAIN alone (the shot comps are rebuilt in place) unless the timing changed
-    if (!patch || fresh || A.main) buildMain(C, main, comps);
+    if (!patch || fresh || A.main || C.one_comp) { var inMain = buildMain(C, main, comps); total += inMain; if (inMain) log("  " + mname + ": " + inMain + " layers built in the main comp itself"); }
     log(mname + ": " + C.shots.length + " shots (" + built + " built), " + C.frames + " frames at " + C.fps + " fps, " + C.W + "x" + C.H);
   }
   p.save(aep);

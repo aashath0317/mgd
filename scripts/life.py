@@ -126,7 +126,7 @@ def report(proj, c, style=None):
         if "picture events per second" in rigid:
             L.append("- Too few events: split big groups into parts with their own entrances and a stagger; animate inside the interface (rows, toggles, counters, chart lines).")
         if any(k in rigid for k in ("share of fully still frames", "longest still stretch (s)")):
-            L.append("- Too still: give every scene a slow camera drift and shorten the holds.")
+            L.append("- Too still: move something inside the scene (parts arriving, a number counting, a line drawing, the pointer travelling) and shorten the holds. Do not add camera moves to hide a still scene.")
     else:
         L.append("- The amount of motion is in the range of the library. Still check the frames for the slide look (see SKILL.md).")
     (Path(proj) / "storyboard" / "life.md").write_text("\n".join(L) + "\n", encoding="utf-8")

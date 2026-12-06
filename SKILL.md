@@ -114,7 +114,10 @@ B="$S/build.py"
     brand-colour shape, a panel or a picture changes behind the content. Never the same layout twice in a row.
   - **One thing per scene, large** (at least 40 % of the frame), with nothing from other scenes on screen. Vary the
     size: a close-up, then a whole window, then one button filling the frame.
-  - **The camera moves inside the scene** (push in, follow the pointer, drift), never across a desk.
+  - **The camera moves only when needed; inside a scene the elements do the moving.** In the references the
+    whole picture moves a third of the time and nearly all of that is the scene change. Inside a scene the camera
+    is still or drifts very slowly; a push in on the part being used happens 0 to 8 times in a video. A sliding
+    row or a scrolling page is keyed on the element, not on the camera. Never across a desk.
   - **No dead changes.** At most a third hard cuts, and those inside motion. The rest are carried: `blur` swap,
     `grow`, `whip`, `zoom`, `overlap`, `match_cut`, a carried element.
   - **The product's output carries the story:** what one scene makes is what the next one starts with (the
@@ -146,7 +149,7 @@ B="$S/build.py"
     background colours.
   - **A scene has at most six layers:** ground, a large brand shape, one container, its contents, a caption, the
     hero that travels. It builds in that order; the container reacts (a number counts, a chart draws, a tag slaps
-    on); the camera pushes in; a fast move begins and the change lands inside it.
+    on); the camera mostly stays still; a fast move begins and the change lands inside it.
   - **Few captions:** 20 to 40 words in the whole video, 1 to 6 at a time; when one is on screen it is usually the
     picture. Numbers that matter are large and count.
   - **Things come back:** objects and faces from the first 10 s return later, changed. Recap with a place that
@@ -189,7 +192,7 @@ B="$S/build.py"
   (`storyboard/life.md`): picture events per second, whole-frame moves per minute, share of still frames, longest
   wait between events, and the same per scene with every rigid scene named. The library's SaaS videos have about 22
   whole-frame moves per minute and 14 % still frames; the user's first storyboard had 1 and 62 %, and looked rigid.
-  Fix the scenes it names (camera keys, parts arriving one after another, counters, lines that draw, shorter holds),
+  Fix the scenes it names with element motion (parts arriving one after another, counters, lines that draw, shorter holds), not with extra camera moves,
   run it again, and show the user the storyboard only when no measure is on the rigid side, or say plainly which
   still are. A held end card is expected to be still. Give the user the table with the storyboard.
 - **It must look like motion graphics, not like presentation slides.** Before showing the visual storyboard, check
@@ -202,9 +205,9 @@ B="$S/build.py"
     only 38 % of the scenes and is about 4 words when present: most scenes need no headline at all.
   - The product's output travels through the video (the thing being made) and each scene is a different place
     with its own background; the camera pushes in or follows inside the scene.
-  - Depth: layers at different scales, soft shadows or glow, a slow camera drift in every scene (`camera.drift`).
-  - Something new happens every 2 to 3 seconds inside a scene; a scene longer than 5 s has a camera move or a
-    second moment.
+  - Depth: layers at different scales, soft shadows or glow. A slow camera drift (`camera.drift`) is optional.
+  - Something new happens every 2 to 3 seconds inside a scene, and it is an element that does it; a scene longer
+    than 5 s has a second moment.
   - Say in the storyboard, per scene, the framing (close / medium / wide) and what the camera does.
 - **Gates.** Brief, three story options (stop: the user picks), script, direction in numbers, visual storyboard (stop: the user approves), build, review. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for

@@ -49,8 +49,18 @@ frame of brand blue; the wordmark on white; the logo on black.
    of it is pushed in. In a chapter scene one icon or control and a few words sit on the quiet home ground for
    1.3 to 2.5 s. The two alternate (`scenes.md`). Nothing from other scenes is on screen. Vary the size on purpose: a close-up of three keys, then a whole window, then
    one button filling the frame.
-4. **The camera moves inside the scene**, not across a desk: a push in on the part being used, a follow of the
-   pointer, a slow drift, once or twice a tilt. About one camera move per scene.
+4. **The camera moves only when it is needed. Inside a scene the elements do the moving.** Measured on the three
+   references: the whole picture moves for only a third of the time (31 to 39 %), and nearly all of those moves
+   are the scene change itself (23 of 31, 21 of 25, 26 of 26). Inside a scene the camera stands still or drifts
+   very slowly (still for 45 to 69 % of the video), while only 13 % of the frames have nothing moving at all. So:
+   - **At a scene change:** yes. The fast pull out, tilt, pan or blur that the change lands in.
+   - **A push in on the part being used:** sometimes. 0 to 8 times in a whole video, never as a habit.
+   - **A slow drift:** optional (two references drift for 15 to 23 % of the time, one never does). At most 1 to
+     3 % of scale a second.
+   - **Otherwise the camera is still** and the motion is elements: a container growing, parts arriving, a number
+     counting, a line drawing, cards fanning, the pointer travelling.
+   A row of cards sliding past, or a page scrolling, is the element moving, not the camera: key the row, not the
+   camera. Never move the camera to make a still scene look alive: move something in the scene.
 5. **No dead changes.** At most a third of the scene changes are hard cuts, and a hard cut lands in the middle of
    motion with the new scene already on screen. The others are carried by motion (table below).
 6. **The product's output carries the story from scene to scene.** What one scene makes is what the next scene

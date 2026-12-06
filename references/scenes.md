@@ -117,8 +117,9 @@ Everything that is not being worked on is out of focus or pale.
 4. The caption types, or its words arrive with the voice.
 5. The hero acts: the pointer clicks, the logo icon lands, a face pops in.
 6. The container reacts: a tab lights, a number counts, a chart draws, a tag slaps on, cards fan out.
-7. The camera pushes in on what changed, or drifts.
-8. A fast camera move or a sweeping shape begins, and the change to the next scene lands inside it.
+7. Sometimes the camera pushes in on what changed. Mostly it stays still while steps 2 to 6 do the moving.
+8. A fast camera move or a sweeping shape begins, and the change to the next scene lands inside it. This is where
+   the camera really moves.
 
 ## 6. What a scene is made of (parts to draw)
 
@@ -152,7 +153,9 @@ Photos, screenshots, logos and faces are the user's files in asset slots.
 - **Pops overshoot.** In the explainers, a third to a half of the sure moves anticipate or overshoot a little.
   (Every key still starts and ends at zero speed, the user's rule: use a `spring` for the overshoot.)
 - **Numbers count** wherever a number is the point: 7 of 16 beats in one reference.
-- **The camera is busy:** 32 to 36 moves a minute. Each scene drifts, and most end on a fast pull out, tilt or pan.
+- **The camera moves only when needed** (`flow.md`, rule 4). The whole picture moves for about a third of the
+  time, and three quarters or more of those moves are scene changes. Inside a scene it is still, or drifts very
+  slowly, and the elements move. Do not key a camera move in every scene.
 
 ## 8. Sound
 

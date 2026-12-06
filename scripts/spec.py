@@ -373,6 +373,34 @@ class Compiler:
         if secs >= 15 and n / secs * 60 < 12:
             self.warn.append(f"{n} scene{'s' if n != 1 else ''} in {secs:.0f} s = {n / secs * 60:.0f} a minute: the references show a new place 14 to 19 times a minute. "
                              "Split the video into scenes of 2 to 5 s, each its own place with its own container, size and layout")
+        # the camera inside a scene: it holds its place; at most one slow straight push, or one push in on the part in use
+        slides, pumps, fast, keyed = [], [], [], 0
+        for s in shots:
+            an = (s.get("camera") or {}).get("anim") or []; dd = max(1, int(s.get("dur", 1)))
+            K = {p: [k for t in an if t.get("p") == p for k in (t.get("keys") or []) if isinstance(k[1], (int, float))] for p in ("x", "y", "zoom")}
+            keyed += 1 if any(len(v) > 1 for v in K.values()) else 0
+            tx = (max(k[1] for k in K["x"]) - min(k[1] for k in K["x"])) / self.W * 100 if len(K["x"]) > 1 else 0
+            ty = (max(k[1] for k in K["y"]) - min(k[1] for k in K["y"])) / self.H * 100 if len(K["y"]) > 1 else 0
+            if max(tx, ty) > 3 and dd / fps < 10:
+                slides.append(f"{s.get('id')} ({max(tx, ty):.0f} %)")
+            z = [k[1] for k in sorted(K["zoom"], key=lambda k: k[0])]
+            steps = [b - a for a, b in zip(z, z[1:]) if abs(b - a) > 0.5]
+            if any(a * b < 0 for a, b in zip(steps, steps[1:])):
+                pumps.append(str(s.get("id")))
+            zk = sorted(K["zoom"], key=lambda k: k[0])
+            for a, b in zip(zk, zk[1:]):
+                secs_ = (b[0] - a[0]) / fps
+                if secs_ >= 1.0 and abs(b[1] - a[1]) / max(1, a[1]) * 100 / secs_ > 3:
+                    fast.append(f"{s.get('id')} ({abs(b[1] - a[1]) / max(1, a[1]) * 100 / secs_:.0f} % a second)"); break
+        if slides:
+            self.warn.append(f"the camera slides across the frame inside {len(slides)} scene{'s' if len(slides) != 1 else ''}: {', '.join(slides[:8])}. Everything on screen drifts with it, text included, and the layout "
+                             "ends up against an edge. In the references the camera holds its place inside a scene (the main object moves under 1 % of the frame). Remove the x / y keys; move elements instead")
+        if pumps:
+            self.warn.append(f"the camera zooms in and then out again inside a scene: {', '.join(pumps[:10])}. One direction per scene (a slow push in, or a slow pull out), or none. The move that carries the scene change belongs to the change ('zoom', 'whip'), not to the camera keys")
+        if fast:
+            self.warn.append(f"the slow zoom is too fast to be a drift: {', '.join(fast[:8])}. A drift is at most 2 % of scale a second; a push in on the part in use is a real move of 0.4 to 0.6 s followed by a hold")
+        if n >= 5 and keyed > 0.6 * n:
+            self.warn.append(f"the camera is keyed in {keyed} of {n} scenes. In the references most scenes have no camera move of their own: the elements move, the camera holds. Keep camera keys for the few scenes that push in on the part in use")
         for s in shots:
             d = int(s.get("dur", 0)) / fps
             xs = [k[1] for t in ((s.get("camera") or {}).get("anim") or []) if t.get("p") == "x" for k in (t.get("keys") or []) if isinstance(k[1], (int, float))]

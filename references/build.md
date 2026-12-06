@@ -155,7 +155,8 @@ are medians of very different curves and look odd: read the four numbers before 
 ### Camera, transitions, formats
 
 - `camera`: {`x`, `y` (the point that sits in the middle of the frame), `zoom`, `rot`, `anim`, `drift`}. `drift: 3`
-  is a slow 3 % push over the shot, so nothing is ever fully still. `x`, `y` and `zoom` are keyed at different frames so the camera never stops on all three at once.
+  is a slow 3 % push over the shot (optional; one direction only). Inside a scene the camera holds its place: no `x` / `y`
+  keys, no zoom in and then out (`references/flow.md`, rule 4). Camera keys are for the few scenes that push in on the part in use.
 - **Ease rule** (`meta.ease_rule`, default `"zero"`): every stretch between two keys, on every layer and the
   camera, leaves and arrives at zero speed with a high peak. `linear` becomes `ease-ease` ([0.66, 0, 0.34, 1]);
   other curves keep where their peak sits (`expo-out` becomes about [0.19, 0, 0.19, 1]: zero start, early peak,

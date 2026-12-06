@@ -153,9 +153,9 @@ Photos, screenshots, logos and faces are the user's files in asset slots.
 - **Pops overshoot.** In the explainers, a third to a half of the sure moves anticipate or overshoot a little.
   (Every key still starts and ends at zero speed, the user's rule: use a `spring` for the overshoot.)
 - **Numbers count** wherever a number is the point: 7 of 16 beats in one reference.
-- **The camera moves only when needed** (`flow.md`, rule 4). The whole picture moves for about a third of the
-  time, and three quarters or more of those moves are scene changes. Inside a scene it is still, or drifts very
-  slowly, and the elements move. Do not key a camera move in every scene.
+- **Inside a scene the camera holds its place** (`flow.md`, rule 4): no sideways travel, at most one slow
+  straight push in one direction, text never moves while it is read. The fast move is the scene change. Do not
+  key the camera in every scene.
 
 ## 7b. Voice and picture, word by word
 

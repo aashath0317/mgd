@@ -116,10 +116,13 @@ B="$S/build.py"
     brand-colour shape, a panel or a picture changes behind the content. Never the same layout twice in a row.
   - **One thing per scene, large** (at least 40 % of the frame), with nothing from other scenes on screen. Vary the
     size: a close-up, then a whole window, then one button filling the frame.
-  - **The camera moves only when needed; inside a scene the elements do the moving.** In the references the
-    whole picture moves a third of the time and nearly all of that is the scene change. Inside a scene the camera
-    is still or drifts very slowly; a push in on the part being used happens 0 to 8 times in a video. A sliding
-    row or a scrolling page is keyed on the element, not on the camera. Never across a desk.
+  - **Inside a scene the camera holds its place; the elements do the moving.** No sideways or up-down camera
+    travel inside a scene (in the references the main object moves under 1 % of the frame; in the rejected
+    bybit-card v2 it slid 5 to 13 % in every scene, text included). At most one slow straight push in or pull
+    out, one direction only, up to 2 % a second; never in and then out. A push in on the part being used is a
+    real 0.4 to 0.6 s move, 0 to 8 times in a video. Text being read does not move. The fast camera move belongs
+    to the scene change (`out`), not to camera keys. `check` warns about sliding, pumping, fast drift and a camera
+    keyed in most scenes.
   - **No dead changes.** At most a third hard cuts, and those inside motion. The rest are carried: `blur` swap,
     `grow`, `whip`, `zoom`, `overlap`, `match_cut`, a carried element.
   - **The product's output carries the story:** what one scene makes is what the next one starts with (the

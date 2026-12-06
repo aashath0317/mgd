@@ -49,18 +49,24 @@ frame of brand blue; the wordmark on white; the logo on black.
    of it is pushed in. In a chapter scene one icon or control and a few words sit on the quiet home ground for
    1.3 to 2.5 s. The two alternate (`scenes.md`). Nothing from other scenes is on screen. Vary the size on purpose: a close-up of three keys, then a whole window, then
    one button filling the frame.
-4. **The camera moves only when it is needed. Inside a scene the elements do the moving.** Measured on the three
-   references: the whole picture moves for only a third of the time (31 to 39 %), and nearly all of those moves
-   are the scene change itself (23 of 31, 21 of 25, 26 of 26). Inside a scene the camera stands still or drifts
-   very slowly (still for 45 to 69 % of the video), while only 13 % of the frames have nothing moving at all. So:
-   - **At a scene change:** yes. The fast pull out, tilt, pan or blur that the change lands in.
-   - **A push in on the part being used:** sometimes. 0 to 8 times in a whole video, never as a habit.
-   - **A slow drift:** optional (two references drift for 15 to 23 % of the time, one never does). At most 1 to
-     3 % of scale a second.
-   - **Otherwise the camera is still** and the motion is elements: a container growing, parts arriving, a number
-     counting, a line drawing, cards fanning, the pointer travelling.
-   A row of cards sliding past, or a page scrolling, is the element moving, not the camera: key the row, not the
-   camera. Never move the camera to make a still scene look alive: move something in the scene.
+4. **Inside a scene the camera holds its place. The elements do the moving.** Checked frame by frame against a
+   fixed grid: in the references the main object of a scene moves under 1 % of the frame width while the scene
+   plays. In the bybit-card v2 video it moved 5 to 13 %: every scene had the camera sliding sideways and zooming in,
+   then out again, so the text slid while it was being read and the layout drifted to an edge. The user: "the
+   camera looks not good". So, inside a scene:
+   - **No sideways or up-down travel.** No `x` / `y` camera keys. (`check` warns over 3 % of the frame.)
+   - **At most one slow straight push in, or pull out**, centred, in one direction only, up to 2 % of scale a
+     second. Never in and then out. Many scenes have none.
+   - **A push in on the part being used** is a real move: 0.4 to 0.6 s, then a hold. 0 to 8 times in a video.
+   - **Text that is being read does not move.**
+   - The life comes from elements: a container growing, parts arriving, a number counting, a line drawing, cards
+     fanning, the pointer travelling. A row sliding past or a page scrolling is keyed on the row, not the camera.
+   **At a scene change the camera does move:** the fast pull out, tilt, pan or blur that the change lands in. That
+   move belongs to the change (`"out": {"type": "zoom" | "whip" | "blur" ...}`), not to camera keys at the end of
+   the scene. Never move the camera to make a still scene look alive: move something in the scene.
+   A warning about measuring: the analyzer's "camera moves" count only clear moves. It reported that video as
+   "camera still 83 % of the time" while the camera drifted in every scene. Judge the camera on frames with a
+   fixed grid, not on that number.
 5. **No dead changes.** At most a third of the scene changes are hard cuts, and a hard cut lands in the middle of
    motion with the new scene already on screen. The others are carried by motion (table below).
 6. **The product's output carries the story from scene to scene.** What one scene makes is what the next scene

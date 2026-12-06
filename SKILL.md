@@ -129,6 +129,23 @@ B="$S/build.py"
   - **Words are short and sit with the action:** 1 to 4 words, word by word, in different sizes per scene.
   - `check` warns about too few scenes, a shot that is a desk, fewer than 3 backgrounds, too many hard cuts,
     more than one pointer and fade exits. Fix them before the storyboard is shown.
+- **How the story flows and how a scene is built: read `references/scenes.md`** (from a full breakdown of the
+  reference the user chose). In short:
+  - **The video is the product's own workflow in the order a person uses it**, one verb per step; the thing being
+    made travels through every step. The product is on screen from the first frame; no problem act, no
+    "introducing"; one short contrast line at most. Proof is about 85 % of the video.
+  - **A feature is a pair:** a short chapter scene (one icon or control and 1 to 4 words on the quiet home ground,
+    1.3 to 2.5 s) and then a working scene (the real screen at 60 to 93 % of the frame with the pointer doing the
+    job, 3 to 7 s). Rich, plain, rich, plain.
+  - **Recap with a place, not a list:** near the end, one place holds the real results made earlier, side by side.
+  - **A scene is five layers:** ground, one container, its contents, a caption, the pointer. It builds in that
+    order; the click changes the container's state; the camera pushes in on what changed; that part leaves into
+    the next scene. Everything not being worked on is blurred.
+  - **Voice:** one sentence of about 7 words per step, with pauses where the picture works alone. **Captions**
+    repeat only its key words, 1 to 4 at a time, word by word, replaced not stacked.
+  - **Home ground about half the time, one accent** on four things at most; other colour comes from real content.
+  - Choose the places from the product's real steps (the table in `scenes.md`, section 8) so each video has its
+    own variety.
 - **Plan before the script: read `references/plan.md`.** `build.py new` writes the files for it.
   - `storylines.md`: the one thing the video says, then **three story options** that are three different videos
     (a device and a form each), in words only. Show them, recommend one, and stop until the user picks. Skip only
@@ -138,7 +155,7 @@ B="$S/build.py"
     everything fading and sliding up, three cards in a row, the logo in a corner, every part entering the same way).
   - Changes between parts have a **cause on screen** (zoom through the button that was clicked, a card grows into
     the next place, a colour flood, a whip); 3 to 5 kinds in a video.
-  - The **pointer is big** (about 6 % of the frame height, the default) and enters from outside the frame.
+  - The **pointer is big** (about 9 % of the frame height, the default) and enters from outside the frame.
   - Keep motion going with **real work** (numbers counting, charts drawing, rows arriving), not with decorative
     pulses. A title being read holds still; the motion is elsewhere.
   - **Review before the user sees the video** and write `REVIEW.md`: describe each still as a stranger would,

@@ -6,6 +6,9 @@ the video is about, what it looks like in numbers, and how to judge it before th
 The method is adapted from the planning references of HyperFrames (HeyGen, Apache 2.0), rewritten for After
 Effects and for this user's rules. Where the two differ, the user's rules win; the differences are listed at the end.
 
+`scenes.md` has the story flow and the anatomy of a scene measured on the reference the user chose. Where this
+file's beat shares differ from it (a tension beat of 12 %), `scenes.md` wins: one short contrast line, no problem act.
+
 ## Order of work
 
 1. Brief (`brief.md`).
@@ -100,7 +103,7 @@ and wait for the pick. A mix ("A's opening with C's middle") is one option.
   the product they belong to. A camera move over a frozen screen is not the product doing something.
 - Never a small window in the middle of an empty frame. The main thing of each part fills at least 40 % of the
   frame's width or height.
-- **The pointer is big:** about 6 % of the frame height (the default size), enters from outside the frame, and its
+- **The pointer is big:** about 9 % of the frame height (the default size), enters from outside the frame, and its
   click causes the next thing on the same frame.
 - The logo lands once, with weight, on the end card: carried in, wiped in or clicked into place, never faded in and
   never docked small in a corner before that. The accent colour is rationed: one word, the payoff, the end card.

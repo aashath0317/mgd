@@ -6,9 +6,9 @@ viewer reads and when, what the camera does inside it, how it changes into the n
 (`<skill>/references/plan.md`, section 7). Times in seconds and frames at the video's frame rate. The example storyboards of the brief's style
 (`<skill>/references/scripts.md` says where they are) show how many scenes, how long, and how each one leaves. This is the plan in words. After it comes the spec and `build.py board`, which draws it as pictures: **the user approves the pictures before anything is built in After Effects.**
 
-| # | Time (frames) | Length | Place (background; the one thing that fills the frame; how large) | Words (voice / on screen) | Reads (what, with its window in s) | Camera inside the scene | The one main move | Change into the next (blur, grow, whip, zoom, overlap, match, cut) | Hands on (the output the next scene starts with) | Sound | Assets (slot names) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| S01 | 0:00.00 (0-74) | 3.0 s | | | | | | | | | |
+| # | Time (frames) | Length | Kind (chapter / working) | Place (background; the one thing that fills the frame; how large) | Words (voice / on screen) | Reads (what, with its window in s) | Camera inside the scene | The one main move | Change into the next (blur, grow, whip, zoom, overlap, match, cut) | Hands on (the output the next scene starts with) | Sound | Assets (slot names) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S01 | 0:00.00 (0-74) | 3.0 s | | | | | | | | | | |
 
 Before the spec, read the Place column from top to bottom: are two neighbours the same background, the same size or the same layout? Change one.
 

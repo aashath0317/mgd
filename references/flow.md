@@ -44,8 +44,9 @@ frame of brand blue; the wordmark on white; the logo on black.
    colour as a full frame, a light page, a dark screen, a photograph the user supplies, a close-up of one control,
    the object alone (a card, a phone), very large type. At least 4 different backgrounds a minute; never the same
    layout twice in a row.
-3. **One thing per scene, large.** The main thing fills at least 40 % of the frame's width or height. Nothing
-   from other scenes is on screen. Vary the size on purpose: a close-up of three keys, then a whole window, then
+3. **One thing per scene.** In a working scene the real screen fills 60 to 93 % of the frame width, or one corner
+   of it is pushed in. In a chapter scene one icon or control and a few words sit on the quiet home ground for
+   1.3 to 2.5 s. The two alternate (`scenes.md`). Nothing from other scenes is on screen. Vary the size on purpose: a close-up of three keys, then a whole window, then
    one button filling the frame.
 4. **The camera moves inside the scene**, not across a desk: a push in on the part being used, a follow of the
    pointer, a slow drift, once or twice a tilt. About one camera move per scene.

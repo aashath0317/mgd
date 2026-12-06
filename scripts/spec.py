@@ -606,7 +606,7 @@ class Compiler:
         return grp
 
     def cursor(self, shot, L, parent, out):
-        s = L.get("size", round(self.H * 0.065)) / 44          # a big pointer by default: about 6 % of the frame height
+        s = L.get("size", round(self.H * 0.1)) / 44            # a big pointer by default: about 9 % of the frame height, as in the user's reference
         pts = [[0, 0], [0, 34], [8.5, 26], [14.5, 40], [20, 37.5], [14, 24], [25, 24]]
         g = {k: v for k, v in L.items() if k not in ("click", "size")}
         g.update(type="path", points=[[a * s, b * s] for a, b in pts], closed=True, fill=L.get("fill", "#111111"), stroke=L.get("stroke", "#FFFFFF"), strokeWidth=L.get("strokeWidth", 2.5 * s), cap="round")

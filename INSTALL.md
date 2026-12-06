@@ -30,4 +30,4 @@ This package makes Claude Code able to turn a script into a motion-graphics vide
 - Not in: the reference videos, their frame sheets and clips, projects, and the settings of the PC it was packed on.
 - Analysing new reference videos and the training lessons need the video library and several GB of extra tools. They are not set up by this package.
 
-Packed 2026-12-05.
+Packed 2026-12-06.

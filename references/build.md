@@ -163,7 +163,7 @@ are medians of very different curves and look odd: read the four numbers before 
   (8 moments per frame, so a render takes about 8 times longer) and in After Effects.
 - `exit` without a `style` is `shrink` (scale to 0). `fade` still exists; `check` warns about it.
 - `out` on a shot: `cut` (default), `dissolve`, `overlap`, `push` (`dir`), `zoom` (`amount`), `grow` (`from`), `whip` (`dir`),
-  each with `dur` and `ease`. `dissolve`, `overlap`, `push` and `zoom` take their frames from the start of the next
+  each with `dur` and `ease`. `dissolve`, `blur`, `overlap`, `push` and `zoom` take their frames from the start of the next
   shot while the outgoing shot plays on underneath; `grow` and `whip` finish on the cut. See Scene links below.
 - `meta.formats` lists the other formats to build. Each shot is re-framed to its `focus` box ([x, y, w, h] in base
   pixels; worked out from the layers when left out). **That is only a fit.** For a real tall layout add overrides:
@@ -207,10 +207,14 @@ them must carry content.
   on screen from its first frame, or the whip moves an empty picture.
 - **`overlap`**: no cut. The old shot plays on underneath for `dur` frames; give its layers exits that end inside
   that time. With the same background colour in both shots nothing pops; with different colours the new background fades in.
-- **One shot is the normal way to build a video** (`references/flow.md`): one canvas, the camera keyed from area
-  to area, layers that stay and change shape. Then there is no scene change to link. Give the shot `moments`
-  (`[{"at": 0, "name": "Hook", "next": "what carries on"}, ...]`, frames of the shot): they do not change the
-  picture, and `board` draws one storyboard card per moment (M01, M02 ...).
+- **`blur`**: a blur swap, the default soft change between two different places. The new background fades in
+  over the old scene for `dur` frames while the whole frame blurs: rising for `out_dur` frames before the change
+  (default half of `dur`), peaking in its middle at `amount` (default 110), clearing after it. It is one adjustment
+  layer in the main comp, so no scene needs a comp of its own. The picture check is close, not exact, on those frames.
+- **A video is many shots** (`references/flow.md`): 18 to 22 scenes a minute, each with its own `bg`, camera and
+  layout. One long shot with the camera keyed from area to area is the "desk" the user rejected; `check` names it.
+  A shot can still carry `moments` (`[{"at": 0, "name": "Hook", "next": "what carries on"}, ...]`) when it has two
+  beats: they do not change the picture, and `board` draws one storyboard card per moment.
 
 `build.py check` prints, per scene change, the content links, the motion links, the weak ones (background colour
 kept, a colour carried, the focus point kept) and the numbers behind them (a match's centre distance in px, speeds).

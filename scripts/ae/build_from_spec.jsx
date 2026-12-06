@@ -207,6 +207,14 @@ function buildMain(C, main, shotComps) {
     if (!shotComps[C.carry.id]) made += buildShot(C, C.carry, main, true);
     else { l = main.layers.add(shotComps[C.carry.id]); l.startTime = 0; l.name = shotComps[C.carry.id].name; l.label = 10; }
   }
+  if (C.fx) for (i = 0; i < C.fx.length; i++) {                                    // whole-frame blur of a "blur" scene change, above everything
+    var fxd = C.fx[i], adj = main.layers.addSolid([1, 1, 1], fxd.id, main.width, main.height, 1);
+    adj.adjustmentLayer = true; adj.label = 11;
+    var gb = L.fx(adj, "ADBE Gaussian Blur 2", "Blur");
+    L.apply(gb.property("ADBE Gaussian Blur 2-0001"), fxd.p.blur, fps);
+    try { L.fx(adj, "ADBE Gaussian Blur 2", "Blur").property("ADBE Gaussian Blur 2-0003").setValue(1); } catch (e3) {}
+    adj.outPoint = fxd.out / fps; adj.inPoint = fxd["in"] / fps; adj.outPoint = fxd.out / fps;
+  }
   for (i = 0; i < C.script.length; i++) {
     var s = C.script[i], mv = new MarkerValue(s.id + ": " + s.text); mv.duration = s.dur / fps; mv.label = 3;
     try { main.markerProperty.setValueAtTime(s.at / fps + (main.markerProperty.numKeys && Math.abs(main.markerProperty.keyTime(main.markerProperty.nearestKeyIndex(s.at / fps)) - s.at / fps) < 0.001 ? 1 / fps : 0), mv); } catch (e) {}

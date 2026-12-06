@@ -15,6 +15,7 @@ before the user picks one. Skip this file when the user handed over a finished s
 
 - Why this one, in one clause:
 - Device and form:
+- Places (the backgrounds, and what fills the frame in each):
 - What the viewer sees and feels (two sentences):
 - The first two seconds, exactly:
 - Beats: hook -> ... -> end card

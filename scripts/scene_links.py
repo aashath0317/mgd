@@ -16,10 +16,11 @@ import numpy as np
 from spec import value_at, kb_eases, SpecError
 
 CONTENT = ("element stays on screen", "shape grows into the next background", "match on position and size")
-MOTION = ("camera travels to the next scene", "motion carries across the cut", "cut hidden in motion", "overlap: old leaves while new arrives")
-STRONG = (CONTENT[0], CONTENT[1], MOTION[0], MOTION[1], CONTENT[2], MOTION[2], MOTION[3])
+MOTION = ("camera travels to the next scene", "motion carries across the cut", "cut hidden in motion", "overlap: old leaves while new arrives",
+          "blur swap: the old scene softens while the new one sharpens")
+STRONG = (CONTENT[0], CONTENT[1], MOTION[0], MOTION[1], CONTENT[2], MOTION[2], MOTION[3], MOTION[4])
 WEAK = ("background carries", "colour carries", "focus point stays")
-BY_TRANSITION = {"push": MOTION[0], "zoom": MOTION[0], "grow": CONTENT[1], "whip": MOTION[1], "overlap": MOTION[3]}
+BY_TRANSITION = {"push": MOTION[0], "zoom": MOTION[0], "grow": CONTENT[1], "whip": MOTION[1], "overlap": MOTION[3], "blur": MOTION[4]}
 CAP = 0.72            # a line of text is drawn from its baseline up to about this share of its size
 
 
@@ -204,7 +205,7 @@ def boundary_links(c):
     carry = c.get("carry")
     for A, B in zip(c["shots"], c["shots"][1:]):
         s = B["start"]; tr = A.get("tr_out") or {}; typ = tr.get("type", "cut")
-        T = tr.get("dur", 0) if typ in ("push", "zoom", "dissolve", "overlap") else 0
+        T = tr.get("dur", 0) if typ in ("push", "zoom", "dissolve", "overlap", "blur") else 0
         decl = A.get("link_decl") or {}
         strong, weak, notes = [], [], []
         fa = min(A["dur"] - 1, A["frames"] - 1); fb = min(int(B["dur"] * 0.6), B["frames"] - 1)
@@ -221,7 +222,7 @@ def boundary_links(c):
         if typ in BY_TRANSITION:
             strong.append(BY_TRANSITION[typ])
             notes.append({"push": f"push {tr.get('dir', 'left')}, {tr['dur']} frames", "zoom": f"zoom, {tr['dur']} frames", "grow": f"grows from {tr.get('from') or 'a point'}, {tr['dur']} frames",
-                          "whip": f"whip {tr.get('dir', 'left')}, {tr['dur']} frames", "overlap": f"overlap, {tr['dur']} frames"}[typ])
+                          "whip": f"whip {tr.get('dir', 'left')}, {tr['dur']} frames", "overlap": f"overlap, {tr['dur']} frames", "blur": f"blur swap, {tr['dur']} frames"}[typ])
             if typ == "overlap":
                 late = [d["id"] for d in drawn(c, A, A["frames"] - 1)]
                 if late:

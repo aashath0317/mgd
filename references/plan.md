@@ -57,8 +57,10 @@ product cannot carry, keep the three that differ most, and make one of them the 
 | One frame that rebuilds | one composition keeps rearranging itself and never leaves the frame |
 | Match on a shape | one shape holds while everything around it changes |
 
-For this user the form is one of these continuous ones by default (`flow.md`). Three options that are all "cuts
-between scenes" have not tried the forms.
+Whatever the form, the video is many scenes, each its own place, joined by motion (`flow.md`). "One continuous
+take" means no dead cut, not one canvas with everything laid out on it: the camera goes into a detail and comes out
+in the next place. Each option also lists its **places** in one line (the backgrounds and what fills the frame in
+each), so the user can see the variety before picking.
 
 Each option says: its name; device and form; in two sentences what the viewer sees and feels; the first two
 seconds exactly; its beats in one line; its look in one line; its sound in one line. Words only: build nothing for
@@ -171,6 +173,7 @@ Use 3 to 5 kinds in a video, each caused by something on screen. All of these ca
 
 Each moment in `storyboard.md` also says:
 
+- **Place:** the background, the one thing that fills the frame and how large it is. No two neighbours alike.
 - **Reads:** what the viewer must understand, in order, each with its window: `the pointer finds the button
   (0.4-1.2 s); "Create Account" lands (1.2-2.6 s)`. Windows do not overlap and each is long enough for its words.
 - **Sound:** the music's state and the effects on visible actions.
@@ -207,4 +210,5 @@ heard; the motion was judged from stills); the weakest moment and what you would
   machine-made. Here motion never stops, so keep things moving with **real work**: a number counting, a chart
   drawing, rows arriving, the pointer travelling, the camera easing on. A decorative pulse or float is the last
   resort, not the plan. A title that is being read does hold still; the motion is elsewhere.
-- **Cuts.** HyperFrames allows a third of its changes to be hard cuts. Here a cut is the exception (`flow.md`).
+- **Cuts.** The same as HyperFrames: at most a third of the changes are hard cuts, and worlds change through
+  motion or through an object on screen (`flow.md`).

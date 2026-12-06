@@ -365,9 +365,26 @@ class Compiler:
         fades = [f"{sid}/{L.get('id')}" for sid, L in every if (L.get("exit") or {}).get("style") == "fade"]
         if fades:
             self.warn.append(f"{len(fades)} elements leave by fading ({', '.join(fades[:6])}): let them scale down (\"shrink\") while the next element scales up, or let the camera travel past them")
+        # scenes: many, each its own place, joined by motion (references/flow.md)
+        fps = self.fps; n = len(shots); secs = sum(int(s.get("dur", 0)) for s in shots) / fps
         cuts = sum(1 for s in shots[:-1] if ((s.get("out") or {}).get("type") or "cut") == "cut")
-        if cuts > max(3, len(shots) // 4):
-            self.warn.append(f"{len(shots)} scenes joined by {cuts} cuts: design the video as one continuous shot on one canvas and cut only where a real break is needed (references/flow.md)")
+        if n > 1 and cuts * 3 > (n - 1):
+            self.warn.append(f"{cuts} of {n - 1} scene changes are plain cuts: carry them with motion (blur, grow, whip, zoom, overlap, a match_cut or a carried element). At most a third may be hard cuts")
+        if secs >= 15 and n / secs * 60 < 14:
+            self.warn.append(f"{n} scene{'s' if n != 1 else ''} in {secs:.0f} s = {n / secs * 60:.0f} a minute: the reference videos change scene about 21 times a minute (middle half 18 to 26). "
+                             "Split the video into scenes of 2 to 5 s, each its own place with its own background, size and layout")
+        mbg = (self.spec.get("meta") or {}).get("bg")
+        bgs = {str(s.get("bg", mbg)) for s in shots}
+        if n >= 5 and len(bgs) < 3:
+            self.warn.append(f"{len(bgs)} background{'s' if len(bgs) != 1 else ''} in {n} scenes: the video looks like one place. Give the scenes different grounds (the reference had 7 in 58 s): "
+                             "the brand colour, a light page, a dark screen, the product's own screen, a photo")
+        for s in shots:
+            d = int(s.get("dur", 0)) / fps
+            xs = [k[1] for t in ((s.get("camera") or {}).get("anim") or []) if t.get("p") == "x" for k in (t.get("keys") or []) if isinstance(k[1], (int, float))]
+            wide = (max(xs) - min(xs)) / self.W if len(xs) > 1 else 0
+            if d > 10 or wide > 2.5:
+                self.warn.append(f"{s.get('id')}: " + (f"{d:.0f} s long" if d > 10 else "") + (" and " if d > 10 and wide > 2.5 else "") + (f"the camera travels {wide:.1f} frame widths" if wide > 2.5 else "")
+                                 + ". That is a desk with everything laid out on it, not a scene. A scene shows one thing, large, for 2 to 5 s (7 at most); the camera moves inside it")
 
     def exit(self, L, ex, tw):
         st = ex.get("style", "shrink"); at = int(ex["at"]); dur = int(ex.get("dur", self.D["exit"])); e = ex.get("ease")   # leave by scale, not by opacity
@@ -791,12 +808,18 @@ class Compiler:
                     if l["parent"] is None and l["id"] in ("CAM", "FRAME"):
                         l["parent"] = "ZOOM IN"
                 b["layers"].insert(0, rig)
-            elif typ == "overlap":
+            elif typ in ("overlap", "blur"):
+                # blur: an overlap whose new background always fades in, under a whole-frame blur that rises before the
+                # change, peaks in its middle and clears after it. No comp of its own is needed: it works in the one main comp.
                 # No cut: the old shot plays on underneath for T frames while its elements leave and the new ones arrive.
                 # The new shot's background is a layer of its own here: absent until the overlap ends when both shots share
                 # a background colour (nothing pops), faded in when they do not.
-                same = max(abs(x - y) for x, y in zip(a["bg"], b["bg"])) < 0.004
+                same = typ == "overlap" and max(abs(x - y) for x, y in zip(a["bg"], b["bg"])) < 0.004
                 b["overlay"] = True
+                if typ == "blur":
+                    amt = float(tr.get("amount", 110)); pre = int(tr.get("out_dur", max(2, T // 2))); post = max(2, T // 2); f0 = max(0, s - pre); f1 = min(out["frames"], s + T + post)
+                    out.setdefault("fx", []).append({"id": f"BLUR {a['id']} to {b['id']}", "in": f0, "out": f1,
+                                                     "p": {"blur": {"keys": [{"f": f0, "v": 0, "e": list(EASE_EASE)}, {"f": s + T // 2, "v": amt, "e": list(EASE_EASE)}, {"f": f1, "v": 0, "e": LINEAR}]}}})
                 b["layers"].insert(0, {"id": "BG", "type": "rect", "parent": None, "in": 0, "out": b["frames"], "bgfill": True,
                                        "p": {"anchor": {"v": [0, 0]}, "x": {"v": self.FW / 2}, "y": {"v": self.FH / 2}, "scale": {"v": [100, 100]}, "rot": {"v": 0},
                                              "opacity": {"keys": [{"f": 0, "v": 0, "e": "hold" if same else e}, {"f": T, "v": 100, "e": LINEAR}]},
@@ -806,7 +829,7 @@ class Compiler:
             elif typ == "whip":
                 self.whip(a, b, tr, T)
             else:
-                raise SpecError(f"{a['id']}: unknown transition {typ!r} (cut, dissolve, overlap, push, zoom, grow, whip)")
+                raise SpecError(f"{a['id']}: unknown transition {typ!r} (cut, dissolve, blur, overlap, push, zoom, grow, whip)")
             a["tr_out"] = {"type": typ, "dur": T, "at": s - (T if typ == "grow" else int(tr.get("out_dur", T // 2)) if typ == "whip" else 0),
                            **{k: tr[k] for k in ("dir", "from") if tr.get(k)}}
         out["shots"][-1].pop("tr_out_spec", None)

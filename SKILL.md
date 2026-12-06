@@ -104,30 +104,31 @@ B="$S/build.py"
 "$PY" "$B" deliver <project>        # masters, other formats, captions, QA.md
 ```
 
-- **Design the video as one continuous piece, not as a list of scenes. Read `references/flow.md` before the
-  storyboard; it comes before every other design rule here.** The user's first finished video was built scene by
-  scene and they rated it 30 % against the references; the same opening rebuilt as one shot was accepted. In short:
-  - **One shot on one large canvas; the camera travels.** Cut only for a real break (about 0 to 3 cuts in 60 s),
-    and then the new picture is already there on the first frame.
-  - **Elements are reused.** The same layer stays and changes position, size, corner radius and colour into the
-    next thing (the head of a line grows into the logo badge, the badge becomes the first card). Do not end one
-    set of elements and start another.
-  - **Leave by scale or by the camera passing, never by opacity.** One goes down to 0 while the next comes up.
-  - **One pointer for the whole video.** It moves in once, stays on screen, travels and clicks. Never hide it.
-  - **Motion never stops, least of all while the camera moves.** Something else is always moving: a line drawing,
-    a ring pulsing, a number counting, parts arriving one after another.
+- **Design the video as many scenes, each its own place, joined by motion. Read `references/flow.md` before the
+  storyboard; it comes before every other design rule here.** Two finished videos failed in opposite ways: the
+  first was scene by scene with dead cuts (rated 30 %); the second avoided cuts by laying everything out on one
+  canvas and sliding the camera across it ("every video looks like a desk with everything placed on it"). In short:
+  - **18 to 22 scenes a minute**, 2 to 5 s each (7 at most). A scene is a shot in the spec.
+  - **Each scene is its own place:** its own background, size of things and layout, chosen from the brand and the
+    idea so every video gets its own variety. At least 4 backgrounds a minute; never the same layout twice in a row.
+  - **One thing per scene, large** (at least 40 % of the frame), with nothing from other scenes on screen. Vary the
+    size: a close-up, then a whole window, then one button filling the frame.
+  - **The camera moves inside the scene** (push in, follow the pointer, drift), never across a desk.
+  - **No dead changes.** At most a third hard cuts, and those inside motion. The rest are carried: `blur` swap,
+    `grow`, `whip`, `zoom`, `overlap`, `match_cut`, a carried element.
+  - **The product's output carries the story:** what one scene makes is what the next one starts with (the
+    screenshot becomes a card in the library, the clip goes into a chat). That is the link, not a decoration.
+  - **Inside a scene, elements are reused and change shape**, and leave by scale or with the scene, not by fading.
+  - **One big pointer for the whole video**, in `carry`, so it lives across scene changes. Never hide it.
+  - **Motion never stops**, and it is real work: something growing, sliding, drawing, counting, typing.
   - **Every key is ease-ease: in After Effects' speed graph each move starts at zero, rises to a high peak
     and ends at zero.** The user showed this in the graph editor: flat steps (linear keys) are wrong, low humps
-    are wrong. This holds for every property of every layer and the camera: position, scale, a line's trim, colour.
-    The build enforces it (`meta.ease_rule`, default `"zero"`): a `linear` stretch becomes `ease-ease`
-    ([0.66, 0, 0.34, 1]); any other curve keeps where its peak sits but leaves and arrives at zero speed, with
-    the two influences adding up to at least 100 %. Only typed text keeps an even pace. So do not chain many short
-    keys to fake a constant speed: each key is a visible stop and start; use fewer, longer moves.
-  - **The camera too**, with `x`, `y` and `zoom` keyed at different frames so the camera never stands still.
+    are wrong. The build enforces it for every layer and the camera (`meta.ease_rule`, default `"zero"`). Only
+    typed text keeps an even pace. Use fewer, longer moves instead of many short keys.
   - **Motion blur is on for everything** (the default, in the prototype's renders and in After Effects).
-  - Name the beats of the shot with `moments`; `board` then draws one storyboard card per moment (M01, M02 ...),
-    and the storyboard says for each: what stays, what it becomes, what the camera does and with which ease.
-  - `check` warns about more than one pointer, fade exits and many cuts. Fix them.
+  - **Words are short and sit with the action:** 1 to 4 words, word by word, in different sizes per scene.
+  - `check` warns about too few scenes, a shot that is a desk, fewer than 3 backgrounds, too many hard cuts,
+    more than one pointer and fade exits. Fix them before the storyboard is shown.
 - **Plan before the script: read `references/plan.md`.** `build.py new` writes the files for it.
   - `storylines.md`: the one thing the video says, then **three story options** that are three different videos
     (a device and a form each), in words only. Show them, recommend one, and stop until the user picks. Skip only
@@ -176,8 +177,8 @@ B="$S/build.py"
     third of the frame), then a wide view. Let panels run off the edge of the frame.
   - Large contrast in size: one hero element per scene, big; supporting text small. In the library large text is in
     only 38 % of the scenes and is about 4 words when present: most scenes need no headline at all.
-  - One thing travels through the video (a line, a dot, a card, the cursor) and the camera follows or pushes in;
-    scenes are places on one canvas where that fits, not separate pages.
+  - The product's output travels through the video (the thing being made) and each scene is a different place
+    with its own background; the camera pushes in or follows inside the scene.
   - Depth: layers at different scales, soft shadows or glow, a slow camera drift in every scene (`camera.drift`).
   - Something new happens every 2 to 3 seconds inside a scene; a scene longer than 5 s has a camera move or a
     second moment.
@@ -198,8 +199,8 @@ B="$S/build.py"
     panel of the new one; a headline slides to become the label; a chart line runs on into the next chart; the
     cursor's click opens the next screen from the button it clicked. Use `match_cut` on large elements and `carry`
     with a `path` for an element that travels.
-  - **Or the camera carries it.** Scenes are places on one canvas and the camera travels, pushes in or whips to the
-    next; both scenes are visible during the move.
+  - **Or motion carries it.** A blur swap, a whip, a zoom through, or a shape that grows into the next background;
+    the new scene is visible before the old one has gone.
   - **No marker threaded through the video.** A dot, halo or line added to every scene only to satisfy the check is
     not a link (the check ignores anything under 2 % of the frame) and it covers content. One travelling element
     is fine when it belongs to the story (the price line of a trading product) and when it never sits on text,
@@ -270,8 +271,8 @@ B="$S/build.py"
 - Tested end to end on `Projects/pipeline-test` (a made-up sample product, test images in the slots) and on
   `Projects/pipeline-test-linked`: the same four scenes with every scene change linked (a carried dot, a whip,
   a grow, a match cut). Compare the two to see what the links do.
-  Both are scene-by-scene and are not the model for a video. The model is `Projects/fydblock-flow` (20 s, one shot,
-  no cut), described in `references/flow.md`.
+  Neither is the model for a video, and nor are the one-shot projects (`fydblock-flow`, `bybit-card`): those are
+  the "desk" the user rejected. The model is the reference described in `references/flow.md`.
 
 ## Training mode
 

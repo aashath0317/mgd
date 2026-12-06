@@ -215,7 +215,19 @@ function draw(F) {
   }
   X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
   if (SPEC.carry) X.drawImage(drawShot(SPEC.carry, F), 0, 0);
+  // whole-frame blur of a "blur" scene change (an adjustment layer in After Effects). Drawn a little larger so the edges stay filled.
+  let fb = 0;
+  for (const fx of SPEC.fx || []) if (F >= fx.in && F < fx.out && fx.p.blur) fb = Math.max(fb, val(fx.p.blur, F));
+  if (fb > 0.05) {
+    if (!FXC) { FXC = document.createElement("canvas"); FXC.width = W; FXC.height = H; }
+    const px = fb * 0.3, k = 1 + 6 * px / W, fx2 = FXC.getContext("2d");
+    fx2.setTransform(1, 0, 0, 1, 0, 0); fx2.filter = "none"; fx2.drawImage(C, 0, 0);
+    X.filter = `blur(${px.toFixed(2)}px)`;
+    X.setTransform(k, 0, 0, k, W / 2 * (1 - k), H / 2 * (1 - k)); X.drawImage(FXC, 0, 0);
+    X.setTransform(1, 0, 0, 1, 0, 0); X.filter = "none";
+  }
 }
+let FXC = null;
 
 // ---------------------------------------------------------------- for the build scripts
 window.renderAt = F => { draw(F); return true; };

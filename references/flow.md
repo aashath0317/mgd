@@ -1,96 +1,122 @@
-# One continuous piece: how a video is designed
+# Flow: many scenes, each its own place, joined by motion
 
-Read this before the storyboard. It replaces "a list of scenes joined by transitions" as the way to plan a video.
+Read this before the storyboard. It says how a video is divided into scenes and how one scene becomes the next.
 
-## Why
+## Why this file was rewritten twice
 
-The user's first finished video (fydblock, 68 s, 14 scenes) passed every check and the user rated it 30 % against
-the references. What was wrong, in the user's words and by measurement:
+1. **Scene by scene with hard cuts** (fydblock, 68 s, 14 scenes). At every change the old elements vanished and the
+   new ones built up from nothing; 62 % of the frames had nothing moving. The user rated it 30 %.
+2. **One desk** (bybit-card, 45 s, one shot on a canvas 13,100 px wide). To avoid cuts, everything was laid out
+   on one canvas and the camera slid from spot to spot. One background for 45 s, the card at the same size in
+   nearly every frame, "card left, text right" again and again. The user: "every video looks like a desk with
+   everything placed on it and the camera only moving between places. We need to show more scenes."
+3. **This version** follows the reference the user picked (a 58 s product launch video, measured frame by frame)
+   and the library's own numbers. The camera movement stays. The desk goes.
 
-- Each scene had its own elements. At a scene change the old ones vanished and new ones built up from nothing.
-- Motion stopped while the camera still moved: 62 % of the frames had nothing moving (references: 13 to 16 %).
-- Elements and the pointer were hidden with opacity, then other ones appeared.
-- Putting every scene in one comp changed nothing, because the design was still scene by scene.
+Both failures came from fixing one symptom. The user's rule was never "no scenes"; it was "no dead changes".
 
-The same first 20 seconds, redesigned by the rules below as one shot with no cut, measured 14 % still frames and
-the user accepted the direction ("looks good"). That project is the worked example: `Projects/fydblock-flow` on the
-PC it was made on (its spec is a single shot of 500 frames).
+## What the reference does (measured)
+
+| | Reference launch video, 58 s | Library, SaaS videos | The desk video, 45 s |
+|---|---|---|---|
+| Scenes | about 18 places, 29 measured shots | about 21 scene changes a minute (middle half 18 to 26) | 1 |
+| Scene length | median 1.6 s per shot, about 3 s per place, longest 6.7 s | | 45 s |
+| Backgrounds | 7 | | 1 |
+| Hard cuts | 4 of 39 changes; the rest take about half a second | | 0 |
+| Camera moves | 31 (32 a minute), all inside scenes | 18 to 26 a minute | 15, all across the desk |
+| Things starting to move | 1.8 a second | 0.8 to 1.0 | 1.2 |
+| Frames with nothing moving | 13.5 % | 13 to 16 % | 30 % |
+
+Its places, in order: three keyboard keys close up on a dark blur; a frosted toolbar on a blue gradient; a white
+page where that whole scene has become a small card with tags; a folder icon and four words on white; a dark
+website being marked up, close; a grid of background pictures; the marked-up screenshot on a gradient with sliders,
+then tilted; one giant button filling the frame; an editor with a timeline; a recording control; a forest desktop;
+the recording inside the editor; a small thumbnail beside very large type; a chat; the library window; a full
+frame of brand blue; the wordmark on white; the logo on black.
 
 ## The rules
 
-1. **One shot, one canvas.** The whole video (or each long stretch of it) is one shot. Everything sits on one large
-   canvas, laid out left to right or along a path, and the camera travels over it. A canvas several frames wide is
-   normal (the example is 4 frames wide for 20 s).
-2. **Cut only when it is needed.** A cut is for a real break: a new place, a change of mood, the end card. A 60 s
-   video needs about 0 to 3 cuts, not 13. When a cut is used, the new picture is already there on the first frame.
-3. **Elements are reused, not replaced.** Before adding a layer, ask what is already on screen that could become it.
-   A layer stays alive across "scenes" and changes: position, `w`, `h`, `radius`, `fill`, `stroke`. In the example
-   one rounded rectangle is first the head of the price line (22 px), then grows into the logo badge (340 px,
-   radius 170), then becomes the first step card (760 x 560, radius 32). One line is drawn through the whole piece.
-4. **Leave by scale or by the camera, not by opacity.** An element that is done scales down to 0 (`"exit": {"style":
-   "shrink"}`) while the next one scales up nearby, or the camera simply travels past it. Opacity is for soft
-   things only (a glow, a shadow, a dim).
-5. **One pointer.** One `cursor` layer for the whole video. It comes in once, by moving in from outside the frame,
-   and then stays: it travels to the next thing, waits near it, clicks. It is never hidden and shown again.
-6. **Motion never stops, least of all during a camera move.** While the camera moves, elements move too, and
-   the motion is **real work**: a line keeps drawing, a number counts, a chart fills, parts arrive one after
-   another, the pointer travels. A decorative pulse or float is the last resort (`plan.md`). A title that is
-   being read holds still; the motion is elsewhere in the frame. While elements rest, the camera
-   still drifts. Plan every 2 seconds: what is moving now?
-7. **Every key is ease-ease: in After Effects' speed graph each move starts at zero, rises to a high peak
-   and ends at zero.** The user showed this in the graph editor: flat steps (linear keys) are wrong, low humps
-   are wrong. This holds for every property of every layer and the camera: position, scale, a line's trim, colour.
-   The build enforces it (`meta.ease_rule`, default `"zero"`): a `linear` stretch becomes `ease-ease`
-   ([0.66, 0, 0.34, 1]); any other curve keeps where its peak sits but leaves and arrives at zero speed, with
-   the two influences adding up to at least 100 %. Only typed text keeps an even pace. So do not chain many short
-   keys to fake a constant speed: each key is a visible stop and start; use fewer, longer moves.
-   For the camera, key `x`, `y` and `zoom` at different frames (offset by 10 to 30 frames) so that the three never
-   stop on the same frame: the camera then never stands still.
-8. **Motion blur on everything.** `meta.motion_blur` is on by default, in the prototype and in After Effects.
+1. **Many scenes.** Plan 18 to 22 scenes a minute: 2 to 5 s each, 7 s at most. A scene is a shot in the spec.
+   `check` warns under 14 a minute and names any shot that is a desk (over 10 s, or a camera that travels more than
+   2.5 frame widths).
+2. **Each scene is its own place.** Its own background, its own size of things, its own layout. Decide the list of
+   places from the brand and the idea, so every video gets its own variety: the product's real screen, the brand
+   colour as a full frame, a light page, a dark screen, a photograph the user supplies, a close-up of one control,
+   the object alone (a card, a phone), very large type. At least 4 different backgrounds a minute; never the same
+   layout twice in a row.
+3. **One thing per scene, large.** The main thing fills at least 40 % of the frame's width or height. Nothing
+   from other scenes is on screen. Vary the size on purpose: a close-up of three keys, then a whole window, then
+   one button filling the frame.
+4. **The camera moves inside the scene**, not across a desk: a push in on the part being used, a follow of the
+   pointer, a slow drift, once or twice a tilt. About one camera move per scene.
+5. **No dead changes.** At most a third of the scene changes are hard cuts, and a hard cut lands in the middle of
+   motion with the new scene already on screen. The others are carried by motion (table below).
+6. **The product's output carries the story from scene to scene.** What one scene makes is what the next scene
+   starts with: the screenshot becomes a card in the library, the card gets a background, the recording goes into
+   the editor, the finished clip goes into a chat. That is the link between scenes: not a position on a canvas and
+   not a decoration threaded through. Use `match_cut`, `carry` or `grow` for these (they count as content links;
+   `check` requires some).
+7. **Inside a scene, elements are reused and change shape** (a pill widens into a toolbar, a button becomes a
+   menu): `w`, `h`, `radius`, `fill` on the same layer. Elements leave by scaling down or with the scene change,
+   not by fading one by one.
+8. **One pointer, big.** One `cursor` in `carry` for the whole video, so it lives across scene changes. It moves
+   in from outside the frame once, travels, clicks, and its click causes the next thing.
+9. **Motion never stops**, and it is real work: a toolbar growing, a slider moving, a line drawing, a number
+   counting, words arriving one at a time. A title being read holds still while something else moves.
+10. **Every key is ease-ease** (speed starts at zero, rises to a high peak, ends at zero). The build enforces it
+    (`meta.ease_rule`). Use fewer, longer moves instead of many short keys.
+11. **Motion blur on everything** (`meta.motion_blur`, on by default).
+12. **Words are short and sit with the action:** 1 to 4 words, arriving word by word, in different sizes from
+    scene to scene, never the same text block beside the same object.
+
+## How one scene becomes the next
+
+| Change | In the spec (`"out"` on the shot) | Use it when |
+|---|---|---|
+| Blur swap | `{"type": "blur", "dur": 14}` | the default soft change between two different places |
+| A shape grows into the next background | `{"type": "grow", "from": "<layer>", "dur": 16}` | a button, card or colour of this scene is the ground of the next |
+| Whip | `{"type": "whip", "dir": "left"}` | a fast change of subject |
+| Zoom through | `{"type": "zoom", "amount": 180}` | going into a detail, or into a screen |
+| Overlap | `{"type": "overlap", "dur": 12}` | same background, old parts leave while new ones arrive |
+| Match | `match_cut` on a layer of the new scene | the same object in a new place or size |
+| Carried element | `carry` | the pointer; the product's output travelling on |
+| Hard cut inside motion | `{"type": "cut"}` | a punch-in within the same place; at most a third of all changes |
+
+- **Blur swap** needs no comp of its own: the new background fades in over the old scene while one adjustment
+  layer in the main comp blurs the whole frame (rising before the change, peaking in its middle, clearing after).
+  `amount` sets the peak (default 110).
+- Use 3 to 5 kinds in a video. A change has a cause on screen where possible: the click, the thing that grows.
+- Not built yet: a whole scene shrinking into a card of the next scene (the reference does this once). Until it
+  is, end the scene on a framed result and `match_cut` it to a card of the same size in the next scene.
 
 ## How to write it in the spec
 
 ```json
-{"meta": {"fps": 25, "size": [1920, 1080], "bg": "bg"},
- "shots": [{"id": "S01", "name": "Flow", "dur": 500, "bg": "bg",
-   "moments": [{"at": 0,   "name": "Hook",    "next": "The line runs on; the camera follows its head."},
-               {"at": 205, "name": "Turn",    "next": "The head of the line grows into the logo badge."},
-               {"at": 320, "name": "Product", "next": "The badge changes shape into the first step card."},
-               {"at": 465, "name": "Steps"}],
-   "camera": {"anim": [
-     {"p": "x",    "keys": [[0, 760], [60, 960, "sine"], [205, 2000, "sine"], [342, 3400, "sine"], [499, 3880, "easy"]]},
-     {"p": "y",    "keys": [[0, 600], [74, 540, "sine"], [180, 620, "sine"], [300, 560, "sine"], [356, 680, "easy"]]},
-     {"p": "zoom", "keys": [[0, 106], [88, 100, "sine"], [228, 104, "sine"], [326, 99, "sine"], [462, 110, "sine"]]}]},
-   "layers": [
-     {"id": "Line", "type": "path", "points": [[200, 640], [520, 600], [900, 660]], "stroke": "brand", "strokeWidth": 6,
-      "anim": [{"p": "trimEnd", "keys": [[2, 0], [60, 45, "linear"], [100, 100, "linear"]]}]},
-     {"id": "Head", "type": "rect", "x": 200, "y": 640, "w": 22, "h": 22, "radius": 11, "fill": "brand",
-      "anim": [{"p": "x", "keys": [[2, 200], [60, 520, "linear"], [100, 900, "linear"], [338, 3400, "easy"], [481, 3500, "smooth"]]},
-               {"p": "w", "keys": [[320, 22], [338, 340, "back-out"], [465, 340, "hold"], [481, 760, "smooth"]]},
-               {"p": "h", "keys": [[320, 22], [338, 340, "back-out"], [465, 340, "hold"], [481, 560, "smooth"]]},
-               {"p": "radius", "keys": [[320, 11], [338, 170, "back-out"], [465, 170, "hold"], [481, 32, "smooth"]]}]},
-     {"id": "Claim", "type": "text", "text": "One short claim.", "x": 3400, "y": 870, "size": 88, "fill": "ink",
-      "enter": {"style": "reveal-up", "at": 352, "dur": 15}, "exit": {"style": "shrink", "at": 457, "dur": 10}},
-     {"id": "Cursor", "type": "cursor", "x": 4300, "y": 1300,
-      "anim": [{"p": "x", "keys": [[356, 4300], [392, 3640, "easy"], [488, 3420, "smooth"]]},
-               {"p": "y", "keys": [[356, 1300], [392, 900, "easy"], [488, 800, "smooth"]]}]}]}]}
+{"meta": {"fps": 25, "size": [1920, 1080], "bg": "page"},
+ "carry": [{"id": "Cursor", "type": "cursor", "x": 2100, "y": 1200, "in": 30, "out": 400,
+            "anim": [{"p": "x", "keys": [[30, 2100], [58, 1180, "ease-ease"], [140, 760, "ease-ease"]]},
+                     {"p": "y", "keys": [[30, 1200], [58, 560, "ease-ease"], [140, 610, "ease-ease"]]}], "click": [62, 148]}],
+ "shots": [
+  {"id": "S01", "name": "Keys, close", "dur": 45, "bg": "night", "camera": {"zoom": 140, "anim": [{"p": "zoom", "keys": [[0, 150], [45, 138, "ease-ease"]]}]},
+   "out": {"type": "blur", "dur": 12}, "layers": ["..."]},
+  {"id": "S02", "name": "Toolbar on the brand colour", "dur": 110, "bg": "brand", "camera": {"anim": [{"p": "zoom", "keys": [[0, 100], [110, 112, "ease-ease"]]}]},
+   "out": {"type": "grow", "from": "Result card", "dur": 16}, "layers": ["..."]},
+  {"id": "S03", "name": "The result in the library", "dur": 60, "bg": "page", "out": {"type": "whip", "dir": "left"}, "layers": ["..."]},
+  {"id": "S04", "name": "One giant button", "dur": 40, "bg": "page", "camera": {"zoom": 220}, "out": {"type": "blur", "dur": 12}, "layers": ["..."]}]}
 ```
 
-- `moments` name the beats inside a shot (`at` in the shot's frames, `name`, and `next`: what carries on into the
-  following moment). They change nothing in the picture. `build.py board` draws one storyboard card per moment
-  (M01, M02 ...), so a one-shot video still gets a storyboard the user can read and change by number.
-- A line that an element rides: give the line `trimEnd` keys at each corner and the rider `x` / `y` keys at the
-  same frames with the same ease name. Both get the same ease-ease curve, so the rider stays on the end of the line.
-- A change of shape: key `w`, `h`, `radius`, `fill`, `stroke` on the same layer at the same frames. Content that
-  belongs to the new shape (a card's title and button) is separate layers that scale up from 0 as the shape arrives.
-- The element a change starts from and the one it ends as should be the same layer wherever possible; `match_cut`
-  and `carry` are for the few real cuts.
+- Give each scene a `name` that says the place and the size ("Keys, close", "One giant button").
+- `moments` still exist for a scene with two beats, but a moment is not a substitute for a scene: a new place is a
+  new shot with its own `bg` and camera.
+- After Effects still builds everything into the one main comp; scenes are stretches of layers with a marker at
+  each start.
 
 ## Checking it
 
-- `build.py check`: warns about more than one pointer, fade exits, and many scenes joined by cuts. Treat each warning as a fault to fix, or say why it stays.
-- `build.py life`: the share of still frames must be in the library's range (13 to 16 % for SaaS), with no long
-  stretch where the camera moves and nothing else does.
-- Look at stills taken mid-move (`board` gives one per moment boundary): is something other than the camera moving,
-  is the next thing already visible, is anything covered?
+- `build.py check` warns about: too few scenes a minute, a shot that is a desk, fewer than 3 backgrounds, more
+  than a third hard cuts, more than one pointer, fade exits. Fix each, or say why it stays.
+- `build.py life`: scene changes a minute, whole-frame moves a minute and the share of still frames against the
+  library.
+- On the storyboard sheet, before the user sees it: do the stills look like different places? Cover the words:
+  can you still tell the scenes apart? Is the main thing a different size from the scene before?
 - Numbers are not enough. The user judges by watching; say which parts were not looked at.

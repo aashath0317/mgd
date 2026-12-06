@@ -47,7 +47,7 @@ def _link_text(l):
         return "End of the video."
     if "moment" in l:
         return "No cut. " + (l["moment"] or "The camera and the elements carry on into the next moment.")
-    how = {"cut": "hard cut", "whip": "whip pan", "grow": "a shape grows into the next background", "match_cut": "match cut", "overlap": "overlap", "push": "push", "zoom": "zoom"}.get(l.get("transition"), l.get("transition") or "cut")
+    how = {"cut": "hard cut", "whip": "whip pan", "grow": "a shape grows into the next background", "match_cut": "match cut", "overlap": "overlap", "blur": "blur swap", "push": "push", "zoom": "zoom"}.get(l.get("transition"), l.get("transition") or "cut")
     carries = (l.get("content") or []) + (l.get("motion") or [])
     notes = "; ".join(l.get("notes") or [])
     return f"{how[:1].upper() + how[1:]}. Carries into the next scene: " + (", ".join(carries) if carries else "nothing strong" + (" (" + ", ".join(l.get("weak") or []) + ")" if l.get("weak") else "")) + (f". {notes}." if notes else ".")

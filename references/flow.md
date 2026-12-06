@@ -36,14 +36,15 @@ frame of brand blue; the wordmark on white; the logo on black.
 
 ## The rules
 
-1. **Many scenes.** Plan 18 to 22 scenes a minute: 2 to 5 s each, 7 s at most. A scene is a shot in the spec.
+1. **Many scenes.** Plan 14 to 22 scenes a minute: 2 to 5 s each, 8 s at most. A scene is a shot in the spec.
    `check` warns under 14 a minute and names any shot that is a desk (over 10 s, or a camera that travels more than
    2.5 frame widths).
-2. **Each scene is its own place.** Its own background, its own size of things, its own layout. Decide the list of
+2. **Each scene is its own place.** Its own container, its own size of things, its own layout. Decide the list of
    places from the brand and the idea, so every video gets its own variety: the product's real screen, the brand
    colour as a full frame, a light page, a dark screen, a photograph the user supplies, a close-up of one control,
-   the object alone (a card, a phone), very large type. At least 4 different backgrounds a minute; never the same
-   layout twice in a row.
+   the object alone (a card, a phone), very large type. Never the same layout twice in a row. Background colour is not what
+   makes a place: two of the three references keep one quiet ground for three quarters of the video and change what
+   stands on it, with a large brand-colour shape, a panel or a picture moving behind the content (`scenes.md`).
 3. **One thing per scene.** In a working scene the real screen fills 60 to 93 % of the frame width, or one corner
    of it is pushed in. In a chapter scene one icon or control and a few words sit on the quiet home ground for
    1.3 to 2.5 s. The two alternate (`scenes.md`). Nothing from other scenes is on screen. Vary the size on purpose: a close-up of three keys, then a whole window, then
@@ -81,6 +82,7 @@ frame of brand blue; the wordmark on white; the logo on black.
 | Overlap | `{"type": "overlap", "dur": 12}` | same background, old parts leave while new ones arrive |
 | Match | `match_cut` on a layer of the new scene | the same object in a new place or size |
 | Carried element | `carry` | the pointer; the product's output travelling on |
+| Cut on a move | `{"type": "whip"}`, or `{"type": "cut"}` with both scenes' cameras keyed | the commonest change in the two explainer references: the scene ends on a fast pull out, tilt or pan that accelerates, the cut lands in it, the next scene decelerates in |
 | Hard cut inside motion | `{"type": "cut"}` | a punch-in within the same place; at most a third of all changes |
 
 - **Blur swap** needs no comp of its own: the new background fades in over the old scene while one adjustment
@@ -114,8 +116,7 @@ frame of brand blue; the wordmark on white; the logo on black.
 
 ## Checking it
 
-- `build.py check` warns about: too few scenes a minute, a shot that is a desk, fewer than 3 backgrounds, more
-  than a third hard cuts, more than one pointer, fade exits. Fix each, or say why it stays.
+- `build.py check` warns about: too few scenes a minute, a shot that is a desk, more than a third hard cuts, more than one pointer, fade exits. Fix each, or say why it stays.
 - `build.py life`: scene changes a minute, whole-frame moves a minute and the share of still frames against the
   library.
 - On the storyboard sheet, before the user sees it: do the stills look like different places? Cover the words:

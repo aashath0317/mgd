@@ -370,14 +370,9 @@ class Compiler:
         cuts = sum(1 for s in shots[:-1] if ((s.get("out") or {}).get("type") or "cut") == "cut")
         if n > 1 and cuts * 3 > (n - 1):
             self.warn.append(f"{cuts} of {n - 1} scene changes are plain cuts: carry them with motion (blur, grow, whip, zoom, overlap, a match_cut or a carried element). At most a third may be hard cuts")
-        if secs >= 15 and n / secs * 60 < 14:
-            self.warn.append(f"{n} scene{'s' if n != 1 else ''} in {secs:.0f} s = {n / secs * 60:.0f} a minute: the reference videos change scene about 21 times a minute (middle half 18 to 26). "
-                             "Split the video into scenes of 2 to 5 s, each its own place with its own background, size and layout")
-        mbg = (self.spec.get("meta") or {}).get("bg")
-        bgs = {str(s.get("bg", mbg)) for s in shots}
-        if n >= 5 and len(bgs) < 3:
-            self.warn.append(f"{len(bgs)} background{'s' if len(bgs) != 1 else ''} in {n} scenes: the video looks like one place. Give the scenes different grounds (the reference had 7 in 58 s): "
-                             "the brand colour, a light page, a dark screen, the product's own screen, a photo")
+        if secs >= 15 and n / secs * 60 < 12:
+            self.warn.append(f"{n} scene{'s' if n != 1 else ''} in {secs:.0f} s = {n / secs * 60:.0f} a minute: the references show a new place 14 to 19 times a minute. "
+                             "Split the video into scenes of 2 to 5 s, each its own place with its own container, size and layout")
         for s in shots:
             d = int(s.get("dur", 0)) / fps
             xs = [k[1] for t in ((s.get("camera") or {}).get("anim") or []) if t.get("p") == "x" for k in (t.get("keys") or []) if isinstance(k[1], (int, float))]

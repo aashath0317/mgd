@@ -6,8 +6,8 @@ the video is about, what it looks like in numbers, and how to judge it before th
 The method is adapted from the planning references of HyperFrames (HeyGen, Apache 2.0), rewritten for After
 Effects and for this user's rules. Where the two differ, the user's rules win; the differences are listed at the end.
 
-`scenes.md` has the story flow and the anatomy of a scene measured on the reference the user chose. Where this
-file's beat shares differ from it (a tension beat of 12 %), `scenes.md` wins: one short contrast line, no problem act.
+`scenes.md` has the two story shapes (launch video, explainer) and the anatomy of a scene, measured on three
+references the user chose. Where this file's beat shares differ from it, `scenes.md` wins.
 
 ## Order of work
 

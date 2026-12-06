@@ -108,9 +108,10 @@ B="$S/build.py"
   storyboard; it comes before every other design rule here.** Two finished videos failed in opposite ways: the
   first was scene by scene with dead cuts (rated 30 %); the second avoided cuts by laying everything out on one
   canvas and sliding the camera across it ("every video looks like a desk with everything placed on it"). In short:
-  - **18 to 22 scenes a minute**, 2 to 5 s each (7 at most). A scene is a shot in the spec.
-  - **Each scene is its own place:** its own background, size of things and layout, chosen from the brand and the
-    idea so every video gets its own variety. At least 4 backgrounds a minute; never the same layout twice in a row.
+  - **14 to 22 scenes a minute**, 2 to 5 s each (8 at most). A scene is a shot in the spec.
+  - **Each scene is its own place:** its own container, size of things and layout, chosen from the brand and the
+    idea so every video gets its own variety. One home ground may run through most of the video; then a large
+    brand-colour shape, a panel or a picture changes behind the content. Never the same layout twice in a row.
   - **One thing per scene, large** (at least 40 % of the frame), with nothing from other scenes on screen. Vary the
     size: a close-up, then a whole window, then one button filling the frame.
   - **The camera moves inside the scene** (push in, follow the pointer, drift), never across a desk.
@@ -127,25 +128,30 @@ B="$S/build.py"
     typed text keeps an even pace. Use fewer, longer moves instead of many short keys.
   - **Motion blur is on for everything** (the default, in the prototype's renders and in After Effects).
   - **Words are short and sit with the action:** 1 to 4 words, word by word, in different sizes per scene.
-  - `check` warns about too few scenes, a shot that is a desk, fewer than 3 backgrounds, too many hard cuts,
+  - `check` warns about too few scenes, a shot that is a desk, too many hard cuts,
     more than one pointer and fade exits. Fix them before the storyboard is shown.
-- **How the story flows and how a scene is built: read `references/scenes.md`** (from a full breakdown of the
-  reference the user chose). In short:
-  - **The video is the product's own workflow in the order a person uses it**, one verb per step; the thing being
-    made travels through every step. The product is on screen from the first frame; no problem act, no
-    "introducing"; one short contrast line at most. Proof is about 85 % of the video.
-  - **A feature is a pair:** a short chapter scene (one icon or control and 1 to 4 words on the quiet home ground,
-    1.3 to 2.5 s) and then a working scene (the real screen at 60 to 93 % of the frame with the pointer doing the
-    job, 3 to 7 s). Rich, plain, rich, plain.
-  - **Recap with a place, not a list:** near the end, one place holds the real results made earlier, side by side.
-  - **A scene is five layers:** ground, one container, its contents, a caption, the pointer. It builds in that
-    order; the click changes the container's state; the camera pushes in on what changed; that part leaves into
-    the next scene. Everything not being worked on is blurred.
-  - **Voice:** one sentence of about 7 words per step, with pauses where the picture works alone. **Captions**
-    repeat only its key words, 1 to 4 at a time, word by word, replaced not stacked.
-  - **Home ground about half the time, one accent** on four things at most; other colour comes from real content.
-  - Choose the places from the product's real steps (the table in `scenes.md`, section 8) so each video has its
-    own variety.
+- **How the story flows and how a scene is built: read `references/scenes.md`** (from full breakdowns of three
+  references the user chose: one launch video, two explainers). In short:
+  - **Pick the story shape from the brief.** *Launch video* when the product can be watched being used: its own
+    workflow in order, one verb per step, no problem act, sparse voice (about 115 words a minute), the pointer is
+    the hero. *Explainer* when the value is an argument: hook, the problem as objects that misbehave, the reveal,
+    what it is in one phrase and 2 or 3 promises, 3 to 6 features or how-it-works beats, life after, the offer;
+    dense voice (150 to 165 words a minute, no pause over 1 s), the hero is the logo icon or the brand's colour
+    shape, and people's faces.
+  - **Every sentence of the voice has its own picture.** A feature is one sentence, one container, one result.
+  - **A new place every 3 to 4 s** (14 to 19 a minute). Kinds of scene: working, object, chapter, type, brand.
+    Never the same kind more than twice in a row.
+  - **One quiet home ground for 50 to 76 % of the time and one accent colour.** Variety comes from the container,
+    its size and its layout, and from a large shape in the accent colour moving behind the content, not from many
+    background colours.
+  - **A scene has at most six layers:** ground, a large brand shape, one container, its contents, a caption, the
+    hero that travels. It builds in that order; the container reacts (a number counts, a chart draws, a tag slaps
+    on); the camera pushes in; a fast move begins and the change lands inside it.
+  - **Few captions:** 20 to 40 words in the whole video, 1 to 6 at a time; when one is on screen it is usually the
+    picture. Numbers that matter are large and count.
+  - **Things come back:** objects and faces from the first 10 s return later, changed. Recap with a place that
+    holds the earlier results, not with a list.
+  - Follow `scenes.md` section 9 to choose the scenes for a new product.
 - **Plan before the script: read `references/plan.md`.** `build.py new` writes the files for it.
   - `storylines.md`: the one thing the video says, then **three story options** that are three different videos
     (a device and a form each), in words only. Show them, recommend one, and stop until the user picks. Skip only

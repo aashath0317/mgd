@@ -2,6 +2,9 @@
 
   build.py new "<name>"                  make Projects/<slug>/ with a brief, script, storyboard and starter spec
   build.py check <project>               compile the spec; print lengths, scene links, warnings, reading times
+  build.py words <project>               when each word of each voice clip is spoken -> audio/vo/words.json
+  build.py sync <project> [--apply]      the picture against the voice, word by word, and scene changes against the end of
+                                         each sentence -> verify/voice_sync.md (--apply moves elements onto their words)
   build.py proto <project> [--video]     write proto/index.html (and proto_<format>.mp4 with --video)
   build.py board <project>               the storyboard as pictures: storyboard/storyboard.html and storyboard.jpg, one still per scene
                                          drawn from the spec. The user approves THIS before `ae`.
@@ -331,6 +334,12 @@ def main(argv):
         elif cmd == "sound":
             import sound
             sound.run(proj, music=music, vo=vo, bundled=bundled, no_sfx=no_sfx, risers=risers, off=off.split(",") if off else None, on=on.split(",") if on else None)
+        elif cmd == "words":
+            import vosync
+            vosync.words(proj)
+        elif cmd == "sync":
+            import vosync
+            vosync.apply(proj) if flag(argv, "--apply") else vosync.report(proj)
         elif cmd == "voice":
             import gen_audio
             gen_audio.cmd_voice(proj, voice, model, lines.split(",") if lines else None, take)

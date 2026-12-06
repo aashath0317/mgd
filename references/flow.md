@@ -71,8 +71,10 @@ frame of brand blue; the wordmark on white; the logo on black.
 7. **Inside a scene, elements are reused and change shape** (a pill widens into a toolbar, a button becomes a
    menu): `w`, `h`, `radius`, `fill` on the same layer. Elements leave by scaling down or with the scene change,
    not by fading one by one.
-8. **One pointer, big.** One `cursor` in `carry` for the whole video, so it lives across scene changes. It moves
-   in from outside the frame once, travels, clicks, and its click causes the next thing.
+8. **One pointer, big.** One `cursor` in `carry`, so it lives across scene changes. It is on screen only while it
+   has a job: it moves in from outside the frame, clicks or drags, and its click causes the next thing; when it has
+   nothing to do for a scene or more it moves off the frame. It never fades and never wanders over a type or brand
+   scene (in the launch reference it is on screen in 11 of 13 beats and absent from the type and logo scenes).
 9. **Motion never stops**, and it is real work: a toolbar growing, a slider moving, a line drawing, a number
    counting, words arriving one at a time. A title being read holds still while something else moves.
 10. **Every key is ease-ease** (speed starts at zero, rises to a high peak, ends at zero). The build enforces it

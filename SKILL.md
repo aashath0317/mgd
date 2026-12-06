@@ -99,6 +99,8 @@ B="$S/build.py"
 "$PY" "$B" replace <project>        # images from assets/inbox into their slots, with size / crop / face checks
 "$PY" "$B" voices                   # the ElevenLabs voices on the user's account
 "$PY" "$B" voice <project> --voice <id>   # one voice clip per script line with ElevenLabs -> audio/vo/
+"$PY" "$B" words <project>          # when every word of every voice clip is spoken -> audio/vo/words.json
+"$PY" "$B" sync <project>           # picture against voice, word by word; scene changes against sentence ends (--apply fixes)
 "$PY" "$B" sfx <project>            # the effects the cues need, with ElevenLabs -> audio/sfx/<kind>.wav
 "$PY" "$B" sound <project>          # cues from the motion, effects from audio/sfx/, measured mix (--music, --vo, --no-sfx)
 "$PY" "$B" deliver <project>        # masters, other formats, captions, QA.md
@@ -123,7 +125,9 @@ B="$S/build.py"
   - **The product's output carries the story:** what one scene makes is what the next one starts with (the
     screenshot becomes a card in the library, the clip goes into a chat). That is the link, not a decoration.
   - **Inside a scene, elements are reused and change shape**, and leave by scale or with the scene, not by fading.
-  - **One big pointer for the whole video**, in `carry`, so it lives across scene changes. Never hide it.
+  - **One big pointer**, in `carry`, so it lives across scene changes. It is on screen only while it has a job
+    (a click, a drag); it comes and goes by moving off the frame, never by fading, and never wanders over a scene
+    it does nothing in.
   - **Motion never stops**, and it is real work: something growing, sliding, drawing, counting, typing.
   - **Every key is ease-ease: in After Effects' speed graph each move starts at zero, rises to a high peak
     and ends at zero.** The user showed this in the graph editor: flat steps (linear keys) are wrong, low humps
@@ -209,7 +213,7 @@ B="$S/build.py"
   - Something new happens every 2 to 3 seconds inside a scene, and it is an element that does it; a scene longer
     than 5 s has a second moment.
   - Say in the storyboard, per scene, the framing (close / medium / wide) and what the camera does.
-- **Gates.** Brief, three story options (stop: the user picks), script, direction in numbers, visual storyboard (stop: the user approves), build, review. When the
+- **Gates.** Brief, three story options (stop: the user picks), script, voice clips and `words`, direction in numbers, spec timed from the words, `check`, `sync`, visual storyboard (stop: the user approves), build, review. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.
@@ -269,6 +273,30 @@ B="$S/build.py"
   (the backup keeps them); `--shots` rebuilds only the shots named.
 - **Verify, then say what was measured.** Report the numbers from `verify/report_*.md` and look at the
   `compare_<shot>.jpg` sheets. Fix the largest difference first; stop after 5 rounds and say what is left.
+- **Voice and picture match word by word, not only scene by scene.** The second finished video (bybit-card v2) had
+  every line start with its scene and still looked out of step. Measured: 23 of 29 elements that show a spoken
+  word were off by 0.4 to 2.6 s, and 11 of 13 scene changes began while the last word was still being spoken.
+  The parts of a scene had been timed as a stagger from its first frame, so on a long sentence the picture ran
+  ahead ("Verify, Set up, Spend" all on screen 1.7 s before each was said). So:
+  - **The voice comes before the timing.** Generate (or receive) the voice clips as soon as the script is approved,
+    then run `build.py words <project>`: it writes when every word is spoken (`audio/vo/words.json`). Time the
+    scenes and their parts from that file, never from a words-per-second guess.
+  - **A part that shows a spoken word arrives with that word:** from 0.4 s before the word starts to 0.24 s after.
+    Three verbs spoken one after another arrive one after another, each on its own word.
+  - **A counter lands on its number as the number is spoken.** It starts close to its final value: a counter from
+    0 shows wrong claims on the way ("1 million", "18 %") and cannot land in time.
+  - **Nothing gives the answer early.** What the voice has not reached yet is not on screen yet (the second
+    half of a sentence, the next row of a table, the result).
+  - **A scene change begins after the scene's sentence has ended.** The scene lasts as long as its speech plus the
+    lead of its change (`grow` and `whip` disturb the picture for 0.3 to 0.6 s before the cut). Next sentence
+    starts 2 to 4 frames after the cut.
+  - **Run `build.py sync <project>`** after `words`, again before the storyboard is shown, and before `ae`. It
+    lists every part against its word and every change against the end of its sentence
+    (`verify/voice_sync.md`). `--apply` moves the parts onto their words and lengthens the scenes that cut the
+    voice (when the spec is written by a script of the project, change that script instead). A layer says which
+    word it belongs to with `"say": "<word>"`, or `"say": false` when it is not tied to the voice. What `--apply`
+    cannot fix is design: a counter with no room to land, a part that has to exist before its word.
+  - Give the user the table from `voice_sync.md` with the storyboard.
 - **Voice and sound effects come from ElevenLabs or from the user. Never from the bundled effect kit** (the user
   finds it poor; `--bundled` exists only for when they ask for it). Ask once, at the brief: generate with
   ElevenLabs, or will they send files?
@@ -441,6 +469,7 @@ The skill is also on GitHub (public): `https://github.com/aashath0317/mgd`. To i
 | `ae/build_from_spec.jsx`, `ae/lib.jsx` | The After Effects builder: comps, layers, exact-ease keys, slots, markers. |
 | `ae/dump_values.jsx`, `verify.py` | Reads back every animated value; compares values and picture with the spec. |
 | `assets_req.py`, `ae/replace_assets.jsx` | Asset request table; image checks and crops; placeholder swap. |
+| `vosync.py` | Voice against picture: the time of every spoken word (faster-whisper, or an estimate), every part that shows a word against it, every scene change against the end of its sentence; `--apply` moves parts and lengthens scenes. |
 | `gen_audio.py` | Voice (one clip per script line) and sound effects (one per kind) from ElevenLabs; standard library only; key from `ELEVENLABS_API_KEY`. |
 | `sound.py`, `deliver.py`, `ae/add_audio.jsx` | Sound pass; masters, formats, captions, QA checklist. |
 | `train.py` | Training mode entry point: lessons, candidates, pin, start, check, answer, quiz, calibrate. |

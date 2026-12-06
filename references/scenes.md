@@ -157,6 +157,19 @@ Photos, screenshots, logos and faces are the user's files in asset slots.
   time, and three quarters or more of those moves are scene changes. Inside a scene it is still, or drifts very
   slowly, and the elements move. Do not key a camera move in every scene.
 
+## 7b. Voice and picture, word by word
+
+Measured on the second finished video: scenes started with their sentences, yet 23 of 29 parts were 0.4 to 2.6 s away
+from the word they show, and 11 of 13 scene changes began before the voice had finished. It looked out of step.
+
+- Time a scene from the voice clip's real word times (`build.py words`), not from the scene's first frame.
+- A part that shows a spoken word arrives from 0.4 s before that word to 0.24 s after it. A list spoken one item at
+  a time arrives one item at a time.
+- A counter lands on its number as the number is spoken, and starts near its final value.
+- What the voice has not reached is not on screen yet.
+- The scene's change begins after its last word; the next sentence starts 2 to 4 frames after the cut.
+- `build.py sync` measures all of it; a clean table goes to the user with the storyboard.
+
 ## 8. Sound
 
 Voice at -15 to -21 LUFS; music far below it in an explainer (27 to 32 dB) and close under it in a launch video;

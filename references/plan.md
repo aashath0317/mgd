@@ -16,9 +16,12 @@ references the user chose. Where this file's beat shares differ from it, `scenes
    or storyboard: then follow theirs.
 3. Script (`script.md`, `references/scripts.md` for the style's formula).
 4. **Direction in numbers** (`direction.md`).
-5. Storyboard in words (`storyboard.md`), spec, `check`, `life`, `board`. The user approves the pictures.
-6. Build, verify.
-7. **Review** (`REVIEW.md`) before the user is shown the video.
+5. **Picture ideas** (`build.py ideas`): one sheet of reference frames per script line. Look at each and note the
+   idea taken, per line, in `storyboard.md`.
+6. Storyboard in words (`storyboard.md`), spec, `check`, `life`, `board` (with its layout-variety line, section 7a).
+   The user approves the pictures.
+7. Build, verify.
+8. **Review** (`REVIEW.md`) before the user is shown the video.
 
 ## 1. The one thing
 
@@ -183,6 +186,39 @@ Each moment in `storyboard.md` also says:
 - **Hands off:** the object that opens the next moment.
 
 Notes from the user on one card change only that moment; the others stay as approved.
+
+### 7a. No two neighbours with the same layout (measured)
+
+The third finished storyboard (a property reel, 21 scenes) passed every number and the user still said "every scene
+looks the same layout": the title top left, a card on the left, the presenter circle on the right, the caption pill
+under it, the map behind, 21 times. `board` now measures it. A scene's layout is where its edges are on a 16-column
+grid; two scenes are compared from 0 (nothing in the same place) to 1 (everything in the same place).
+
+| | Next scene alike (median) | Scene changes that keep the layout |
+|---|---|---|
+| Reference videos (736, 7,304 pairs) | 0.21; three in four under 0.40 | 10 in 100 |
+| the property reel, rejected | 0.48 | 5 of 20 |
+| bybit-card, fydblock | 0.18 | 0 and 1 of 13 |
+
+`board` prints the line, writes it at the top of the storyboard page (red when it fails) and saves
+`storyboard/layout_variety.json`. It fails when a scene is more alike to the next than 0.40 (median), when a quarter
+of the changes keep the layout, or when one layout is used by more than a third of the scenes. Do not show a
+storyboard that fails without saying so.
+
+How to get variety without losing the brand:
+
+- **Give every scene a layout from this list, and never the same one twice in a row:** one object filling the frame;
+  type alone, centred and large; a split (object one side, words the other), then mirrored; a row or stack of cards;
+  a close-up of one part at 1.6 to 2 times; a wide view of the whole; an object scene with no card at all; a full-
+  frame picture with one label.
+- **Change size before you change content.** The same card at 30 % of the frame and at 80 % are two layouts.
+- **Fixed elements stay small and few.** A logo, a presenter circle or captions that the brief requires in every
+  scene are fine, but they are the only things allowed to repeat, and the presenter or caption can change side or
+  size between chapters. Chapter tags and titles do not sit in the same corner for the whole video.
+- **The home ground can repeat; the arrangement on it cannot.** One background for half the video is what the
+  references do (`scenes.md`). The same arrangement on it is a template.
+- `python scripts/sameness.py <project>` measures the stills again without redrawing them;
+  `python scripts/sameness.py calibrate` rebuilds the reference numbers (`Knowledge/layout.json`).
 
 ## 8. Review before the user sees it (`REVIEW.md`)
 

@@ -19,7 +19,7 @@ import mva_config as C
 NAME = "mgd"
 SKIP_DIRS = {"__pycache__", ".git"}
 SKIP_FILES = {"config.local.json"}
-KNOWLEDGE = ("PLAYBOOK.md", "STATS.md", "SCRIPTS.md", "eases.json", "life.json")
+KNOWLEDGE = ("PLAYBOOK.md", "STATS.md", "SCRIPTS.md", "eases.json", "life.json", "layout.json")      # layout.json: numbers only
 
 README = """# Knowledge snapshot
 

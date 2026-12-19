@@ -1,6 +1,6 @@
 # Knowledge snapshot
 
-Packed 2026-12-06 from a library of 199 analysed motion-graphics videos. These three files are what build mode reads:
+Packed 2026-12-19 from a library of 205 analysed motion-graphics videos. These three files are what build mode reads:
 
 | File | Use it for |
 |---|---|

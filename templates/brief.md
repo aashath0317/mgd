@@ -30,7 +30,7 @@ Started {{DATE}}. Fill every line. Where something is not known yet, write "to d
 
 ## Real files to ask for before anything is built
 
-Nothing here is ever invented. If a file is missing, the build keeps a labelled placeholder and the asset request lists it.
+Nothing here is ever invented. If a file is missing, the build shows a temporary graphic in its place and the asset request lists it.
 
 - [ ] Logo: vector or a large PNG with a transparent background.
 - [ ] Product screens: real screenshots of every screen the video shows, at 2x if possible. They are the source the screens are rebuilt from as animated layers (say if you want one shown as a flat screenshot instead).

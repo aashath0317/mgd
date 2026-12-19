@@ -1,0 +1,57 @@
+{
+ "same_above": 0.63,
+ "neighbours_alike_share": 0.099,
+ "pairs": 7304,
+ "videos": 736,
+ "median": 0.21,
+ "p75": 0.4,
+ "p95": 0.8,
+ "by_look": {
+  "2dc": {
+   "median": 0.21,
+   "p90": 0.62,
+   "pairs": 2926
+  },
+  "2dm": {
+   "median": 0.22,
+   "p90": 0.58,
+   "pairs": 1067
+  },
+  "3dc": {
+   "median": 0.22,
+   "p90": 0.96,
+   "pairs": 396
+  },
+  "3dl": {
+   "median": 0.22,
+   "p90": 0.83,
+   "pairs": 561
+  },
+  "3dp": {
+   "median": 0.19,
+   "p90": 0.55,
+   "pairs": 792
+  },
+  "col": {
+   "median": 0.23,
+   "p90": 0.51,
+   "pairs": 110
+  },
+  "iso": {
+   "median": 0.26,
+   "p90": 0.62,
+   "pairs": 330
+  },
+  "ui": {
+   "median": 0.2,
+   "p90": 0.57,
+   "pairs": 814
+  },
+  "wb": {
+   "median": 0.23,
+   "p90": 0.56,
+   "pairs": 308
+  }
+ },
+ "source": "7304 pairs of frames from 736 reference videos (Knowledge/_intake), frames 8 % of the video apart"
+}

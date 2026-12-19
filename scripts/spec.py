@@ -231,6 +231,17 @@ class Compiler:
         c = self.col(v)
         return c["v"] if c else None
 
+    def temp_accent(self, S):
+        """The colour temporary graphics are drawn in: the slot's own ("temp_color"), the palette's accent, or its most
+        saturated colour."""
+        if S.get("temp_color"):
+            return self.colv(S["temp_color"])
+        for k in ("accent", "brand", "primary"):
+            if k in self.pal:
+                return self.pal[k]
+        best = max(self.pal.values(), key=_sat, default=None)
+        return best if best and _sat(best) > 0.08 else None
+
     # ---- keys from tweens
     def keys(self, v0, tweens, what):
         """One scalar (or colour) property: its rest value and its tweens -> [{"f", "v", "e"}] or None."""
@@ -869,7 +880,9 @@ class Compiler:
                                  "shows": S.get("shows", ""), "crop": S.get("crop", ""), "background": S.get("background", ""), "treatment": S.get("treatment", "full colour"),
                                  "fit": S.get("fit", "contain" if kind == "logo" else "cover"), "focus": S.get("focus", [0.5, 0.4] if kind in ("avatar", "portrait") else [0.5, 0.5]),
                                  "uses": u["uses"], "max": [u["max_w"], u["max_h"]],
-                                 "placeholder": placeholder(kind, px, u["name"], next(iter(self.fonts), None), self.colv(S.get("placeholder", "#C9CEDA")))}
+                                 "temp": temp_kind(kind, S),
+                                 "placeholder": placeholder(kind, px, u["name"], next(iter(self.fonts), None), self.colv(S.get("placeholder", "#C9CEDA")), S,
+                                                            self.temp_accent(S), bool(spec.get("meta", {}).get("placeholder_labels")))}
         # markers, script lines, sound cues
         out["script"] = [{"id": l.get("id", f"L{i + 1}"), "text": l["text"], "at": int(l["at"]), "dur": int(l.get("dur", 50)), "vo": bool(l.get("vo", True))} for i, l in enumerate(spec.get("script") or [])]
         out["cues"] = self.cues(out, spec)
@@ -1124,28 +1137,113 @@ class Compiler:
         return cues
 
 
-def placeholder(kind, px, name, font, bg):
-    """What stands in for a missing image, as plain shapes in the slot's own pixels. The prototype and the After Effects
-    build both draw this list, so a placeholder looks the same in both."""
-    pw, ph = px; m = min(pw, ph)
-    dark = [round(c * 0.72, 4) for c in bg]; ink = [round(c * 0.38, 4) for c in bg]
-    out = []
-    person = kind in ("avatar", "portrait")
+def _mix(a, b, t):
+    return [round(a[i] + (b[i] - a[i]) * t, 4) for i in range(3)]
+
+
+def _sat(c):
+    return max(c) - min(c)
+
+
+def temp_kind(kind, S):
+    """Which temporary graphic a slot gets: said by the slot ("temp": ...), or read from its kind and its "shows" text."""
+    t = (S or {}).get("temp")
+    if t:
+        return t
+    if kind in ("avatar", "portrait"):
+        return "person"
     if kind == "logo":
-        out.append({"t": "rect", "x": pw / 2, "y": ph / 2, "w": pw - m * 0.06, "h": ph - m * 0.06, "r": m * 0.12, "fill": None, "stroke": dark, "sw": round(m * 0.03, 1)})
-    else:
-        out.append({"t": "rect", "x": pw / 2, "y": ph / 2, "w": pw, "h": ph, "r": 0, "fill": bg})
-    if person:
-        out.append({"t": "ellipse", "x": pw / 2, "y": ph * 0.40, "w": m * 0.34, "h": m * 0.34, "fill": dark})
-        out.append({"t": "ellipse", "x": pw / 2, "y": ph * 1.02, "w": pw * 0.74, "h": ph * 0.74, "fill": dark})
-    elif kind != "logo":
-        out.append({"t": "rect", "x": pw * 0.5, "y": ph * 0.30, "w": pw * 0.7, "h": ph * 0.07, "r": ph * 0.035, "fill": dark})
-        out.append({"t": "rect", "x": pw * 0.4, "y": ph * 0.72, "w": pw * 0.5, "h": ph * 0.05, "r": ph * 0.025, "fill": dark})
-    if font:
-        size = round(min(pw * 0.085, ph * 0.16), 1)
-        y = ph * (0.5 if not person else 0.80)
-        out.append({"t": "text", "x": pw / 2, "y": round(y, 1), "text": name, "size": size, "font": font, "fill": ink})
-        out.append({"t": "text", "x": pw / 2, "y": round(y + size * 1.25, 1), "text": f"{pw} x {ph} px", "size": round(size * 0.7, 1), "font": font, "fill": ink})
+        return "mark"
+    if kind == "screenshot":
+        return "screen"
+    if kind == "product":
+        return "product"
+    w = ((S or {}).get("shows") or "").lower()
+    for key, words in (("person", ("person", "people", "face", "portrait", "presenter", "founder", "customer", "team")),
+                       ("building", ("building", "tower", "skyline", "city", "property", "office", "district", "apartment", "villa", "house")),
+                       ("screen", ("screen", "dashboard", "interface", "website", "app ")),
+                       ("product", ("product", "bottle", "box", "device", "package"))):
+        if any(x in w for x in words):
+            return key
+    return "plain" if kind == "background" else "landscape"
+
+
+def placeholder(kind, px, name, font, bg, S=None, accent=None, labels=False):
+    """What stands in for a missing image: a temporary graphic in the video's own colours, as plain shapes in the slot's
+    own pixels (a person, a building, a screen, a product, a landscape, a logo mark). It should look like finished art
+    in the storyboard and the first render, and the user swaps in their own file later (`replace`). No file name and
+    no pixel size are written on the picture unless `labels` is on (meta "placeholder_labels": true): the name is on
+    the layer, in the asset request and under the storyboard card. The prototype and the After Effects build both draw
+    this list, so it looks the same in both."""
+    S = S or {}
+    pw, ph = px; m = min(pw, ph); W = [1.0, 1.0, 1.0]; K = [0.0, 0.0, 0.0]
+    acc = accent if accent and _sat(accent) > 0.08 else _mix(bg, K, 0.45)
+    sky = _mix(acc, W, 0.82); soft = _mix(acc, W, 0.62); mid = _mix(acc, W, 0.30); deep = _mix(acc, K, 0.35); ink = _mix(acc, K, 0.62)
+    out = []
+    R = lambda x, y, w, h, fill, r=0: out.append({"t": "rect", "x": round(x, 1), "y": round(y, 1), "w": round(w, 1), "h": round(h, 1), "r": round(r, 1), "fill": fill})
+    E = lambda x, y, w, h, fill: out.append({"t": "ellipse", "x": round(x, 1), "y": round(y, 1), "w": round(w, 1), "h": round(h, 1), "fill": fill})
+    what = temp_kind(kind, S)
+    if what == "mark":
+        # a logo stand-in: a plain mark and two words. Never a made-up logo for a real brand: it says what it is
+        light = S.get("temp_ink") == "light" or any(x in (name + " " + (S.get("shows") or "")).lower() for x in ("white", "light version", "for dark"))
+        col = W if light else ink; h = min(ph * 0.62, pw * 0.2); x0 = pw * 0.5 - h * 2.1
+        R(x0 + h / 2, ph / 2, h, h, acc if not light else _mix(acc, W, 0.25), h * 0.26)
+        E(x0 + h / 2, ph / 2, h * 0.46, h * 0.46, W if not light else ink)
+        if font:
+            out.append({"t": "text", "x": round(x0 + h * 2.8, 1), "y": round(ph / 2 + h * 0.15, 1), "text": S.get("temp_text", "YOUR LOGO"), "size": round(h * 0.42, 1), "font": font, "fill": col})
+    elif what == "person":
+        R(pw / 2, ph / 2, pw, ph, sky)
+        E(pw / 2, ph * 0.08, pw * 1.5, ph * 0.9, _mix(sky, W, 0.45))
+        E(pw / 2, ph * 1.08, pw * 0.86, ph * 0.80, deep)                      # shoulders
+        R(pw / 2, ph * 0.655, m * 0.15, m * 0.2, _mix(soft, K, 0.12))            # neck
+        E(pw / 2, ph * 0.365, m * 0.40, m * 0.38, ink)                         # hair
+        E(pw / 2, ph * 0.455, m * 0.34, m * 0.40, soft)                        # face
+        E(pw / 2, ph * 0.86, m * 0.20, m * 0.30, _mix(deep, W, 0.85))          # collar
+    elif what == "building":
+        R(pw / 2, ph / 2, pw, ph, sky)
+        E(pw * 0.76, ph * 0.26, m * 0.2, m * 0.2, _mix(sky, W, 0.7))           # sun
+        for x, w, h, c in ((0.14, 0.16, 0.42, soft), (0.30, 0.14, 0.62, mid), (0.47, 0.18, 0.80, deep), (0.66, 0.15, 0.54, mid), (0.84, 0.20, 0.36, soft)):
+            R(pw * x, ph * (0.90 - h / 2), pw * w, ph * h, c, m * 0.012)
+            n = int(h / 0.085)
+            for k in range(1, n):                                               # floors
+                R(pw * x, ph * (0.90 - h + k * h / n), pw * w * 0.66, ph * 0.012, _mix(c, W, 0.55), ph * 0.006)
+        R(pw / 2, ph * 0.95, pw, ph * 0.10, ink)
+    elif what == "screen":
+        R(pw / 2, ph / 2, pw, ph, _mix(sky, W, 0.6))
+        R(pw / 2, ph * 0.045, pw, ph * 0.09, W)                                # top bar
+        for k in range(3):
+            E(pw * (0.03 + k * 0.022), ph * 0.045, m * 0.018, m * 0.018, soft)
+        R(pw * 0.09, ph * 0.545, pw * 0.18, ph * 0.91, _mix(deep, K, 0.1))       # side bar
+        for k in range(5):
+            R(pw * 0.09, ph * (0.18 + k * 0.085), pw * 0.12, ph * 0.026, _mix(deep, W, 0.35 if k else 0.8), ph * 0.013)
+        for k in range(3):                                                      # three cards
+            R(pw * (0.335 + k * 0.265), ph * 0.25, pw * 0.235, ph * 0.20, W, m * 0.02)
+            R(pw * (0.275 + k * 0.265), ph * 0.21, pw * 0.09, ph * 0.022, soft, ph * 0.011)
+            R(pw * (0.295 + k * 0.265), ph * 0.285, pw * 0.13, ph * 0.045, deep if k == 0 else mid, ph * 0.012)
+        R(pw * 0.60, ph * 0.67, pw * 0.765, ph * 0.52, W, m * 0.02)              # chart card
+        for k, h in enumerate((0.16, 0.24, 0.20, 0.31, 0.27, 0.38, 0.34)):
+            R(pw * (0.30 + k * 0.10), ph * (0.88 - h / 2), pw * 0.05, ph * h, acc if k == 5 else soft, pw * 0.008)
+    elif what == "product":
+        R(pw / 2, ph / 2, pw, ph, sky)
+        E(pw / 2, ph * 0.80, pw * 0.72, ph * 0.16, _mix(sky, K, 0.10))           # floor shadow
+        R(pw / 2, ph * 0.50, m * 0.36, m * 0.56, deep, m * 0.06)                 # the object
+        R(pw / 2 - m * 0.10, ph * 0.50, m * 0.05, m * 0.44, _mix(deep, W, 0.35), m * 0.025)   # highlight
+        R(pw / 2, ph * 0.50 - m * 0.31, m * 0.16, m * 0.08, ink, m * 0.02)       # cap
+        R(pw / 2, ph * 0.55, m * 0.24, m * 0.14, _mix(acc, W, 0.9), m * 0.02)    # label
+    elif what == "plain":
+        R(pw / 2, ph / 2, pw, ph, bg)
+        E(pw * 0.2, ph * 0.25, m * 0.9, m * 0.9, _mix(bg, W, 0.10))
+        E(pw * 0.85, ph * 0.8, m * 1.1, m * 1.1, _mix(bg, K, 0.08))
+    else:                                                                       # landscape
+        R(pw / 2, ph / 2, pw, ph, sky)
+        E(pw * 0.72, ph * 0.30, m * 0.22, m * 0.22, _mix(sky, W, 0.7))
+        E(pw * 0.25, ph * 1.02, pw * 1.0, ph * 0.80, soft)
+        E(pw * 0.80, ph * 1.06, pw * 1.1, ph * 0.70, mid)
+        R(pw / 2, ph * 0.96, pw, ph * 0.08, deep)
+    if font and labels:
+        size = round(min(pw * 0.085, ph * 0.16), 1); y = ph * (0.5 if what != "person" else 0.80)
+        out.append({"t": "text", "x": pw / 2, "y": round(y, 1), "text": name, "size": size, "font": font, "fill": ink if what != "plain" else W})
+        out.append({"t": "text", "x": pw / 2, "y": round(y + size * 1.25, 1), "text": f"{pw} x {ph} px", "size": round(size * 0.7, 1), "font": font, "fill": ink if what != "plain" else W})
     return out
 
 

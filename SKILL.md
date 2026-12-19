@@ -99,6 +99,7 @@ B="$S/build.py"
 "$PY" "$B" replace <project>        # images from assets/inbox into their slots, with size / crop / face checks
 "$PY" "$B" voices                   # the ElevenLabs voices on the user's account
 "$PY" "$B" voice <project> --voice <id>   # one voice clip per script line with ElevenLabs -> audio/vo/
+"$PY" "$B" ideas <project>          # how reference videos pictured lines like each script line -> ideas/ (before the storyboard)
 "$PY" "$B" words <project>          # when every word of every voice clip is spoken -> audio/vo/words.json
 "$PY" "$B" sync <project>           # picture against voice, word by word; scene changes against sentence ends (--apply fixes)
 "$PY" "$B" sfx <project>            # the effects the cues need, with ElevenLabs -> audio/sfx/<kind>.wav
@@ -216,7 +217,7 @@ B="$S/build.py"
   - Something new happens every 2 to 3 seconds inside a scene, and it is an element that does it; a scene longer
     than 5 s has a second moment.
   - Say in the storyboard, per scene, the framing (close / medium / wide) and what the camera does.
-- **Gates.** Brief, three story options (stop: the user picks), script, voice clips and `words`, direction in numbers, spec timed from the words, `check`, `sync`, visual storyboard (stop: the user approves), build, review. When the
+- **Gates.** Brief, three story options (stop: the user picks), script, `ideas` (a picture idea per line from the references), voice clips and `words`, direction in numbers, spec timed from the words, `check`, `sync`, visual storyboard with its layout-variety line (stop: the user approves), build, review. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.
@@ -267,8 +268,34 @@ B="$S/build.py"
     say in the asset request that it will be rebuilt as layers once the screenshot arrives.
   - A flat screenshot in a slot is the fallback, for a screen too dense to rebuild or when the user asks for it.
   - Show the rebuilt screens in the visual storyboard so the user can check them against the product.
-- **Logos and photos are real files.** Every logo and photo is an asset slot with a labelled placeholder. After the
-  build, run `assets` and give the user the table. Never draw a logo, and never invent an interface for a real brand.
+- **Every script line gets its own picture, and the references show how.** Before writing the storyboard run
+  `build.py ideas <project>`: for each line (long lines are cut into clauses) it writes a sheet of 8 frames from the
+  reference videos, each the frame that was on screen while a similar sentence was spoken (`ideas/L1.jpg` ...,
+  `ideas/ideas.md`). Look at every sheet (Read the jpg) and write in the storyboard, per line, which idea you took:
+  the metaphor, the object, or the arrangement ("stress = a scale tipping", "a count of jobs = a row of workers
+  beside the number"). Take the idea, never the drawing: characters, style and brand in a frame belong to that video.
+  A line with no usable idea gets one from you; do not fall back to "title + card". `pictures.py find "<line>"`
+  searches one line, `pictures.py show "<a picture in words>"` searches by what is in the frame, `--look 2dc,3dp`
+  keeps one look. The lookup lives in `Knowledge/pictures/` on this PC (it is not packed with the skill); without it,
+  say so and plan the pictures yourself.
+- **No two neighbouring scenes share a layout.** The third finished storyboard (a 21-scene property reel) was rejected with "every scene
+  looks the same layout" (title top left, card left, presenter right, caption pill, 21 times) although every other
+  check passed. `board` measures it against 736 reference videos and writes the result at the top of the
+  storyboard: a scene should be about 0.2 alike to the next on a 0 to 1 scale (that storyboard: 0.48), and about 1
+  scene change in 10 may keep the layout (it kept 5 of 20). Plan a layout per scene from the list in
+  `references/plan.md` 7a (full-frame object, type alone, split and mirrored split, row of cards, close-up, wide,
+  object with no card), change size before content, and keep fixed elements small. A storyboard that fails this is
+  not shown without saying so.
+- **Logos and photos are real files, and until they arrive the slot shows a temporary graphic, not a grey box.**
+  The user rejected the storyboard with grey boxes that carry file names ("it's using placeholder, it's weird: use
+  some graphics for temporary so users can add what they want"). A slot with no file draws finished-looking flat art
+  in the video's own colours: a person for `avatar` / `portrait`, a building, a screen, a product or a landscape for
+  a photo (chosen from the slot's `shows` text, or set with `"temp": "person" | "building" | "screen" | "product" |
+  "landscape" | "plain"`), and a plain mark with the words "YOUR LOGO" for a logo. No file name and no pixel size on
+  the picture; the names are under the storyboard cards, on the After Effects layers and in the asset request.
+  After the build, run `assets` and give the user the table, and say which pictures are temporary. Never draw a
+  made-up logo for a real brand (the mark says "YOUR LOGO", it does not imitate one), and never invent an interface
+  for a real brand.
 - **After Effects.** The scripts start After Effects if it is closed, build into the project's own .aep, back it up
   first, and stop if the open project has unsaved changes. After Effects refuses a script while another one runs
   (a panel that runs scripts, the user working in it) and shows "Attempt was made to run a second script": the
@@ -472,6 +499,8 @@ The skill is also on GitHub (public): `https://github.com/aashath0317/mgd`. To i
 | `ae/build_from_spec.jsx`, `ae/lib.jsx` | The After Effects builder: comps, layers, exact-ease keys, slots, markers. |
 | `ae/dump_values.jsx`, `verify.py` | Reads back every animated value; compares values and picture with the spec. |
 | `assets_req.py`, `ae/replace_assets.jsx` | Asset request table; image checks and crops; placeholder swap. |
+| `pictures.py` | The sentence-to-picture lookup: every sentence spoken in the reference videos with the frame shown while it was said (`build`), search by meaning (`find`) or by what is in the frame (`show`), one sheet per script line (`script`, run by `build.py ideas`). |
+| `sameness.py` | Do the storyboard's scenes share one layout: each still as an edge grid, neighbours compared, against pairs of scenes from the reference videos (`Knowledge/layout.json`); run by `board`. |
 | `vosync.py` | Voice against picture: the time of every spoken word (faster-whisper, or an estimate), every part that shows a word against it, every scene change against the end of its sentence; `--apply` moves parts and lengthens scenes. |
 | `gen_audio.py` | Voice (one clip per script line) and sound effects (one per kind) from ElevenLabs; standard library only; key from `ELEVENLABS_API_KEY`. |
 | `sound.py`, `deliver.py`, `ae/add_audio.jsx` | Sound pass; masters, formats, captions, QA checklist. |

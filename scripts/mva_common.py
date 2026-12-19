@@ -26,6 +26,7 @@ def packed(name):
 # heavy caches stay on the data drive, never in the user profile
 os.environ.setdefault("TORCH_HOME", str(MODELS / "torch"))
 os.environ.setdefault("TESSDATA_PREFIX", str(MODELS / "tessdata"))
+os.environ.setdefault("HF_HOME", str(MODELS / "hf"))        # Whisper weights (about 1.5 GB)
 
 VIDEO_EXT = (".mp4", ".mov", ".webm", ".mkv", ".m4v")
 

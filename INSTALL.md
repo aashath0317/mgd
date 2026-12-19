@@ -26,8 +26,8 @@ This package makes Claude Code able to turn a script into a motion-graphics vide
 
 ## What is in the package, and what is not
 
-- In: the scripts, the instructions, the measured knowledge (199 videos: playbook, statistics, eases, script formulas per style, a script and storyboard outline of every video), templates.
+- In: the scripts, the instructions, the measured knowledge (205 videos: playbook, statistics, eases, script formulas per style, a script and storyboard outline of every video), templates.
 - Not in: the reference videos, their frame sheets and clips, projects, and the settings of the PC it was packed on.
 - Analysing new reference videos and the training lessons need the video library and several GB of extra tools. They are not set up by this package.
 
-Packed 2026-12-06.
+Packed 2026-12-19.

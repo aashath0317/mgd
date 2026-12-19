@@ -229,8 +229,15 @@ content than the share three quarters of the library's videos reach (never fewer
 ### Asset slots
 
 Every real image is a slot under `slots`, used by `photo` layers. Kinds: `avatar`, `portrait`, `logo`, `screenshot`,
-`product`, `background`. One slot used in several shots is one placeholder and one file to send. The slot's name in
-After Effects and on disk is `PHOTO_avatar_01`, `LOGO_main`, `SCREEN_dashboard` and so on.
+`product`, `background`. One slot used in several shots is one temporary graphic and one file to send. The slot's
+name in After Effects and on disk is `PHOTO_avatar_01`, `LOGO_main`, `SCREEN_dashboard` and so on.
+
+Until the file arrives the slot shows a **temporary graphic**: flat art drawn from rectangles, ellipses and one line of
+text, in the palette's accent colour (`accent`, `brand` or `primary`, else the most saturated palette colour; per slot
+`"temp_color"`). Which one: `"temp": "person" | "building" | "screen" | "product" | "landscape" | "plain" | "mark"`,
+or left out, then from the kind and the `shows` text. A logo slot draws a plain mark and "YOUR LOGO" (`"temp_text"`
+changes the words, `"temp_ink": "light"` for dark grounds). Nothing is written on the picture; `"placeholder_labels":
+true` in `meta` writes the slot name and pixel size on it again, for a technical check.
 Never draw a logo for a real brand: make a slot and ask for the file. A product screen is different: rebuild it as
 layers (cards, rows, text, chart lines, buttons, cursor) **from the real screenshot the user gave**, so its parts can
 animate like in the reference videos; keep the real layout, labels and colours, add nothing the product does not

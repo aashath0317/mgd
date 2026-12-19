@@ -1,6 +1,6 @@
 # Scripts and storyboards (measured)
 
-Rebuilt 2026-12-04 19:40 from 199 videos (reposts, showreels and the contrast set are left out). For every video there is a script and a storyboard:
+Rebuilt 2026-12-16 20:52 from 205 videos (reposts, showreels and the contrast set are left out). For every video there is a script and a storyboard:
 `videos/<slug>/storyboard.md` on the PC with the library, `storyboards/<slug>.md` (outline) in the snapshot packed with the skill.
 
 How to read this: lengths, word counts, scene counts and where the brand or a web address appears are measured. **Beat names are guesses** from keywords and position
@@ -9,25 +9,25 @@ reading examples are in the skill: `references/scripts.md`. A logo drawn as a pi
 
 ## All styles
 
-199 videos; 172 with a voiceover (163 in English, used for the wording numbers).
+205 videos; 178 with a voiceover (169 in English, used for the wording numbers).
 
 | | median |
 |---|---|
-| length | 63.1 s (middle half 54 to 74) |
-| scenes | 16 (middle half 13 to 21), each 3.2 s |
-| first scene | 2.9 s |
-| on-screen text | large text in 38 % of the scenes, 3.8 words in a scene that has text |
-| voiceover | 160 words (middle half 147 to 187), 2.81 words per second, 12 sentences |
-| first sentence | 12 words; a question in 21 % of the videos (in the first three sentences: 36 %) |
-| voice starts / stops | 0.14 s after the start; the last word is 2.6 s before the end |
+| length | 63.1 s (middle half 54 to 76) |
+| scenes | 16 (middle half 12 to 21), each 3.2 s |
+| first scene | 3.0 s |
+| on-screen text | large text in 38 % of the scenes, 4.0 words in a scene that has text |
+| voiceover | 160 words (middle half 148 to 203), 2.81 words per second, 12 sentences |
+| first sentence | 12 words; a question in 21 % of the videos (in the first three sentences: 34 %) |
+| voice starts / stops | 0.11 s after the start; the last word is 2.5 s before the end |
 | spoken words per scene | 8.0 |
-| brand first said | at 20.0 % of the length (middle half 11 to 32); found in 87 % |
-| brand first shown as text | at 66.0 % of the length; found in 69 %; in the very first scene in 2 % |
-| call to action starts (first call-to-action words in the voice) | at 93.0 % of the length (middle half 88 to 94); found in 58 % |
+| brand first said | at 20.0 % of the length (middle half 11 to 32); found in 83 % |
+| brand first shown as text | at 65.0 % of the length; found in 68 %; in the very first scene in 2 % |
+| call to action starts (first call-to-action words in the voice) | at 93.0 % of the length (middle half 88 to 94); found in 57 % |
 | web address at the end | 27 % |
-| end card (own last scene) | found in 76 %; 5.1 s (middle half 4.0 to 6.4), 8.6 % of the length; 2 words on it; 5 spoken words over it |
+| end card (own last scene) | found in 75 %; 5.1 s (middle half 4.0 to 6.4), 8.6 % of the length; 2 words on it; 5 spoken words over it |
 
-End card: it arrives by cut out of motion (35), cut on motion (moving before and after) (28), hard cut (25), blur-out cut (20). Carried into it: background carries (57), motion carries across the cut (37), none found (13), cut hidden in motion (10). Moves on it: change in place (64), slide up (42), in: slide up (33), slide left (12), slide down (11).
+End card: it arrives by cut out of motion (35), cut on motion (moving before and after) (28), hard cut (26), blur-out cut (21). Carried into it: background carries (58), motion carries across the cut (37), none found (13), cut hidden in motion (11). Moves on it: change in place (65), slide up (43), in: slide up (33), slide left (12), slide down (11).
 
 Call-to-action words in the last fifth (videos): demo (36), book (22), visit (17), sign up (17), try (17), join (14), schedule (11), learn more (9), start your (7), get started (6).
 
@@ -35,11 +35,11 @@ Share of the length per beat (guess; median, and in how many videos the beat was
 
 | hook | setup | problem | product intro | feature | proof | call to action | end card |
 |---|---|---|---|---|---|---|---|
-| 5.0 % (199) | 13.8 % (127) | 9.1 % (84) | 4.1 % (139) | 60.0 % (175) | 11.1 % (82) | 8.7 % (53) | 8.6 % (151) |
+| 5.0 % (205) | 13.8 % (127) | 9.4 % (88) | 4.1 % (140) | 60.0 % (181) | 11.2 % (83) | 8.7 % (53) | 8.6 % (153) |
 
 Most common orders of beats (guess):
 
-- 17 videos: hook > feature > end card
+- 18 videos: hook > feature > end card
 - 15 videos: hook > setup > product intro > feature > end card
 - 9 videos: hook > setup > end card
 - 9 videos: hook > setup > problem > setup > product intro > feature > end card
@@ -285,6 +285,77 @@ Most common orders of beats (guess):
 
 Examples to read (full structure found, length near the median): `2025-10-23_dexatel_Uk6DhFPeCGo` (Dexatel, 28.1 s), `2026-07-20_dexatel_MgY8_zkyDPU` (Dexatel, 26.7 s), `2025-09-15_dexatel_6TDYJqoNsGU` (Dexatel, 22.1 s), `2024-09-30_potloc_5cvrfNIncTg` (Potloc, 57.5 s), `2026-11-24_stay22_ENwj8tYa61E` (Stay22, 59.2 s), `2026-08-10_coldtea_uTbgFqFA9GU` (Coldtea, 60.1 s), `2021-12-08_ufar_C9VExyfWJhE` (UFAR, 30.1 s), `2022-06-28_owia_aP8gfNK6LMQ` (OWIA, 43.1 s).
 
+## 08 Real Estate Map Reels
+
+5 videos; 5 with a voiceover (5 in English, used for the wording numbers).
+
+| | median |
+|---|---|
+| length | 107.9 s (middle half 87 to 124) |
+| scenes | 6 (middle half 4 to 20), each 14.8 s |
+| first scene | 11.5 s |
+| on-screen text | large text in 67 % of the scenes, 7.5 words in a scene that has text |
+| voiceover | 323 words (middle half 264 to 372), 3.09 words per second, 21 sentences |
+| first sentence | 16 words; a question in 0 % of the videos (in the first three sentences: 0 %) |
+| voice starts / stops | 0.0 s after the start; the last word is 0.3 s before the end |
+| spoken words per scene | 38.5 |
+| brand first said | at - % of the length; found in 0 % |
+| brand first shown as text | at 11.0 % of the length; found in 20 %; in the very first scene in 0 % |
+| call to action starts (first call-to-action words in the voice) | at - % of the length; found in 0 % |
+| web address at the end | 20 % |
+| end card (own last scene) | found in 20 %; 2.0 s, 2.5 % of the length; 0 words on it; 0 spoken words over it |
+
+End card: it arrives by hard cut (1). Carried into it: background carries (1). Moves on it: scale change + slide up (1).
+
+Share of the length per beat (guess; median, and in how many videos the beat was found):
+
+| hook | setup | problem | product intro | feature | proof | call to action | end card |
+|---|---|---|---|---|---|---|---|
+| 10.7 % (5) | - % (0) | 24.2 % (4) | 12.4 % (1) | 27.5 % (5) | 56.7 % (1) | - % (0) | 2.5 % (1) |
+
+Most common orders of beats (guess):
+
+- 2 videos: hook > problem > feature
+- 1 videos: hook > problem > feature > problem > feature
+- 1 videos: hook > product intro > feature > proof > feature > proof
+- 1 videos: hook > feature > problem > feature > end card
+
+Examples to read (full structure found, length near the median): `2026-12-16_kashborzi` (kashborzi, 107.9 s), `2026-12-16_mo-casadior` (mo.casadior, 78.3 s), `2026-12-16_akash-shukla-uae` (akash.shukla.uae, 109.3 s), `2026-12-16_akash-shukla-uae-2` (akash.shukla.uae 2, 95.9 s), `2026-12-16_aldar-reel` (Aldar reel, 139.6 s).
+
+## ref
+
+1 videos; 1 with a voiceover (1 in English, used for the wording numbers).
+
+| | median |
+|---|---|
+| length | 58.2 s |
+| scenes | 27, each 1.6 s |
+| first scene | 1.7 s |
+| on-screen text | large text in 15 % of the scenes, 4.5 words in a scene that has text |
+| voiceover | 105 words, 2.79 words per second, 14 sentences |
+| first sentence | 13 words; a question in 0 % of the videos (in the first three sentences: 0 %) |
+| voice starts / stops | 1.56 s after the start; the last word is 2.0 s before the end |
+| spoken words per scene | 3 |
+| brand first said | at - % of the length; found in 0 % |
+| brand first shown as text | at - % of the length; found in 0 %; in the very first scene in 0 % |
+| call to action starts (first call-to-action words in the voice) | at - % of the length; found in 0 % |
+| web address at the end | 0 % |
+| end card (own last scene) | found in 100 %; 5.7 s, 9.8 % of the length; 4 words on it; 4 spoken words over it |
+
+End card: it arrives by blur-out cut (1). Carried into it: cut hidden in motion (1). Moves on it: slide up (1), change in place (1), scale change + slide up (1).
+
+Share of the length per beat (guess; median, and in how many videos the beat was found):
+
+| hook | setup | problem | product intro | feature | proof | call to action | end card |
+|---|---|---|---|---|---|---|---|
+| 2.9 % (1) | - % (0) | - % (0) | - % (0) | 87.3 % (1) | - % (0) | - % (0) | 9.8 % (1) |
+
+Most common orders of beats (guess):
+
+- 1 videos: hook > feature > end card
+
+Examples to read (full structure found, length near the median): `shotbase-launch-video-hyperframes` (Shotbase launch video (HyperFrames), 58.2 s).
+
 ## Every video
 
 | video | style | length | voice words | scenes | order of beats (guess) |
@@ -488,3 +559,9 @@ Examples to read (full structure found, length near the median): `2025-10-23_dex
 | `2024-09-30_potloc_5cvrfNIncTg` Potloc | 06 | 57.5 s | 90 | 15 | hook > setup > product intro > feature |
 | `2026-11-24_stay22_ENwj8tYa61E` Stay22 | 06 | 59.2 s | - | 38 | hook > setup > product intro > feature > end card |
 | `2021-12-08_ufar_C9VExyfWJhE` UFAR | 06 | 30.1 s | - | 13 | hook > feature > end card |
+| `2026-12-16_akash-shukla-uae` akash.shukla.uae | 08 | 109.3 s | 323 | 6 | hook > problem > feature > problem > feature |
+| `2026-12-16_akash-shukla-uae-2` akash.shukla.uae 2 | 08 | 95.9 s | 313 | 5 | hook > problem > feature |
+| `2026-12-16_aldar-reel` Aldar reel | 08 | 139.6 s | 375 | 3 | hook > problem > feature |
+| `2026-12-16_kashborzi` kashborzi | 08 | 107.9 s | 369 | 8 | hook > product intro > feature > proof > feature > proof |
+| `2026-12-16_mo-casadior` mo.casadior | 08 | 78.3 s | 214 | 31 | hook > feature > problem > feature > end card |
+| `shotbase-launch-video-hyperframes` Shotbase launch video (HyperFrames) | re | 58.2 s | 105 | 27 | hook > feature > end card |

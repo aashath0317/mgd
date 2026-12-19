@@ -66,9 +66,10 @@ article img.main{display:block;width:100%;height:auto;border-bottom:1px solid va
 .t b{font-size:17px}.t span{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 h3{margin:12px 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}p,ul{margin:0}ul{padding-left:18px}
 .say{font-size:16px}.out{display:flex;gap:10px;align-items:flex-start}.out img{width:120px;height:auto;border:1px solid var(--line);border-radius:6px;flex:none}
-.note{max-width:1280px;margin:0 auto;padding:0 16px;color:var(--mute)}
+.note{max-width:1280px;margin:0 auto;padding:0 16px;color:var(--mute)}header p.warn{color:#c2410c}
 </style></head><body><header><h1>Storyboard: __NAME__</h1><p>__META__</p>
-<p>Each picture is drawn from the motion spec with placeholders: grey labelled boxes stand for your real images. Nothing is built in After Effects until you approve this.</p>
+<p>Each picture is drawn from the motion spec. Where a real image is still missing, a temporary graphic stands in for it; the card lists those under "Your images here". Nothing is built in After Effects until you approve this.</p>
+<p class="__SAMECLASS__"><b>Layout variety:</b> __SAME__</p>
 <p><b>To change something</b>, say it by the number on the card, for example: "S03 shorter", "M02: other words", "swap M04 and M05".</p></header><main>
 __CARDS__</main></body></html>"""
 
@@ -96,7 +97,12 @@ def make(proj, c):
                      + (f"<h3>Your images here</h3><p>{e(', '.join(r['slots']))}</p>" if r["slots"] else "")
                      + f"<h3>How it leaves</h3><div class='out'>" + (f"<img src='{uri(out / (r['id'] + '_out.jpg'))}' alt=''>" if r["out"] is not None else "") + f"<p>{e(_link_text(r['link']))}</p></div></div></article>")
     meta = f"{len(rows)} {'moments' if rows and rows[0]['id'].startswith('M') else 'scenes'}, {c['frames'] / fps:.1f} s, {c['W']}x{c['H']} at {fps} fps. Made {time.strftime('%Y-%m-%d %H:%M')}."
-    (out / "storyboard.html").write_text(PAGE.replace("__NAME__", html.escape(c["name"])).replace("__META__", meta).replace("__CARDS__", "\n".join(cards)), encoding="utf-8")
+    import sameness
+    same = sameness.measure([out / f"{r['id']}.jpg" for r in rows], [r["id"] for r in rows]); same_text, same_bad = sameness.verdict(same)
+    (out / "layout_variety.json").write_text(__import__("json").dumps(same, indent=1), encoding="utf-8")
+    log(("  warning: layout: " if same_bad else "layout: ") + same_text)
+    (out / "storyboard.html").write_text(PAGE.replace("__NAME__", html.escape(c["name"])).replace("__META__", meta).replace("__SAME__", html.escape(same_text))
+                                         .replace("__SAMECLASS__", "warn" if same_bad else "").replace("__CARDS__", "\n".join(cards)), encoding="utf-8")
     # one sheet: every scene's still with its number, time and first line, to look at in chat
     cols = 3 if len(rows) > 4 else 2; tw = 640; th = round(tw * c["H"] / c["W"]); cap = 74; pad = 14
     n = -(-len(rows) // cols); sheet = Image.new("RGB", (cols * (tw + pad) + pad, n * (th + cap + pad) + pad + 46), "#14161d"); d = ImageDraw.Draw(sheet)

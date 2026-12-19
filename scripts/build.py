@@ -2,6 +2,8 @@
 
   build.py new "<name>"                  make Projects/<slug>/ with a brief, script, storyboard and starter spec
   build.py check <project>               compile the spec; print lengths, scene links, warnings, reading times
+  build.py ideas <project>               how reference videos pictured lines like each script line: one sheet of frames per line
+                                         -> ideas/ (look at them before writing the storyboard; ideas only, never copy a frame)
   build.py words <project>               when each word of each voice clip is spoken -> audio/vo/words.json
   build.py sync <project> [--apply]      the picture against the voice, word by word, and scene changes against the end of
                                          each sentence -> verify/voice_sync.md (--apply moves elements onto their words)
@@ -334,6 +336,9 @@ def main(argv):
         elif cmd == "sound":
             import sound
             sound.run(proj, music=music, vo=vo, bundled=bundled, no_sfx=no_sfx, risers=risers, off=off.split(",") if off else None, on=on.split(",") if on else None)
+        elif cmd == "ideas":
+            import pictures
+            pictures.script(proj)
         elif cmd == "words":
             import vosync
             vosync.words(proj)

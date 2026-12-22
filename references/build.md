@@ -1,11 +1,13 @@
-# Build: from a brief to a delivered video
+# The older builder: storyboard and spec
+
+New videos are made the way `film.md` describes. This file is for projects with a `motion_spec.json`, or when the user asks for a storyboard.
 
 One file, `motion_spec.json`, describes the whole video. The browser prototype and the After Effects project are both
 generated from it, so they play the same motion. Checks compare what After Effects really plays with that file.
 
 ```bash
 S="$HOME/.claude/skills/mgd/scripts"; PY="$(python "$S/setup.py" --python)"; B="$S/build.py"
-"$PY" "$B" new "Product name" --look=2d   # after the user answered "3D or 2D?". Projects/<slug>/ with brief.md, script.md, storyboard.md, a starter spec
+"$PY" "$B" new "Product name" --look=2d --storyboard   # Projects/<slug>/ with brief.md, script.md, storyboard.md, a starter spec
 "$PY" "$B" check <project>              # compile the spec: lengths, warnings, reading time per word
 "$PY" "$B" proto <project> [--video]    # proto/index.html (open it in a browser); --video also writes an mp4
 "$PY" "$B" ae <project> [--shots S02,S05]   # build the After Effects project, or rebuild only those shots

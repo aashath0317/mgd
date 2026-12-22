@@ -1270,7 +1270,7 @@ def load(proj):
 
 def project_dir(name):
     p = Path(name)
-    if p.exists() and (p / "motion_spec.json").exists():
+    if p.exists() and ((p / "motion_spec.json").exists() or (p / "brief.json").exists()):
         return p
     p = PROJECTS / name
     if p.exists():

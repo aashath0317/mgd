@@ -1,6 +1,6 @@
 ---
 name: mgd
-description: MGD, the motion graphic designer. Make original SaaS and product motion-graphics videos in After Effects from a brief, using timings, easing curves, transitions and scene links measured from about 200 professional reference videos. Use when the user wants a video, promo, explainer or ad made or changed - brief, script, storyboard, motion spec, browser prototype, After Effects project built by script, render check against the spec, asset request, swapping placeholders for the real images, sound, and delivery in several formats. Also use to analyse or break down a reference video frame by frame and sound by sound (cuts, element moves with After Effects ease values, stagger, camera, what ties each scene to the next, text, colour, beat grid, sound effects, voiceover), to answer how a move, transition, easing or pacing was done, to add videos to the library, update the playbook or stats, search techniques, or check the analyzer's accuracy. It also has lessons, practice checks and quizzes, used only when the user asks to be taught.
+description: MGD, the motion graphic designer. Makes finished SaaS, product and promo motion-graphics videos in 3D or flat 2D from a short brief. It asks which look first, writes the script, makes voice, music and effects, builds an HTML film and rebuilds it in After Effects in one go (3D with GLB models and environment light, 2D with vector layers) and checks every frame. Use when the user wants a new video, promo, explainer, animation or ad, or wants one changed, needs a storyboard, voice, sound or delivery in other formats, or says "use mgd". Also use to analyse or break down a reference video frame by frame and sound by sound (cuts, moves with After Effects ease values, stagger, camera, text, colour, beats, effects, voiceover), to answer how a move, transition or pacing was done, to add videos to the library, update the playbook or stats, or search techniques. Lessons, practice checks and quizzes only when the user asks to be taught.
 ---
 
 # MGD: Motion Graphic Designer
@@ -9,8 +9,8 @@ The skill's name is `mgd` (until 2026-12-04 it was `motion-video-analyzer`). The
 
 **What this skill is for, in this order:**
 
-1. **Making videos (the main job).** The user gives a brief; you do the work: script, storyboard, spec, After Effects
-   build, check, sound, delivery. Go to "Making a video (build mode)". The user does not animate anything by hand.
+1. **Making videos (the main job).** The user says what it is about; you do the work: script, voice, HTML film,
+   After Effects, checks, delivery. Go to "Making a video". The user does not animate anything by hand.
 2. **Analysing reference videos** and keeping the knowledge base that build mode takes its numbers from.
 3. **Training mode**, only when the user asks to be taught. Never offer a lesson, a practice or a quiz when the user
    asked for a video, and never make the user study before a video is made.
@@ -18,7 +18,7 @@ The skill's name is `mgd` (until 2026-12-04 it was `motion-video-analyzer`). The
 Scripts measure; you read the result and write. A model cannot watch a video, so never describe timing, easing or
 sound from looking at frames alone: run the analyzer and quote its numbers, with frame numbers.
 
-**3D or 2D comes first.** Before any new video ask the user "3D or 2D?" (skip it only when they already said). For a film made in HTML first, in either look, use the `html-to-ae-video` skill: 3D becomes GLB models with an environment light in After Effects, 2D becomes vector shape layers, never PNG sequences. This skill's own builder makes flat 2D only.
+**3D or 2D comes first.** Before any new video ask the user "3D or 2D?" (skip it only when they already said) and wait for the answer.
 
 ## First, on any PC: what is here
 
@@ -83,13 +83,28 @@ videos or new breakdowns. Nothing is appended twice: a technique is one row with
 Reposts (same picture, same length) count once. Showreels and compilations are matched back to their sources and kept
 out of the numbers. The contrast set is only used for the strong-against-weak table.
 
-## Making a video (build mode)
+## Making a video
+
+**Read `references/film.md` and follow it. It is the way the user approved, and the default for every new video:**
+
+```
+"3D or 2D?" -> script -> voice and word times -> HTML film -> check -> After Effects -> check -> deliver video and project together
+changes afterwards: inside the After Effects project (`build.py change`)
+```
+
+`build.py new "<name>" --look=3d|2d` starts it, and `build.py` runs every step. The film and the After Effects project are built by the skill
+`html-to-ae-video`, which must sit next to `mgd`; the user never has to call it. When a rule below disagrees with `film.md`, `film.md` wins.
+
+What still holds from below for a film: the script and voice rules, "Real first", every sentence has its own picture, no two neighbouring
+scenes share a layout, words arrive with the voice, ease-ease, motion blur, no riser, and nothing invented for a real brand.
+
+## The older builder: storyboard and spec (existing projects, or when the user asks for a storyboard)
 
 Read `references/build.md` first: it has the order of work, the spec format and the limits. Short version:
 
 ```bash
 B="$S/build.py"
-"$PY" "$B" new "Product name" --look=2d   # only after the user answered "3D or 2D?"; 3D goes to html-to-ae-video. Projects/<slug>/: brief.md, script.md, storyboard.md, starter motion_spec.json
+"$PY" "$B" new "Product name" --look=2d --storyboard   # Projects/<slug>/: brief.md, script.md, storyboard.md, starter motion_spec.json
 "$PY" "$B" check <project>          # compile the spec; lengths, scene links, empty frames, warnings
 "$PY" "$B" board <project>          # the storyboard as pictures (storyboard/storyboard.html + .jpg): the user approves this
 "$PY" "$B" life <project>           # alive or rigid: motion measured on the prototype against the library, scene by scene
@@ -510,7 +525,9 @@ The skill is also on GitHub (public): `https://github.com/aashath0317/mgd`. To i
 | `calib_render.py`, `calibrate.py` | The test clip with known answers and the accuracy report. |
 | `kb.py` | Knowledge base: stats, playbook, technique index, clips, gallery, `eases.json`. |
 | `scriptboard.py` | Script and storyboard of every video from its analysis (voice lines, scenes, on-screen text, moves, links, guessed beats); `SCRIPTS.md` per style. |
-| `build.py` | Build mode entry point: new, check, proto, ae, render, verify, assets, replace, sound, deliver. |
+| `build.py` | Entry point for making videos. Film projects go to `film.py`; storyboard projects: check, proto, ae, render, verify, assets, replace, sound, deliver. |
+| `film.py` | Film projects (HTML film first): new, ideas, voice, words, sync, film, check, ae, render, through the skill `html-to-ae-video`. |
+| `filmcheck.py` | Movement, still, frozen and black frames, jumps and loudness of a film, and every After Effects frame against the film. |
 | `spec.py` | Motion spec -> compiled spec (flat layers, whole-frame keys, one bezier per stretch); fonts; formats; carried elements, grow, whip, overlap, match cuts. |
 | `scene_links.py` | The build's link check: what carries across each scene change of a spec, empty frames, and the gate that stops an unlinked build. |
 | `board.py` | The visual storyboard: one still per scene from the spec, with words, moves and links, as a page and as one sheet. |

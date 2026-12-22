@@ -72,7 +72,7 @@ def words(proj, quiet=False):
     proj = Path(proj); clips = _clips(proj)
     if not clips:
         raise SP.SpecError("no voice clips in audio/vo/ (one per script line: L1.mp3 ...). Run `build.py voice` or put the user's clips there first")
-    spec = json.loads((proj / "motion_spec.json").read_text(encoding="utf-8")); text = {l["id"]: l.get("text", "") for l in spec.get("script") or []}
+    import film; sp = proj / "motion_spec.json"; spec = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {"script": film.lines(proj)}; text = {l["id"]: l.get("text", "") for l in spec.get("script") or []}
     out = {}; how = None
     for lid, p in clips.items():
         secs = _seconds(p); ws = None

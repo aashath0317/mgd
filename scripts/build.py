@@ -1,6 +1,7 @@
 """build.py: from a motion spec to an After Effects project, a render, an asset request and a delivery.
 
-  build.py new "<name>" --look=2d                  make Projects/<slug>/ with a brief, script, storyboard and starter spec
+  build.py new "<name>" --look=3d|2d     start a video: HTML film first, then After Effects (commands of a film project: see film.py)
+  build.py new "<name>" --look=2d --storyboard     the older way: brief, script, storyboard and starter spec. All commands below are for these projects:
   build.py check <project>               compile the spec; print lengths, scene links, warnings, reading times
   build.py ideas <project>               how reference videos pictured lines like each script line: one sheet of frames per line
                                          -> ideas/ (look at them before writing the storyboard; ideas only, never copy a frame)
@@ -294,14 +295,25 @@ def main(argv):
     cmd = argv[0]; argv = argv[1:]
     if cmd == "new":
         look = next((a.split("=", 1)[1].lower() for a in argv if a.startswith("--look=")), "")
-        if look == "3d":
-            raise SystemExit("A 3D video is made with the html-to-ae-video skill (GLB models, environment light): new.mjs <project> --look=3d. This builder makes flat 2D only.")
-        if look != "2d":
-            raise SystemExit('Ask the user first: "3D or 2D?" Then run: build.py new "<name>" --look=2d (3D: use the html-to-ae-video skill).')
-        cmd_new(next(a for a in argv if not a.startswith("--"))); return
+        if look not in ("3d", "2d"):
+            raise SystemExit('Ask the user first: "3D or 2D?" Then run: build.py new "<name>" --look=3d (or --look=2d)')
+        import film
+        name = next(a for a in argv if not a.startswith("--")); fmt = next((a.split("=", 1)[1] for a in argv if a.startswith("--format=")), "16:9")
+        if "--storyboard" in argv or not film.ENGINE:              # the older builder: storyboard and spec, flat 2D only
+            if look == "3d":
+                raise SystemExit("3D needs the skill html-to-ae-video next to mgd; the storyboard builder makes flat 2D only.")
+            cmd_new(name); return
+        film.new(name, look, fmt); return
     if cmd == "voices":
         import gen_audio
         gen_audio.cmd_voices(argv[0] if argv else None); return
+    import film
+    try:
+        p = SP.project_dir(argv[0])
+    except SP.SpecError as e:
+        raise SystemExit(f"spec problem: {e}")
+    if film.is_film(p):
+        film.main(cmd, p, argv[1:]); return
     shots = opt(argv, "--shots"); shots = [s.strip() for s in shots.split(",")] if shots else None
     fmts = opt(argv, "--formats"); fmts = [f.strip() for f in fmts.split(",")] if fmts else None
     fmt = opt(argv, "--format")

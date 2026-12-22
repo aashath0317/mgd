@@ -1185,7 +1185,9 @@ def placeholder(kind, px, name, font, bg, S=None, accent=None, labels=False):
     what = temp_kind(kind, S)
     if what == "mark":
         # a logo stand-in: a plain mark and two words. Never a made-up logo for a real brand: it says what it is
-        light = S.get("temp_ink") == "light" or any(x in (name + " " + (S.get("shows") or "")).lower() for x in ("white", "light version", "for dark"))
+        # light ink only when the logo is meant for a dark ground ("for a white ground" asks for the dark logo)
+        light = S.get("temp_ink") == "light" or (S.get("temp_ink") is None and bool(
+            re.search(r"_white|white (logo|version|letters|wordmark)|light version|for (a )?dark|on (a )?dark", (name + " " + (S.get("shows") or "")).lower())))
         col = W if light else ink; h = min(ph * 0.62, pw * 0.2); x0 = pw * 0.5 - h * 2.1
         R(x0 + h / 2, ph / 2, h, h, acc if not light else _mix(acc, W, 0.25), h * 0.26)
         E(x0 + h / 2, ph / 2, h * 0.46, h * 0.46, W if not light else ink)

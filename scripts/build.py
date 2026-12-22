@@ -1,6 +1,6 @@
 """build.py: from a motion spec to an After Effects project, a render, an asset request and a delivery.
 
-  build.py new "<name>"                  make Projects/<slug>/ with a brief, script, storyboard and starter spec
+  build.py new "<name>" --look=2d                  make Projects/<slug>/ with a brief, script, storyboard and starter spec
   build.py check <project>               compile the spec; print lengths, scene links, warnings, reading times
   build.py ideas <project>               how reference videos pictured lines like each script line: one sheet of frames per line
                                          -> ideas/ (look at them before writing the storyboard; ideas only, never copy a frame)
@@ -293,7 +293,12 @@ def main(argv):
         print(__doc__); return
     cmd = argv[0]; argv = argv[1:]
     if cmd == "new":
-        cmd_new(argv[0]); return
+        look = next((a.split("=", 1)[1].lower() for a in argv if a.startswith("--look=")), "")
+        if look == "3d":
+            raise SystemExit("A 3D video is made with the html-to-ae-video skill (GLB models, environment light): new.mjs <project> --look=3d. This builder makes flat 2D only.")
+        if look != "2d":
+            raise SystemExit('Ask the user first: "3D or 2D?" Then run: build.py new "<name>" --look=2d (3D: use the html-to-ae-video skill).')
+        cmd_new(next(a for a in argv if not a.startswith("--"))); return
     if cmd == "voices":
         import gen_audio
         gen_audio.cmd_voices(argv[0] if argv else None); return

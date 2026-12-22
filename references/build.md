@@ -5,7 +5,7 @@ generated from it, so they play the same motion. Checks compare what After Effec
 
 ```bash
 S="$HOME/.claude/skills/mgd/scripts"; PY="$(python "$S/setup.py" --python)"; B="$S/build.py"
-"$PY" "$B" new "Product name"          # Projects/<slug>/ with brief.md, script.md, storyboard.md, a starter spec
+"$PY" "$B" new "Product name" --look=2d   # after the user answered "3D or 2D?". Projects/<slug>/ with brief.md, script.md, storyboard.md, a starter spec
 "$PY" "$B" check <project>              # compile the spec: lengths, warnings, reading time per word
 "$PY" "$B" proto <project> [--video]    # proto/index.html (open it in a browser); --video also writes an mp4
 "$PY" "$B" ae <project> [--shots S02,S05]   # build the After Effects project, or rebuild only those shots

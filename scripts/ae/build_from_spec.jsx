@@ -32,6 +32,8 @@ function textLayer(comp, name, str, ps, size, col, align, tracking) {
   var l = comp.layers.addText(str.length ? str : " "); l.name = name;
   var tp = l.property("ADBE Text Properties").property("ADBE Text Document"), td = tp.value;
   td.font = ps; td.fontSize = size; td.applyFill = true; td.fillColor = col; td.applyStroke = false; td.tracking = tracking || 0;
+  // Japanese, Chinese, Korean: After Effects' metrics kerning pulls the characters together, the prototype sets them on their full width
+  if (/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(str)) { try { td.autoKernType = AutoKernType.NO_AUTO_KERN; } catch (eK) {} }
   td.justification = align == "center" ? ParagraphJustification.CENTER_JUSTIFY : (align == "right" ? ParagraphJustification.RIGHT_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY);
   tp.setValue(td);
   if (tp.value.font != ps) log("  warning: font " + ps + " not applied on " + name + " (After Effects used " + tp.value.font + ")");

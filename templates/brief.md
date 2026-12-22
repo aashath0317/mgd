@@ -6,6 +6,7 @@ Started {{DATE}}. Fill every line. Where something is not known yet, write "to d
 
 | | |
 |---|---|
+| 3D or 2D (the user's answer, asked before anything else) | |
 | Product (one sentence) | |
 | Style (SaaS UI / 2D character / 3D and isometric / mobile app promo / collage / kinetic typography and branding / logo promo or brand reveal) | |
 | Who it is for | |

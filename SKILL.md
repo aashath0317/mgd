@@ -18,6 +18,8 @@ The skill's name is `mgd` (until 2026-12-04 it was `motion-video-analyzer`). The
 Scripts measure; you read the result and write. A model cannot watch a video, so never describe timing, easing or
 sound from looking at frames alone: run the analyzer and quote its numbers, with frame numbers.
 
+**3D or 2D comes first.** Before any new video ask the user "3D or 2D?" (skip it only when they already said). For a film made in HTML first, in either look, use the `html-to-ae-video` skill: 3D becomes GLB models with an environment light in After Effects, 2D becomes vector shape layers, never PNG sequences. This skill's own builder makes flat 2D only.
+
 ## First, on any PC: what is here
 
 The skill is a folder, so it works on any PC and with any Claude account. What a PC can do depends on what is
@@ -87,7 +89,7 @@ Read `references/build.md` first: it has the order of work, the spec format and 
 
 ```bash
 B="$S/build.py"
-"$PY" "$B" new "Product name"      # Projects/<slug>/: brief.md, script.md, storyboard.md, starter motion_spec.json
+"$PY" "$B" new "Product name" --look=2d   # only after the user answered "3D or 2D?"; 3D goes to html-to-ae-video. Projects/<slug>/: brief.md, script.md, storyboard.md, starter motion_spec.json
 "$PY" "$B" check <project>          # compile the spec; lengths, scene links, empty frames, warnings
 "$PY" "$B" board <project>          # the storyboard as pictures (storyboard/storyboard.html + .jpg): the user approves this
 "$PY" "$B" life <project>           # alive or rigid: motion measured on the prototype against the library, scene by scene
@@ -217,7 +219,7 @@ B="$S/build.py"
   - Something new happens every 2 to 3 seconds inside a scene, and it is an element that does it; a scene longer
     than 5 s has a second moment.
   - Say in the storyboard, per scene, the framing (close / medium / wide) and what the camera does.
-- **Gates.** Brief, three story options (stop: the user picks), script, `ideas` (a picture idea per line from the references), voice clips and `words`, direction in numbers, spec timed from the words, `check`, `sync`, visual storyboard with its layout-variety line (stop: the user approves), build, review. When the
+- **Gates.** The question "3D or 2D?" (stop: the user answers; nothing is written, searched or built before that), brief, three story options (stop: the user picks), script, `ideas` (a picture idea per line from the references), voice clips and `words`, direction in numbers, spec timed from the words, `check`, `sync`, visual storyboard with its layout-variety line (stop: the user approves), build, review. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.
@@ -286,6 +288,25 @@ B="$S/build.py"
   `references/plan.md` 7a (full-frame object, type alone, split and mirrored split, row of cards, close-up, wide,
   object with no card), change size before content, and keep fixed elements small. A storyboard that fails this is
   not shown without saying so.
+- **Real first; a temporary graphic only for what cannot be had.** The user's rule (2026-12-20, after a spec
+  storyboard showed "YOUR LOGO" for a logo that is public): "if you can, then do it; when you can't, then use a
+  placeholder". So before leaving any slot on a temporary graphic, try to get the real thing yourself:
+  - a **logo** that is public (the brand's own site or press kit, Wikimedia Commons): say which file and from where,
+    ask once for the download, put it in its own new folder, check it is a plain drawing, draw an SVG to a
+    transparent PNG at 3 times the slot size, drop it in `assets/inbox/` under the slot's name and run
+    `build.py replace <project> --no-render` (works without After Effects), then `board` again;
+  - a **product screen** that is public: open it in the browser and rebuild it as layers;
+  - a **typeface** the video needs and this PC lacks: when it is free to use (an open licence such as the SIL Open
+    Font License, from the maker's own repository), download and install it without asking first; the user made
+    that a standing rule ("when font needed, download"). Take the **static** files (.ttf / .otf, one per weight; a
+    variable font is skipped by the build), put them in `<work folder>/.mva/fonts_download/<family>/`, check family,
+    style and glyphs with fontTools, copy them to `%LOCALAPPDATA%/Microsoft/Windows/Fonts` and add each under
+    `HKCU/Software/Microsoft/Windows NT/CurrentVersion/Fonts`, then tell the user which fonts and from where.
+    A typeface that has to be bought or licensed (Google Sans, a brand's own face) is not downloaded: name a free
+    stand-in and say so. Noto Sans JP static files: github.com/notofonts/noto-cjk, `Sans/SubsetOTF/JP/`.
+  Still never hand-draw an imitation of a real logo: use the real file or the temporary mark, nothing in between.
+  What stays temporary is what really cannot be had from here (photos of the client's people, a private logo,
+  a screen behind a sign-in), and the report to the user lists each one.
 - **Logos and photos are real files, and until they arrive the slot shows a temporary graphic, not a grey box.**
   The user rejected the storyboard with grey boxes that carry file names ("it's using placeholder, it's weird: use
   some graphics for temporary so users can add what they want"). A slot with no file draws finished-looking flat art

@@ -365,6 +365,7 @@ B="$S/build.py"
     word it belongs to with `"say": "<word>"`, or `"say": false` when it is not tied to the voice. What `--apply`
     cannot fix is design: a counter with no room to land, a part that has to exist before its word.
   - Give the user the table from `voice_sync.md` with the storyboard.
+- **No sound effects unless the user asks for them in this video**. Do not choose, make, generate or place any. Deliver voice and music; the user adds effects in After Effects. Say in the delivery message that there are none.
 - **Voice and sound effects come from ElevenLabs or from the user. Never from the bundled effect kit** (the user
   finds it poor; `--bundled` exists only for when they ask for it). Ask once, at the brief: generate with
   ElevenLabs, or will they send files?
@@ -402,7 +403,7 @@ Only when the user asks to be taught ("teach me", "next lesson", "start practice
 The user's goal is finished videos made by you, so do not suggest training on your own. It needs the reference
 video library on this PC (the lessons cut their clips from it): `setup.py` says whether it is there.
 
-Read `references/training.md` first. The course is `D:/Motion Graphic Training/Training/index.html` (23 lessons in
+Read `references/training.md` first. The course is `<work folder>/Training/index.html` (23 lessons in
 5 levels, from one eased move to linked scenes); each lesson is also `Training/lessons/<id> .../lesson.md`.
 
 ```bash

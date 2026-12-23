@@ -1,6 +1,6 @@
 # How each number is measured, and how far to trust it
 
-The latest accuracy figures are in `D:/Motion Graphic Training/Knowledge/_calibration/report.md` (made by
+The latest accuracy figures are in `<work folder>/Knowledge/_calibration/report.md` (made by
 `calibrate.py`). That clip is clean synthetic graphics, so its figures are the best case. Real videos add motion
 blur, gradients, overlapping elements and a moving camera; the per-move `confidence` and `notes` say when those bite.
 

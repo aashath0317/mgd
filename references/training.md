@@ -1,7 +1,7 @@
 # Training mode: lessons, practice rebuilds, quizzes
 
 Training mode teaches the techniques that were measured in the library. Everything lives in
-`D:/Motion Graphic Training/Training/`. The entry point is `scripts/train.py`.
+`<work folder>/Training/`. The entry point is `scripts/train.py`.
 
 ```
 Training/

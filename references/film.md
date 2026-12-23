@@ -32,6 +32,9 @@ the efficient way"). They get the video and the After Effects project together. 
 4. **Voice** (when the video has one): a test line in two voices, the user picks, then all lines. Say the number of characters first. Then
    `words`. Put the start time of each line in `brief.json` (`"voice": {"L1": 0.45, "L2": 3.1}`); the starter's `score.mjs` mixes the clips in
    and lowers the music under them. `sync` prints when every word is heard: parts of the picture arrive on those times.
+   **No sound effects unless the user asks for them in this video**. Do not choose, make, generate or place any. Deliver voice and music; the user adds effects in After Effects. Say in the delivery message that there are none.
+   (`"sfx": true` in `brief.json` switches the starter's effects on.)
+   **When effects are asked for:** `build.py sfx` makes them. Prefer 10 to 20 clear effects to 80 faint ones, and measure that each is heard over voice and music.
 5. **Film.** Read the film skill's `SKILL.md` and `references/html-film.md`, then replace the starter's scenes in `motion.js`, the models (3D)
    and the music. Look at sheets of moments, always including the frames around each change. Then make the whole film. Fix every LOOK in
    `verify/film_check.md`, or say why it is right.

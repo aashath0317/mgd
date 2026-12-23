@@ -55,6 +55,9 @@ def browser():
     pw = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or Path(os.environ.get("LOCALAPPDATA", "")) / "ms-playwright")
     if pw.is_dir() and any(pw.glob("chromium-*")):
         return "Playwright's own Chromium"
+    for name in ("Google Chrome", "Microsoft Edge"):
+        if Path(f"/Applications/{name}.app").exists():
+            return name
     for c in cands:
         if c.exists():
             return c.parent.parent.parent.name + " " + c.parent.parent.name          # "Microsoft Edge"
@@ -86,7 +89,7 @@ def check(cfg, quiet=False):
              ("Python for the scripts", str(py) if py else "NO: run `setup.py --install`"),
              ("Python packages", "all there" if py and not miss else "missing: " + ", ".join(miss) + "  -> `setup.py --install`"),
              ("Music beat detection (optional)", ok(MODS["librosa"] in got) + ("" if MODS["librosa"] in got else ": a music track then starts at its own beginning; `setup.py --install --music` adds it")),
-             ("ffmpeg and ffprobe", shutil.which("ffmpeg") if ff else "NO: the person at the PC installs ffmpeg and puts it on the PATH (for example `winget install Gyan.FFmpeg`)"),
+             ("ffmpeg and ffprobe", shutil.which("ffmpeg") if ff else "NO: the person at the PC installs ffmpeg and puts it on the PATH (for example `winget install Gyan.FFmpeg`, on a Mac `brew install ffmpeg`)"),
              ("Browser for the prototype", br or "NO: install Microsoft Edge or Google Chrome"),
              ("After Effects", str(ae) if ae else "NOT FOUND: videos are then drawn by the browser prototype (no .aep). If it is installed: `setup.py --ae \"<folder>\"`"),
              ("Typeface Inter (starter spec)", "installed" if inter else "not installed: the starter spec uses Segoe UI" + ("" if segoe else " (also missing)") + ". Ask for the brand typeface."),
@@ -140,8 +143,8 @@ def main(argv):
         Path(root).mkdir(parents=True, exist_ok=True)
         print("saved:", C.save_local({"root": str(Path(root).resolve()).replace("\\", "/")}))
     if ae:
-        if not (Path(ae) / "AfterFX.exe").exists():
-            raise SystemExit(f"no AfterFX.exe in {ae}")
+        if not ((Path(ae) / "AfterFX.exe").exists() or (Path(ae) / "aerender").exists()):
+            raise SystemExit(f"no After Effects in {ae}")
         print("saved:", C.save_local({"after_effects": str(Path(ae).resolve()).replace("\\", "/")}))
     cfg = C.load()
     if "--python" in argv:

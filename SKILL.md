@@ -22,10 +22,16 @@ sound from looking at frames alone: run the analyzer and quote its numbers, with
 **2D: load the skill `easy-saas-film` and follow it from start to finish. 3D: carry on here.** (The user's rule, 2026-12-23.) 2D projects that were
 started with mgd stay in mgd; without `easy-saas-film` on the PC, mgd makes the 2D film itself (`--look=2d`).
 
+## In ChatGPT or Codex
+
+This skill also runs in the ChatGPT desktop app and Codex. The commands below use `$HOME/.claude/skills`; `install.cmd` puts the skills there and in
+`$HOME/.agents/skills`, so they work unchanged. If only one of the folders exists, use that one. "Load the skill X" means: read `X/SKILL.md` next to this
+folder and follow it. After Effects, the browser and ffmpeg run outside the sandbox: ask the user to approve those commands.
+
 ## First, on any PC: what is here
 
 The skill is a folder, so it works on any PC and with any Claude account. What a PC can do depends on what is
-installed on it. Find out before anything else, with any Python 3.10 or newer (`python`, or `py -3` on Windows):
+installed on it. Find out before anything else, with any Python 3.10 or newer (`python`, or `py -3` on Windows, `python3` on a Mac):
 
 ```bash
 S="$HOME/.claude/skills/mgd/scripts"

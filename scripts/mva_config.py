@@ -5,7 +5,7 @@
 
 Without a config.local.json the work folder is "<home>/Motion Videos" and After Effects is looked for in Program Files.
 """
-import json, os
+import json, os, sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -46,7 +46,10 @@ def save_local(values):
 
 
 def find_ae():
-    """The newest installed After Effects ('.../Support Files'), or None."""
+    """The newest installed After Effects ('.../Support Files'; on a Mac its folder in /Applications), or None."""
+    if sys.platform == "darwin":
+        mac = sorted(d for d in Path("/Applications").glob("Adobe After Effects *") if (d / "aerender").exists())
+        return mac[-1] if mac else None
     found = []
     for base in {os.environ.get("ProgramFiles"), os.environ.get("ProgramW6432"), "C:/Program Files"}:
         if base and (Path(base) / "Adobe").is_dir():
@@ -58,7 +61,7 @@ def ae_dir(cfg=None):
     """The After Effects folder to use: the configured one when it exists, else the newest installed, else None."""
     cfg = cfg if cfg is not None else load()
     d = cfg.get("after_effects")
-    if d and (Path(d) / "AfterFX.exe").exists():
+    if d and ((Path(d) / "AfterFX.exe").exists() or (Path(d) / "aerender").exists()):
         return Path(d)
     return find_ae()
 

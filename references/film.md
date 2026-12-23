@@ -35,7 +35,10 @@ the efficient way"). They get the video and the After Effects project together. 
    **No sound effects unless the user asks for them in this video**. Do not choose, make, generate or place any. Deliver voice and music; the user adds effects in After Effects. Say in the delivery message that there are none.
    (`"sfx": true` in `brief.json` switches the starter's effects on.)
    **When effects are asked for:** `build.py sfx` makes them. Prefer 10 to 20 clear effects to 80 faint ones, and measure that each is heard over voice and music.
-5. **Film.** Read the film skill's `SKILL.md` and `references/html-film.md`, then replace the starter's scenes in `motion.js`, the models (3D)
+5. **Film.** Start from the 3D film the user picked: copy `motion.js`, `models.mjs`, `score.mjs`, `light.json`, `outlines.json`, `font.woff2` and `ae/scenes.jsx` from the film
+   skill's `examples/one-cell/` over the starter and take over the values you need from its `brief.json`. In it everything is a **rig** (a control with models and card faces), and `film.values` hands the same numbers to
+   After Effects, so `ae/scenes.jsx` above `BUILD` works for every film without a change. Keep that machinery; replace story, rigs, models, grounds, words, colours and logo. Never hand over its story with new names.
+   Then read the film skill's `SKILL.md` and `references/html-film.md`, and replace the scenes in `motion.js`, the models (3D)
    and the music. Look at sheets of moments, always including the frames around each change. Then make the whole film. Fix every LOOK in
    `verify/film_check.md`, or say why it is right.
 6. **Be strict now.** Nobody else sees the film before After Effects, and a fault found later costs a second build. Every value within its limit,
@@ -51,7 +54,7 @@ the efficient way"). They get the video and the After Effects project together. 
 ## Models: the built-in shapes are the default, Blender is optional
 
 The user compared two films of the same brief (Google Sheets, 2026-12-23) and picked the one made only with `models.mjs`
-(`Projects/google-sheets-old-skill`): one cell carries the whole story and 10.4 % of the picture moves, against 5.8 % in the film with richer
+(in the film skill as `examples/one-cell`, with an invented brand): one cell carries the whole story and 10.4 % of the picture moves, against 5.8 % in the film with richer
 Blender objects. So spend the effort on the idea and the movement first, and build the objects in `models.mjs`.
 Use Blender only when the user asks for it, gives a model file, or agrees to it for an object the built-in shapes cannot make (a character, a
 real product): a script in `<project>/blender/`, see the film skill's `references/blender.md`.

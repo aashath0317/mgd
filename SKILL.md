@@ -1,6 +1,6 @@
 ---
 name: mgd
-description: MGD, the motion graphic designer. Makes finished SaaS, product and promo motion-graphics videos in 3D or flat 2D from a short brief. It asks which look first, writes the script, makes voice, music and effects, builds an HTML film and rebuilds it in After Effects in one go (3D with GLB models and environment light, 2D with vector layers) and checks every frame. Use when the user wants a new video, promo, explainer, animation or ad, or wants one changed, needs a storyboard, voice, sound or delivery in other formats, or says "use mgd". Also use to analyse or break down a reference video frame by frame and sound by sound (cuts, moves with After Effects ease values, stagger, camera, text, colour, beats, effects, voiceover), to answer how a move, transition or pacing was done, to add videos to the library, update the playbook or stats, or search techniques. Lessons, practice checks and quizzes only when the user asks to be taught.
+description: MGD, the motion graphic designer. Makes finished SaaS, product and promo motion-graphics videos in 3D or flat 2D from a short brief. It asks which look first (2D is then made by easy-saas-film, 3D here), writes the script, makes voice, music and effects, builds an HTML film and rebuilds it in After Effects in one go (3D with GLB models and environment light, 2D with vector layers) and checks every frame. Use when the user wants a new video, promo, explainer, animation or ad, or wants one changed, needs a storyboard, voice, sound or delivery in other formats, or says "use mgd". Also use to analyse or break down a reference video frame by frame and sound by sound (cuts, moves with After Effects ease values, stagger, camera, text, colour, beats, effects, voiceover), to answer how a move, transition or pacing was done, to add videos to the library, update the playbook or stats, or search techniques. Lessons, practice checks and quizzes only when the user asks to be taught.
 ---
 
 # MGD: Motion Graphic Designer
@@ -19,6 +19,8 @@ Scripts measure; you read the result and write. A model cannot watch a video, so
 sound from looking at frames alone: run the analyzer and quote its numbers, with frame numbers.
 
 **3D or 2D comes first.** Before any new video ask the user "3D or 2D?" (skip it only when they already said) and wait for the answer.
+**2D: load the skill `easy-saas-film` and follow it from start to finish. 3D: carry on here.** (The user's rule, 2026-12-23.) 2D projects that were
+started with mgd stay in mgd; without `easy-saas-film` on the PC, mgd makes the 2D film itself (`--look=2d`).
 
 ## First, on any PC: what is here
 

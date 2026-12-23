@@ -23,7 +23,7 @@ the efficient way"). They get the video and the After Effects project together. 
 
 ## Order of work
 
-1. **Ask "3D or 2D?"** and wait. In the same message ask for what is missing: the subject, 16:9 or 9:16. Nothing is written or built before
+1. **Ask "3D or 2D?"** and wait. On 2D load the skill `easy-saas-film` and leave this file: the steps below are for 3D. In the same message ask for what is missing: the subject, 16:9 or 9:16. Nothing is written or built before
    the answer.
 2. **Real material.** Get the public logo, look at the real product screens, install free fonts (SKILL.md, "Real first").
 3. **Script** in `script.md`, one row per scene: the job of the scene, what the hero object is, how it becomes the next thing, the voice line.
@@ -44,6 +44,14 @@ the efficient way"). They get the video and the After Effects project together. 
 9. **Changes** are made in the After Effects project with `change`: a small script that does only what was asked. It never rebuilds, so the user's own
    edits stay; it keeps a copy in `ae/backups/`. When the user has the project open, ask them to save and close it first. Then `render` again.
    Only a different story or look goes back to the film; say first that this means a new build.
+
+## Models: the built-in shapes are the default, Blender is optional
+
+The user compared two films of the same brief (Google Sheets, 2026-12-23) and picked the one made only with `models.mjs`
+(`Projects/google-sheets-old-skill`): one cell carries the whole story and 10.4 % of the picture moves, against 5.8 % in the film with richer
+Blender objects. So spend the effort on the idea and the movement first, and build the objects in `models.mjs`.
+Use Blender only when the user asks for it, gives a model file, or agrees to it for an object the built-in shapes cannot make (a character, a
+real product): a script in `<project>/blender/`, see the film skill's `references/blender.md`.
 
 ## What made the approved film good
 

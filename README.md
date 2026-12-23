@@ -1,5 +1,7 @@
 # mgd: motion graphic designer
 
+> **Easiest way to install:** [video-skills](https://github.com/aashath0317/video-skills) has this skill together with the 2D and 3D skills it needs, and an installer you double-click.
+
 A skill for Claude Code. You give a script or an idea; Claude writes the storyboard, waits for your approval, then
 builds the video in Adobe After Effects, adds voice and sound effects, and delivers the files.
 

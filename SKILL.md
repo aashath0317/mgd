@@ -295,7 +295,7 @@ B="$S/build.py"
   beside the number"). Take the idea, never the drawing: characters, style and brand in a frame belong to that video.
   A line with no usable idea gets one from you; do not fall back to "title + card". `pictures.py find "<line>"`
   searches one line, `pictures.py show "<a picture in words>"` searches by what is in the frame, `--look 2dc,3dp`
-  keeps one look. The lookup lives in `Knowledge/pictures/` on this PC (it is not packed with the skill); without it,
+  keeps one look. The lookup lives in `Knowledge/pictures/` on this PC (it is not packed with the skill; `ideas` then says so and skips); without it,
   say so and plan the pictures yourself.
 - **No two neighbouring scenes share a layout.** The third finished storyboard (a 21-scene property reel) was rejected with "every scene
   looks the same layout" (title top left, card left, presenter right, caption pill, 21 times) although every other

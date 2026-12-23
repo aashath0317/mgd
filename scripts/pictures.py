@@ -92,6 +92,16 @@ def build():
 _C = {}
 
 
+def missing():
+    """Why the lookup cannot run on this PC, or None. The library is not part of the skill: it is copied to Knowledge/pictures."""
+    need = [f for f in ("index.json", "text_emb.npy", "img_emb.npy", "frames") if not (P / f).exists()]
+    if need:
+        return f"the picture library is not on this PC ({P} has no {', '.join(need)})"
+    import importlib.util
+    if importlib.util.find_spec("sentence_transformers") is None:
+        return f"the search tool is missing: \"{sys.executable}\" -m pip install sentence-transformers (large: ask the user first)"
+
+
 def _load():
     if not _C:
         _C["rows"] = json.loads((P / "index.json").read_text(encoding="utf-8")); _C["T"] = np.load(P / "text_emb.npy"); _C["I"] = np.load(P / "img_emb.npy")
@@ -166,6 +176,9 @@ def sheet(hits, title, out, cols=4):
 
 def script(proj):
     """One sheet per voice or script line of a project -> <project>/ideas/L01.jpg ... and ideas.md."""
+    why = missing()
+    if why:
+        log(f"ideas: skipped, {why}. Plan the picture for each line yourself and tell the user once."); return
     d = Path(proj) if Path(proj).exists() else ROOT / "Projects" / proj
     lines = []
     if (d / "script.md").exists():                                   # the script table: | L1 | ... | text |
@@ -203,6 +216,8 @@ if __name__ == "__main__":
     elif a[0] == "script":
         script(a[1])
     else:
+        if missing():
+            raise SystemExit(f"pictures: {missing()}")
         looks = set(opt("--look").split(",")) if opt("--look") else None; n = int(opt("-n", 12))
         hits = (find if a[0] == "find" else show)(a[1], n, looks)
         for s, r in hits:

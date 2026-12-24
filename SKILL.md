@@ -1,6 +1,6 @@
 ---
 name: mgd
-description: MGD, the motion graphic designer. Makes finished SaaS, product and promo motion-graphics videos in 3D or flat 2D from a short brief. It asks which look first (2D is then made by easy-saas-film, 3D here), writes the script, makes voice, music and effects, builds an HTML film and rebuilds it in After Effects in one go (3D with GLB models and environment light, 2D with vector layers) and checks every frame. Use when the user wants a new video, promo, explainer, animation or ad, or wants one changed, needs a storyboard, voice, sound or delivery in other formats, or says "use mgd". Also use to analyse or break down a reference video frame by frame and sound by sound (cuts, moves with After Effects ease values, stagger, camera, text, colour, beats, effects, voiceover), to answer how a move, transition or pacing was done, to add videos to the library, update the playbook or stats, or search techniques. Lessons, practice checks and quizzes only when the user asks to be taught.
+description: MGD, the motion graphic designer. Makes finished SaaS, product and promo motion-graphics videos in 3D, flat 2D or Combined (2D story with 3D objects where needed) from a short brief. It asks which look first (2D and Combined are then made by easy-saas-film, 3D here), writes the script, makes voice, music and effects, builds an HTML film and rebuilds it in After Effects in one go (3D with GLB models and environment light, 2D with vector layers) and checks every frame. Use when the user wants a new video, promo, explainer, animation or ad, or wants one changed, needs a storyboard, voice, sound or delivery in other formats, or says "use mgd". Also use to analyse or break down a reference video (cuts, moves with After Effects ease values, camera, text, colour, beats, voiceover), to answer how a move, transition or pacing was done, to add videos to the library, update the playbook or stats, or search techniques. Lessons, practice checks and quizzes only when the user asks to be taught.
 ---
 
 # MGD: Motion Graphic Designer
@@ -18,8 +18,9 @@ The skill's name is `mgd` (until 2026-12-04 it was `motion-video-analyzer`). The
 Scripts measure; you read the result and write. A model cannot watch a video, so never describe timing, easing or
 sound from looking at frames alone: run the analyzer and quote its numbers, with frame numbers.
 
-**3D or 2D comes first.** Before any new video ask the user "3D or 2D?" (skip it only when they already said) and wait for the answer.
-**2D: load the skill `easy-saas-film` and follow it from start to finish. 3D: carry on here.** (The user's rule, 2026-12-23.) 2D projects that were
+**The look comes first.** Before any new video ask the user "2D, 3D or Combined?" (skip it only when they already said) and wait for the answer. Say what they are in one line each:
+2D = flat drawings; 3D = solid objects; Combined = the 2D story, with a real 3D object only in the few scenes that need it.
+**2D or Combined: load the skill `easy-saas-film` and follow it from start to finish (Combined: with its `references/combined.md`). 3D: carry on here.** (The user's rules, 2026-12-23 and 24.) 2D projects that were
 started with mgd stay in mgd; without `easy-saas-film` on the PC, mgd makes the 2D film itself (`--look=2d`).
 
 ## In ChatGPT or Codex
@@ -96,7 +97,7 @@ out of the numbers. The contrast set is only used for the strong-against-weak ta
 **Read `references/film.md` and follow it. It is the way the user approved, and the default for every new video:**
 
 ```
-"3D or 2D?" -> script -> voice and word times -> HTML film -> check -> After Effects -> check -> deliver video and project together
+"2D, 3D or Combined?" -> script -> voice and word times -> HTML film -> check -> After Effects -> check -> deliver video and project together
 changes afterwards: inside the After Effects project (`build.py change`)
 ```
 
@@ -242,7 +243,7 @@ B="$S/build.py"
   - Something new happens every 2 to 3 seconds inside a scene, and it is an element that does it; a scene longer
     than 5 s has a second moment.
   - Say in the storyboard, per scene, the framing (close / medium / wide) and what the camera does.
-- **Gates.** The question "3D or 2D?" (stop: the user answers; nothing is written, searched or built before that), brief, three story options (stop: the user picks), script, `ideas` (a picture idea per line from the references), voice clips and `words`, direction in numbers, spec timed from the words, `check`, `sync`, visual storyboard with its layout-variety line (stop: the user approves), build, review. When the
+- **Gates.** The question "2D, 3D or Combined?" (stop: the user answers; nothing is written, searched or built before that), brief, three story options (stop: the user picks), script, `ideas` (a picture idea per line from the references), voice clips and `words`, direction in numbers, spec timed from the words, `check`, `sync`, visual storyboard with its layout-variety line (stop: the user approves), build, review. When the
   user hands over a finished script, keep its words: put it into `script.md`, fill the brief from it (ask only for
   what is missing: product name, length, format, brand colours, typeface), and go to the storyboard.
 - **One source.** `motion_spec.json` drives the prototype and After Effects alike. Change the spec, never one side only.

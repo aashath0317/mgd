@@ -5,7 +5,7 @@ need it to work"). It is the default for every new video. `mgd` is the front doo
 `html-to-ae-video` next to it builds the film and the After Effects project. The user only has to say what the video is about.
 
 **No stop in the middle** (the user, 2026-12-22: "No, you need to build everything after effects with video. Then we can change via after effects, which is
-the efficient way"). They get the video and the After Effects project together. Only two things are asked before that: "3D or 2D?" and the voice.
+the efficient way"). They get the video and the After Effects project together. Only two things are asked before that: "2D, 3D or Combined?" and the voice.
 
 ```bash
 "$PY" "$B" new "Name" --look=3d            # or --look=2d; --format=9:16 | 1:1 | 4:5
@@ -23,7 +23,7 @@ the efficient way"). They get the video and the After Effects project together. 
 
 ## Order of work
 
-1. **Ask "3D or 2D?"** and wait. On 2D load the skill `easy-saas-film` and leave this file: the steps below are for 3D. In the same message ask for what is missing: the subject, 16:9 or 9:16. Nothing is written or built before
+1. **Ask "2D, 3D or Combined?"** and wait. On 2D or Combined load the skill `easy-saas-film` and leave this file: the steps below are for 3D. In the same message ask for what is missing: the subject, 16:9 or 9:16. Nothing is written or built before
    the answer.
 2. **Real material.** Get the public logo, look at the real product screens, install free fonts (SKILL.md, "Real first").
 3. **Script** in `script.md`, one row per scene: the job of the scene, what the hero object is, how it becomes the next thing, the voice line.

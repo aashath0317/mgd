@@ -296,7 +296,7 @@ def main(argv):
     if cmd == "new":
         look = next((a.split("=", 1)[1].lower() for a in argv if a.startswith("--look=")), "")
         if look not in ("3d", "2d"):
-            raise SystemExit('Ask the user first: "3D or 2D?" Then run: build.py new "<name>" --look=3d (or --look=2d)')
+            raise SystemExit('Ask the user first: "2D, 3D or Combined?" 3D: build.py new "<name>" --look=3d. 2D and Combined: load the skill easy-saas-film (starter/new.mjs, for Combined with --style=combined).')
         import film
         name = next(a for a in argv if not a.startswith("--")); fmt = next((a.split("=", 1)[1] for a in argv if a.startswith("--format=")), "16:9")
         if "--storyboard" in argv or not film.ENGINE:              # the older builder: storyboard and spec, flat 2D only

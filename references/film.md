@@ -45,6 +45,7 @@ the efficient way"). They get the video and the After Effects project together. 
    every change of the hero looked at, words against `voice_times.md`. Then go straight on.
 7. **After Effects.** Read `references/after-effects.md` and `glb-and-light.md` (3D) or `flat-2d.md` (2D) of the film
    skill. Write `ae/scenes.jsx`, run `ae`, then `render --sample=40` and look at `build/compare.jpg`, then `render` and look at `build/weak.jpg`.
+   Before the full `render` open the live progress page for the user ("Long renders: live progress" in the `SKILL.md` of `html-to-ae-video`).
 8. **Deliver** the MP4 and the `.aep` with a table of what to edit where, what was measured, and what was not (nobody watched it play or heard
    it). The `.aep` belongs to the user from then on.
 9. **Changes** are made in the After Effects project with `change`: a small script that does only what was asked. It never rebuilds, so the user's own

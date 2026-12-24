@@ -10,7 +10,7 @@ the efficient way"). They get the video and the After Effects project together. 
 ```bash
 "$PY" "$B" new "Name" --look=3d            # or --look=2d; --format=9:16 | 1:1 | 4:5
 "$PY" "$B" ideas <project>                 # picture ideas per script line, from the reference videos
-"$PY" "$B" voice <project> --voice <id>    # one clip per script line; first one line in two voices (--lines L1 --take a)
+"$PY" "$B" voice <project> --voice <id>    # only with a key; normally the connected ElevenLabs account and take.mjs (step 4)
 "$PY" "$B" words <project>                 # when every word is spoken
 "$PY" "$B" sync <project>                  # every word on the film's clock; overlaps
 "$PY" "$B" film <project> --sheet=0.5,1,2  # look at moments; without --sheet: the whole film.mp4 and its check
@@ -29,8 +29,8 @@ the efficient way"). They get the video and the After Effects project together. 
 3. **Script** in `script.md`, one row per scene: the job of the scene, what the hero object is, how it becomes the next thing, the voice line.
    Take the structure and word budget for the style from `scripts.md`; run `ideas` and look at the sheets. Read `flow.md` and `scenes.md` for
    what goes wrong. Show the scenes as a short table and carry on.
-4. **Voice** (when the video has one): a test line in two voices, the user picks, then all lines. Say the number of characters first. Then
-   `words`. Put the start time of each line in `brief.json` (`"voice": {"L1": 0.45, "L2": 3.1}`); the starter's `score.mjs` mixes the clips in
+4. **Voice** (when the video has one): through the user's connected ElevenLabs account, not with a key (SKILL.md, "Voice and sound effects"): price first, a yes, one take, then `take.mjs --mgd`.
+   It also writes the word times, so `words` is only for clips made another way. Put the start time of each line in `brief.json` (`"voice": {"L1": 0.45, "L2": 3.1}`); the starter's `score.mjs` mixes the clips in
    and lowers the music under them. `sync` prints when every word is heard: parts of the picture arrive on those times.
    **No sound effects unless the user asks for them in this video**. Do not choose, make, generate or place any. Deliver voice and music; the user adds effects in After Effects. Say in the delivery message that there are none.
    (`"sfx": true` in `brief.json` switches the starter's effects on.)

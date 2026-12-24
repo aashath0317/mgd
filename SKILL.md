@@ -375,7 +375,11 @@ B="$S/build.py"
 - **Voice and sound effects come from ElevenLabs or from the user. Never from the bundled effect kit** (the user
   finds it poor; `--bundled` exists only for when they ask for it). Ask once, at the brief: generate with
   ElevenLabs, or will they send files?
-  - ElevenLabs needs the environment variable `ELEVENLABS_API_KEY`, set by the user themselves (`setup.py` says
+  - **Use the user's connected ElevenLabs account first** (the user, 2026-12-24): its tools `creative_list_voices`, `creative_generate_speech`, `creative_generate_in_flow`
+    (music, effects) and `creative_get_flow_run_status`, loaded with ToolSearch when needed. No key. The steps are in `easy-saas-film/references/sound.md`; for a film project:
+    `node ../easy-saas-film/kit/take.mjs --mgd <project> --text` prints the text for one take, and `take.mjs --mgd <project> --audio @url.txt --words words.json` writes
+    `audio/vo/L1.mp3 ...` and `audio/vo/words.json` (so `build.py words` is not needed). Price with `estimate_only`, a yes, one take.
+  - Only without a connection: the scripts below with the environment variable `ELEVENLABS_API_KEY`, set by the user themselves (`setup.py` says
     whether it is there). Never ask for the key in chat, never print it. Every call uses the user's credits: say
     what will be generated (how many lines, how many effects) before running, and do not regenerate without a reason.
   - Voice: `build.py voices`, then one script line in two voices (`voice <project> --voice <id> --lines L1 --take a`)

@@ -94,8 +94,8 @@ def check(cfg, quiet=False):
              ("After Effects", str(ae) if ae else "NOT FOUND: videos are then drawn by the browser prototype (no .aep). If it is installed: `setup.py --ae \"<folder>\"`"),
              ("Typeface Inter (starter spec)", "installed" if inter else "not installed: the starter spec uses Segoe UI" + ("" if segoe else " (also missing)") + ". Ask for the brand typeface."),
              ("Knowledge base", (f"this PC's own library, {n_vid} videos: {kb.parent}" if own else f"the snapshot packed with the skill, {n_vid} videos: {kb.parent}") if (own or packed) else "NO: knowledge/ is missing from the skill folder"),
-             ("Voice and sound effects", "ElevenLabs key is set (ELEVENLABS_API_KEY): `build.py voice` and `build.py sfx` can generate them" if os.environ.get("ELEVENLABS_API_KEY")
-              else "no ElevenLabs key (ELEVENLABS_API_KEY): the user sets it, or gives the voice and effect files"),
+             ("Voice and sound effects", "through the ElevenLabs account connected in the app (first choice, no key; this check cannot see it). A key is also set" if os.environ.get("ELEVENLABS_API_KEY")
+              else "through the ElevenLabs account connected in the app (no key needed; this check cannot see it), or files from the user"),
              ("Reference video library", ", ".join(lib) if lib else "not on this PC: analysing new videos and training lessons are not available here")]
     base = bool(py and not miss and ff and br and (own or packed))
     can = [("Brief, script, storyboard (no tools needed)", True),
@@ -103,7 +103,7 @@ def check(cfg, quiet=False):
            ("Video drawn by the browser prototype (`build.py render`)", base and not ae),
            ("After Effects project, render and verify", base and bool(ae)),
            ("Sound mix and delivery files", base),
-           ("Generating voice and effects with ElevenLabs", base and bool(os.environ.get("ELEVENLABS_API_KEY"))),
+           ("Generating voice with a key (not needed with a connected account)", base and bool(os.environ.get("ELEVENLABS_API_KEY"))),
            ("Analysing new reference videos", bool(lib) and (importlib.util.find_spec("torch") is not None or (py is not None and "torch" in has(py, ["torch"])))),
            ("Training lessons", bool(lib))]
     if not quiet:

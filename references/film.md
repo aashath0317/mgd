@@ -23,7 +23,7 @@ the efficient way"). They get the video and the After Effects project together. 
 
 ## Order of work
 
-1. **Ask "2D, 3D or Combined?"** and wait. On 2D or Combined load the skill `easy-saas-film` and leave this file: the steps below are for 3D. In the same message ask for what is missing: the subject, 16:9 or 9:16. Nothing is written or built before
+1. **Ask "2D, 3D or Combined?"** and wait. On 2D or Combined load the skill `easy-saas-film` and leave this file: the steps below are for 3D with the built-in objects. For 3D and Combined ask "Blender or built-in 3D?" with it; 3D with Blender: skill `easy-saas-film`, `references/blender-look.md`. In the same message ask for what is missing: the subject, 16:9 or 9:16. Nothing is written or built before
    the answer.
 2. **Real material.** Get the public logo, look at the real product screens, install free fonts (SKILL.md, "Real first").
 3. **Script** in `script.md`, one row per scene: the job of the scene, what the hero object is, how it becomes the next thing, the voice line.
@@ -56,7 +56,7 @@ the efficient way"). They get the video and the After Effects project together. 
 The user compared two films of the same brief (Google Sheets, 2026-12-23) and picked the one made only with `models.mjs`
 (in the film skill as `examples/one-cell`, with an invented brand): one cell carries the whole story and 10.4 % of the picture moves, against 5.8 % in the film with richer
 Blender objects. So spend the effort on the idea and the movement first, and build the objects in `models.mjs`.
-Use Blender only when the user asks for it, gives a model file, or agrees to it for an object the built-in shapes cannot make (a character, a
+This comparison was about idea and movement; for light and materials the user prefers Blender (2026-12-24) and chooses per video. In a built-in film use Blender models only when the user asks for it, gives a model file, or agrees to it for an object the built-in shapes cannot make (a character, a
 real product): a script in `<project>/blender/`, see the film skill's `references/blender.md`.
 
 ## What made the approved film good

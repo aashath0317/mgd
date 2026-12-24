@@ -20,7 +20,9 @@ sound from looking at frames alone: run the analyzer and quote its numbers, with
 
 **The look comes first.** Before any new video ask the user "2D, 3D or Combined?" (skip it only when they already said) and wait for the answer. Say what they are in one line each:
 2D = flat drawings; 3D = solid objects; Combined = the 2D story, with a real 3D object only in the few scenes that need it.
-**2D or Combined: load the skill `easy-saas-film` and follow it from start to finish (Combined: with its `references/combined.md`). 3D: carry on here.** (The user's rules, 2026-12-23 and 24.) 2D projects that were
+For 3D and Combined ask in the same question **"Blender or built-in 3D?"**: built-in = soft matte objects, live and turnable in After Effects; Blender = real glass, metal, marble or a dark cyber look, slower, each object a finished clip.
+Both are optional and the user picks (2026-12-24); skip it when they said it. No Blender on this PC: say so and use built-in.
+**2D or Combined: load the skill `easy-saas-film` and follow it from start to finish (Combined: with its `references/combined.md`). 3D built-in: carry on here. 3D with Blender: load `easy-saas-film` and follow its `references/blender-look.md` (`--style=blender`).** (The user's rules, 2026-12-23 and 24.) 2D projects that were
 started with mgd stay in mgd; without `easy-saas-film` on the PC, mgd makes the 2D film itself (`--look=2d`).
 
 ## In ChatGPT or Codex

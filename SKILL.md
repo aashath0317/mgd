@@ -20,6 +20,8 @@ sound from looking at frames alone: run the analyzer and quote its numbers, with
 
 **Is it about the logo itself?** Logo promo, logo animation, logo reveal, intro, outro, sting, ident: **load the skill `logo-promo` and follow it** (the user, 2026-12-25: a logo promo made here came out "saas like"). It is not a short product film. Nothing below applies to it.
 
+**A company, event or anniversary film in 3D?** "3D brand film", "corporate video", "event opener", "broadcast design", a camera that flies through a world: **load the skill `3d-brand-film` and follow it** (Blender). Also offer it in one line when the user picks 3D with Blender and the product is not a screen: logistics, energy, industry, building, finance, telecom.
+
 **The look comes first.** Before any new video ask the user "2D, 3D or Combined?" (skip it only when they already said) and wait for the answer. Say what they are in one line each:
 2D = flat drawings; 3D = solid objects; Combined = the 2D story, with a real 3D object only in the few scenes that need it.
 For 3D and Combined ask in the same question **"Blender or built-in 3D?"**: built-in = soft matte objects, live and turnable in After Effects; Blender = real glass, metal, marble or a dark cyber look, slower, each object a finished clip.

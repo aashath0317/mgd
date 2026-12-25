@@ -198,7 +198,7 @@ grid; two scenes are compared from 0 (nothing in the same place) to 1 (everythin
 |---|---|---|
 | Reference videos (736, 7,304 pairs) | 0.21; three in four under 0.40 | 10 in 100 |
 | the property reel, rejected | 0.48 | 5 of 20 |
-| bybit-card, fydblock | 0.18 | 0 and 1 of 13 |
+| card-film, fydblock | 0.18 | 0 and 1 of 13 |
 
 `board` prints the line, writes it at the top of the storyboard page (red when it fails) and saves
 `storyboard/layout_variety.json`. It fails when a scene is more alike to the next than 0.40 (median), when a quarter

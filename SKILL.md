@@ -1,6 +1,6 @@
 ---
 name: mgd
-description: MGD, the motion graphic designer. Makes finished SaaS, product and promo motion-graphics videos in 3D, flat 2D or Combined (2D story with 3D objects where needed) from a short brief. It asks which look first (2D and Combined are then made by easy-saas-film, 3D here), writes the script, makes voice, music and effects, builds an HTML film and rebuilds it in After Effects in one go (3D with GLB models and environment light, 2D with vector layers) and checks every frame. Use when the user wants a new video, promo, explainer, animation or ad, or wants one changed, needs a storyboard, voice, sound or delivery in other formats, or says "use mgd". Also use to analyse or break down a reference video (cuts, moves with After Effects ease values, camera, text, colour, beats, voiceover), to answer how a move, transition or pacing was done, to add videos to the library, update the playbook or stats, or search techniques. Lessons, practice checks and quizzes only when the user asks to be taught.
+description: MGD, the motion graphic designer. Makes finished SaaS, product and promo motion-graphics videos in 3D, flat 2D or Combined (2D story with 3D objects where needed) from a short brief. It asks which look first (2D and Combined are then made by easy-saas-film, 3D here), writes the script, makes voice, music and effects, builds an HTML film and rebuilds it in After Effects in one go (3D with GLB models and environment light, 2D with vector layers). Use when the user wants a new video, product promo, explainer or ad (a logo promo or logo animation: use logo-promo), or wants one changed, needs a storyboard, voice, sound or delivery in other formats, or says "use mgd". Also use to analyse or break down a reference video (cuts, moves with After Effects ease values, camera, text, colour, beats, voiceover), to answer how a move, transition or pacing was done, to add videos to the library, update the playbook or stats, or search techniques. Lessons, practice checks and quizzes only when the user asks to be taught.
 ---
 
 # MGD: Motion Graphic Designer
@@ -17,6 +17,8 @@ The skill's name is `mgd` (until 2026-12-04 it was `motion-video-analyzer`). The
 
 Scripts measure; you read the result and write. A model cannot watch a video, so never describe timing, easing or
 sound from looking at frames alone: run the analyzer and quote its numbers, with frame numbers.
+
+**Is it about the logo itself?** Logo promo, logo animation, logo reveal, intro, outro, sting, ident: **load the skill `logo-promo` and follow it** (the user, 2026-12-25: a logo promo made here came out "saas like"). It is not a short product film. Nothing below applies to it.
 
 **The look comes first.** Before any new video ask the user "2D, 3D or Combined?" (skip it only when they already said) and wait for the answer. Say what they are in one line each:
 2D = flat drawings; 3D = solid objects; Combined = the 2D story, with a real 3D object only in the few scenes that need it.
@@ -147,7 +149,7 @@ B="$S/build.py"
     size: a close-up, then a whole window, then one button filling the frame.
   - **Inside a scene the camera holds its place; the elements do the moving.** No sideways or up-down camera
     travel inside a scene (in the references the main object moves under 1 % of the frame; in the rejected
-    bybit-card v2 it slid 5 to 13 % in every scene, text included). At most one slow straight push in or pull
+    card-film v2 it slid 5 to 13 % in every scene, text included). At most one slow straight push in or pull
     out, one direction only, up to 2 % a second; never in and then out. A push in on the part being used is a
     real 0.4 to 0.6 s move, 0 to 8 times in a video. Text being read does not move. The fast camera move belongs
     to the scene change (`out`), not to camera keys. `check` warns about sliding, pumping, fast drift and a camera
@@ -350,7 +352,7 @@ B="$S/build.py"
   (the backup keeps them); `--shots` rebuilds only the shots named.
 - **Verify, then say what was measured.** Report the numbers from `verify/report_*.md` and look at the
   `compare_<shot>.jpg` sheets. Fix the largest difference first; stop after 5 rounds and say what is left.
-- **Voice and picture match word by word, not only scene by scene.** The second finished video (bybit-card v2) had
+- **Voice and picture match word by word, not only scene by scene.** The second finished video (card-film v2) had
   every line start with its scene and still looked out of step. Measured: 23 of 29 elements that show a spoken
   word were off by 0.4 to 2.6 s, and 11 of 13 scene changes began while the last word was still being spoken.
   The parts of a scene had been timed as a stagger from its first frame, so on a long sentence the picture ran
@@ -407,7 +409,7 @@ B="$S/build.py"
 - Tested end to end on `Projects/pipeline-test` (a made-up sample product, test images in the slots) and on
   `Projects/pipeline-test-linked`: the same four scenes with every scene change linked (a carried dot, a whip,
   a grow, a match cut). Compare the two to see what the links do.
-  Neither is the model for a video, and nor are the one-shot projects (`fydblock-flow`, `bybit-card`): those are
+  Neither is the model for a video, and nor are the one-shot projects (`fydblock-flow`, `card-film`): those are
   the "desk" the user rejected. The model is the reference described in `references/flow.md`.
 
 ## Training mode

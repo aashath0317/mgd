@@ -6,7 +6,7 @@ Read this before the storyboard. It says how a video is divided into scenes and 
 
 1. **Scene by scene with hard cuts** (fydblock, 68 s, 14 scenes). At every change the old elements vanished and the
    new ones built up from nothing; 62 % of the frames had nothing moving. The user rated it 30 %.
-2. **One desk** (bybit-card, 45 s, one shot on a canvas 13,100 px wide). To avoid cuts, everything was laid out
+2. **One desk** (card-film, 45 s, one shot on a canvas 13,100 px wide). To avoid cuts, everything was laid out
    on one canvas and the camera slid from spot to spot. One background for 45 s, the card at the same size in
    nearly every frame, "card left, text right" again and again. The user: "every video looks like a desk with
    everything placed on it and the camera only moving between places. We need to show more scenes."
@@ -51,7 +51,7 @@ frame of brand blue; the wordmark on white; the logo on black.
    one button filling the frame.
 4. **Inside a scene the camera holds its place. The elements do the moving.** Checked frame by frame against a
    fixed grid: in the references the main object of a scene moves under 1 % of the frame width while the scene
-   plays. In the bybit-card v2 video it moved 5 to 13 %: every scene had the camera sliding sideways and zooming in,
+   plays. In the card-film v2 video it moved 5 to 13 %: every scene had the camera sliding sideways and zooming in,
    then out again, so the text slid while it was being read and the layout drifted to an edge. The user: "the
    camera looks not good". So, inside a scene:
    - **No sideways or up-down travel.** No `x` / `y` camera keys. (`check` warns over 3 % of the frame.)

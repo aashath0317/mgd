@@ -146,14 +146,4 @@ Recipe for an end card: the last feature scene keeps moving into the cut; the ba
 builds in place in about 0.5 s; the tagline or address rises under it; then everything holds still for 2.5 s with
 no voice. Use the easing from `eases.json` (`kb:entrance/...`).
 
-A stand-alone logo promo or brand reveal, 6 to 15 s (inferred, no direct sample):
-
-| Time | Beat | Words on screen |
-|---|---|---|
-| 0 to 2 s | One shape or one word from the brand's world, moving | 0 to 3 |
-| 2 to 6 s | Two or three short statements, or the shape transforming | 2 to 4 each |
-| 6 to 8 s | The shape becomes the logo, in place | the name |
-| 8 to 10 s and on | Tagline rises; hold | 3 to 5 |
-
-It needs the real logo file (vector or large PNG) and the brand colours: ask for them first. Never draw a logo.
-Tell the user that this type has no measured examples in the library, and offer to analyse some if they have them.
+**A stand-alone logo promo is made by the skill `logo-promo`**, not from this file: one object from the brand's world builds the logo, no statements, no scenes. What is measured above is only for the end card of a product film.

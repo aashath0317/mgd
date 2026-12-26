@@ -34,7 +34,7 @@ the efficient way"). They get the video and the After Effects project together. 
    and lowers the music under them. `sync` prints when every word is heard: parts of the picture arrive on those times.
    **No sound effects unless the user asks for them in this video**. Do not choose, make, generate or place any. Deliver voice and music; the user adds effects in After Effects. Say in the delivery message that there are none.
    (`"sfx": true` in `brief.json` switches the starter's effects on.)
-   **When effects are asked for:** `build.py sfx` makes them. Prefer 10 to 20 clear effects to 80 faint ones, and measure that each is heard over voice and music.
+   **When effects are asked for:** follow `references/effects.md` of the skill `easy-saas-film`: every visible action gets the sound it would really make, on its frame, evenly loud. `build.py sfx` makes simple ones. Measure that each is heard over voice and music.
 5. **Film.** Start from the 3D film the user picked: copy `motion.js`, `models.mjs`, `score.mjs`, `light.json`, `outlines.json`, `font.woff2` and `ae/scenes.jsx` from the film
    skill's `examples/one-cell/` over the starter and take over the values you need from its `brief.json`. In it everything is a **rig** (a control with models and card faces), and `film.values` hands the same numbers to
    After Effects, so `ae/scenes.jsx` above `BUILD` works for every film without a change. Keep that machinery; replace story, rigs, models, grounds, words, colours and logo. Never hand over its story with new names.

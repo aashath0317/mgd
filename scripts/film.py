@@ -9,6 +9,7 @@ folder under Projects/ with brief.json (its "look" is 3d or 2d). build.py sends 
   build.py words <project>            when each word is spoken -> audio/vo/words.json
   build.py sync <project>             every word on the film's clock (starts from "voice" in brief.json) -> verify/voice_times.md
   build.py film <project> [--sheet=0.5,1,2]            build film.html, then a sheet of moments, or the whole film.mp4 and its check
+  build.py hear <project> [video.mp4] are all words of the voice understood in the finished sound? A speech recogniser listens -> verify/heard.md
   build.py check <project>            movement, still and black frames, jumps, loudness; and After Effects against the film
   build.py ae <project> [--replace]   build the After Effects project from ae/scenes.jsx (straight after film.mp4 passes its check)
   build.py render <project> [--sample=40]              frames beside the film, or the whole video from After Effects and its check
@@ -97,6 +98,44 @@ def sync(proj):
     return bad
 
 
+def _ears(download=False):
+    """The small speech model on the processor: it needs no graphics card, which is often busy with a render. A model that is already on this PC is used; nothing is downloaded without the user's yes."""
+    import os
+    import mva_common                                              # sets the folder for the speech models
+    from faster_whisper import WhisperModel
+    hubs = [Path(os.environ.get("HF_HOME", "")) / "hub", Path.home() / ".cache/huggingface/hub"]
+    for name in ("small", "small.en", "medium", "base", "base.en"):
+        for h in hubs:
+            d = next((x.parent for x in h.glob(f"models--Systran--faster-whisper-{name}/snapshots/*/model.bin")), None)
+            if d: return WhisperModel(str(d), device="cpu", compute_type="int8", cpu_threads=4)
+    if not download:
+        raise SystemExit("The word check needs a speech model once (460 MB, from Hugging Face, into the work folder). Ask the user, then run it again with --download.")
+    return WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+
+
+def hear(proj, video=None, download=False):
+    """Every word of the script against what a speech recogniser hears in the finished sound: the test for effects and music that cover the voice."""
+    import difflib, numpy as np
+    import vosync
+    ears = _ears(download)
+
+    def listen(p):
+        y = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
+        return [re.sub(r"[^\w]", "", w.lower()) for s in ears.transcribe(y, beam_size=5, condition_on_previous_text=False)[0] for w in s.text.split()]
+    proj = Path(proj); b = json.loads((proj / "brief.json").read_text(encoding="utf-8-sig")); wp = proj / "audio/vo/words.json"; mix = json.loads((proj / "mix.json").read_text(encoding="utf-8")).get("out") if (proj / "mix.json").exists() else None
+    if not wp.exists(): raise SystemExit("no audio/vo/words.json: take.mjs --mgd or `build.py words` writes it")
+    f = next((x for x in ([Path(video)] if video else [proj / m for m in (mix, "mix.wav", "film.mp4") if m]) if x.exists()), None)
+    if not f: raise SystemExit("no finished sound yet (mix.json, mix.wav or film.mp4)")
+    W = json.loads(wp.read_text(encoding="utf-8")); st = b.get("voice") or {}; n = lambda s: re.sub(r"[^\w]", "", s.lower())
+    want = [(n(w["w"]), w["w"], k, st[k] + w["s"]) for k in sorted((k for k in W if k in st), key=lambda k: st[k]) for w in W[k]["words"] if n(w["w"])]
+    got = listen(f); ok = set()
+    for i, _, c in difflib.SequenceMatcher(None, [w[0] for w in want], got, autojunk=False).get_matching_blocks(): ok.update(range(i, i + c))
+    clean = {k: listen(p) for k, p in vosync._clips(proj).items() if any(want[i][2] == k for i in range(len(want)) if i not in ok)}   # was it already unclear without music and effects?
+    miss = [(w, w[0] in clean.get(w[2], [])) for i, w in enumerate(want) if i not in ok]; bad = [w for w, c in miss if c]
+    md = [f"# Heard in {f.name}", "", f"{len(ok)} of {len(want)} words understood.", ""] + [f"- {w[3]:.2f} s, {w[2]}: \"{w[1]}\" " + ("is COVERED: lower the effect or the music there" if c else "is not understood in the clean voice either (a name?): listen to it") for w, c in miss]
+    (proj / "verify").mkdir(exist_ok=True); (proj / "verify/heard.md").write_text("\n".join(md) + "\n", encoding="utf-8"); print("\n".join(md[2:])); return bad
+
+
 def ae_video(proj):
     b = json.loads((Path(proj) / "brief.json").read_text(encoding="utf-8-sig")); return Path(proj) / "ae" / f"{b.get('name') or 'film'}.mp4"
 
@@ -117,6 +156,8 @@ def main(cmd, proj, argv):
         import vosync; vosync.words(proj)
     elif cmd == "sync":
         sync(proj)
+    elif cmd == "hear":
+        hear(proj, next((a for a in argv if not a.startswith("--")), None), "--download" in argv)
     elif cmd == "film":
         node("build.mjs", proj); node("render.mjs", proj, *rest)
         if not any(a.startswith("--sheet") for a in rest):

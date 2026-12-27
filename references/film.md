@@ -13,6 +13,7 @@ need it to work"). It is the default for every new video. `mgd` is the front doo
 "$PY" "$B" words <project>                 # when every word is spoken
 "$PY" "$B" sync <project>                  # every word on the film's clock; overlaps
 "$PY" "$B" film <project> --sheet=0.5,1,2  # look at moments; without --sheet: the whole film.mp4 and its check
+"$PY" "$B" hear <project>                  # are all words understood in the finished sound? a speech recogniser listens
 "$PY" "$B" check <project>                 # the check again, and After Effects against the film when both exist
 "$PY" "$B" ae <project>                    # straight after the film passes its check
 "$PY" "$B" render <project> --sample=40    # After Effects beside the film; without --sample: the whole video and its check
@@ -33,22 +34,25 @@ need it to work"). It is the default for every new video. `mgd` is the front doo
    and lowers the music under them. `sync` prints when every word is heard: parts of the picture arrive on those times.
    **No sound effects unless the user asks for them in this video**. Do not choose, make, generate or place any. Deliver voice and music; the user adds effects in After Effects. Say in the delivery message that there are none.
    (`"sfx": true` in `brief.json` switches the starter's effects on.)
-   **When effects are asked for:** follow `references/effects.md` of the skill `easy-saas-film`: every visible action gets the sound it would really make, on its frame, evenly loud. `build.py sfx` makes simple ones. Measure that each is heard over voice and music.
-5. **Film.** Start from the 3D film the user picked: copy `motion.js`, `models.mjs`, `score.mjs`, `light.json`, `outlines.json`, `font.woff2` and `ae/scenes.jsx` from the film
-   skill's `examples/one-cell/` over the starter and take over the values you need from its `brief.json`. In it everything is a **rig** (a control with models and card faces), and `film.values` hands the same numbers to
-   After Effects, so `ae/scenes.jsx` above `BUILD` works for every film without a change. Keep that machinery; replace story, rigs, models, grounds, words, colours and logo. Never hand over its story with new names.
+   **When effects are asked for** (or a real music track is used): copy `kit/` from the skill `easy-saas-film` into the project and follow its `references/effects.md`: every visible action gets its real sound, all on one loudness scale.
+   `effects-example.py` becomes `sfx.py`; its times are seconds × 25, whatever the frame rate of the film, and `mix.json` has `"video": "film.mp4"`, `"len"` = seconds × 25 and the voice clips with their start.
+   The voice comes first: about 13 dB over the music and 10 dB over the effects (`python kit/levels.py`). Never raise effects to make them "heard". An effect that lies on an important word goes down or a moment later; `build.py hear <project>` names the covered words.
+   `ae` then gives the voice, the music and every effect a layer of its own. The finished video is the `out` of `mix.json`; a limit for its size: `node kit/size.mjs in.mp4 out.mp4 46`.
+5. **Film.** `new` has put the starter `examples/acts` of the film skill into the project: only machinery with plain shapes, for films with many places (a row of acts, six ways to change the scene, things that fall, hop and stand on each other, live words on cards).
+   Replace what stands below "THE FILM" in `motion.js`, the models, the colours, the font and the music; `ae/scenes.jsx` builds every film made this way without a change. For a short film (about 20 s) in which one object turns over into the next, take `examples/one-cell` instead
+   (copy it over the starter): the 3D film the user picked. In both everything is a **rig** (a control with models and card faces), and `film.values` hands the same numbers to After Effects. Keep that machinery; never hand over a sample's story with new names.
    Then read the film skill's `SKILL.md` and `references/html-film.md`, and replace the scenes in `motion.js`, the models (3D)
    and the music. Look at sheets of moments, always including the frames around each change. Then make the whole film. Fix every LOOK in
    `verify/film_check.md`, or say why it is right.
 6. **Be strict now.** Nobody else sees the film before After Effects, and a fault found later costs a second build. Every value within its limit,
    every change of the hero looked at, words against `voice_times.md`. Then go straight on.
 7. **After Effects.** Read `references/after-effects.md` and `glb-and-light.md` (3D) or `flat-2d.md` (2D) of the film
-   skill. Write `ae/scenes.jsx`, run `ae`, then `render --sample=40` and look at `build/compare.jpg`, then `render` and look at `build/weak.jpg`.
+   skill. With a starter from step 5 `ae/scenes.jsx` is ready, otherwise write it. Run `ae`, then `render --sample=40` and look at `build/compare.jpg`, then `render` and look at `build/weak.jpg`.
    Before the full `render` open the live progress page for the user ("Long renders: live progress" in the `SKILL.md` of `html-to-ae-video`).
 8. **Deliver** the MP4 and the `.aep` with a table of what to edit where, what was measured, and what was not (nobody watched it play or heard
    it). The `.aep` belongs to the user from then on.
-9. **Changes** are made in the After Effects project with `change`: a small script that does only what was asked. It never rebuilds, so the user's own
-   edits stay; it keeps a copy in `ae/backups/`. When the user has the project open, ask them to save and close it first. Then `render` again.
+9. **Changes** go into the After Effects project first, with `change`: a small script that does only what was asked. It never rebuilds, so the user's own
+   edits stay; it keeps a copy in `ae/backups/` and stops when the project has unsaved changes. Leave the project open, say the composition and the second to look at, and that the MP4 is still the old one. **No new MP4 until the user says that everything is right** (2026-12-27); then `render` once.
    Only a different story or look goes back to the film; say first that this means a new build.
 10. **Learn from it: craft, never ideas.** After the delivery write down what the film has used up; after the user's answer put repairs and clear wishes about craft into the skill: `references/learning.md` of `easy-saas-film`.
 

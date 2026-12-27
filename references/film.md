@@ -4,8 +4,7 @@ The user approved this way on 2026-12-22 (the Google Translate film: "Amazing, g
 need it to work"). It is the default for every new video. `mgd` is the front door and does the thinking, the voice and the checks; the skill
 `html-to-ae-video` next to it builds the film and the After Effects project. The user only has to say what the video is about.
 
-**No stop in the middle** (the user, 2026-12-22: "No, you need to build everything after effects with video. Then we can change via after effects, which is
-the efficient way"). They get the video and the After Effects project together. Only two things are asked before that: "2D, 3D or Combined?" and the voice.
+**No stop in the middle**. They get the video and the After Effects project together. Only two things are asked before that: "2D, 3D or Combined?" and the voice.
 
 ```bash
 "$PY" "$B" new "Name" --look=3d            # or --look=2d; --format=9:16 | 1:1 | 4:5
@@ -26,7 +25,7 @@ the efficient way"). They get the video and the After Effects project together. 
 1. **Ask "2D, 3D or Combined?"** and wait. On 2D or Combined load the skill `easy-saas-film` and leave this file: the steps below are for 3D with the built-in objects. For 3D and Combined ask "Blender or built-in 3D?" with it; 3D with Blender: skill `easy-saas-film`, `references/blender-look.md`. In the same message ask for what is missing: the subject, 16:9 or 9:16. Nothing is written or built before
    the answer.
 2. **Real material.** Get the public logo, look at the real product screens, install free fonts (SKILL.md, "Real first").
-3. **Script** in `script.md`, one row per scene: the job of the scene, what the hero object is, how it becomes the next thing, the voice line.
+3. **Every film is new:** first read `references/unique.md` of the skill `easy-saas-film`. The idea grows out of this brand and repeats nothing from earlier films or samples. **Script** in `script.md`, one row per scene: the job of the scene, what the hero object is, how it becomes the next thing, the voice line.
    Take the structure and word budget for the style from `scripts.md`; run `ideas` and look at the sheets. Read `flow.md` and `scenes.md` for
    what goes wrong. Show the scenes as a short table and carry on.
 4. **Voice** (when the video has one): through the user's connected ElevenLabs account, not with a key (SKILL.md, "Voice and sound effects"): price first, a yes, one take, then `take.mjs --mgd`.
@@ -51,6 +50,7 @@ the efficient way"). They get the video and the After Effects project together. 
 9. **Changes** are made in the After Effects project with `change`: a small script that does only what was asked. It never rebuilds, so the user's own
    edits stay; it keeps a copy in `ae/backups/`. When the user has the project open, ask them to save and close it first. Then `render` again.
    Only a different story or look goes back to the film; say first that this means a new build.
+10. **Learn from it: craft, never ideas.** After the delivery write down what the film has used up; after the user's answer put repairs and clear wishes about craft into the skill: `references/learning.md` of `easy-saas-film`.
 
 ## Models: the built-in shapes are the default, Blender is optional
 
